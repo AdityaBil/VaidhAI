@@ -18,3 +18,7 @@ FREEBUFF_EXECUTION_PROMPT.md
 
 # Runtime-generated cache (recreated on demand)
 artifacts/cache/
+
+# Large model weights (>100 MB GitHub limit; reproduce via scripts/06_train_meeting_model.py)
+artifacts/meeting/final_model/model.safetensors
+artifacts/meeting/initial_model/model.safetensors

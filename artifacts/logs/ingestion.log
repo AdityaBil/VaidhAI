@@ -18,3 +18,13 @@
 2026-12-20 14:44:13,830 | INFO | vaidh.ingestion | Processed client doc matter-b-note v1 via native_pdf_text (10 entities)
 2026-12-20 14:44:13,844 | INFO | vaidh.ingestion | Processed client doc matter-b-response v1 via native_pdf_text (8 entities)
 2026-12-20 14:45:07,000 | INFO | vaidh.ingestion | Chunked 244 records / 1000000 words into 6864 chunks
+2026-12-20 21:11:57,326 | INFO | vaidh.ingestion | Processed data/raw_pdfs/statute-contract_source_en.pdf p31 via native_pdf_text (4671 chars, 9 entities)
+2026-12-20 21:11:57,414 | INFO | vaidh.ingestion | Processed data/raw_pdfs/statute_contract_source_hi.pdf p2 via native_pdf_text (2967 chars, 0 entities)
+2026-12-20 21:12:44,631 | INFO | vaidh.ingestion | Processed data/raw_pdfs/controlled_ocr_en_scan.pdf p1 via ocr_local_easyocr (318 chars, 3 entities)
+2026-12-20 21:13:14,474 | INFO | vaidh.ingestion | Processed data/raw_pdfs/controlled_ocr_hi_scan.pdf p1 via ocr_local_easyocr (307 chars, 2 entities)
+2026-12-20 21:13:14,502 | INFO | vaidh.ingestion | Processed client doc matter-a-petition v1 via native_pdf_text (12 entities)
+2026-12-20 21:13:14,528 | INFO | vaidh.ingestion | Processed client doc matter-a-response v1 via native_pdf_text (10 entities)
+2026-12-20 21:13:14,551 | INFO | vaidh.ingestion | Processed client doc matter-a-response v2 via native_pdf_text (12 entities)
+2026-12-20 21:13:14,573 | INFO | vaidh.ingestion | Processed client doc matter-b-note v1 via native_pdf_text (10 entities)
+2026-12-20 21:13:14,597 | INFO | vaidh.ingestion | Processed client doc matter-b-response v1 via native_pdf_text (8 entities)
+2026-12-20 21:13:59,680 | INFO | vaidh.ingestion | Chunked 244 records / 1000000 words into 6864 chunks

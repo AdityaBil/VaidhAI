@@ -9,24 +9,24 @@ One local Python + Streamlit app for the Vaidh Applied AI assignment pack. It ru
 | `app.py` | Streamlit entry point (4 tabs: Documents & OCR, Search & Answer, Reranker, Client Review & Meetings) |
 | `vaidh/` | Modules: `ingestion`, `search`, `evaluation`, `graph`, `reranker`, `answering`, `meeting_model`, `minutes`, `comparison`, `claims`, `matter_access`, `scenario_checks`, UI modules `ui_*` |
 | `scripts/` | Reproducible steps `01`–`08` and `run_all.py` |
-| `annotations/checked_pairs.jsonl` | 80 manually checked question/passage/label rows (20 questions, 8 train families + 2 held-out validation families) |
+| `annotations/checked_pairs.jsonl` | 220 manually checked question/passage/label rows (48 questions, 18 train families + 6 held-out validation families) |
 | `artifacts/` | Saved outputs: ingestion/OCR, corpus, indexes, evaluation JSONs, trained reranker files, meeting model, predictions, logs, measurements, caches |
 | `reports/TECHNICAL_REPORT.md` | Technical report (≤ 2 pages), rendered to `reports/TECHNICAL_REPORT.pdf` |
-| `tests/test_core_invariants.py` | Focused pytest checks for isolation, duplicates/versions, claim non-leakage, caches, reranker pooling, and meeting context/labels |
+| `tests/test_core_invariants.py` | 17 focused pytest checks for isolation, duplicates/versions, claim non-leakage/negation/ligatures, OCR normaliser, caches/index fingerprints, reranker pooling, and meeting context/labels |
 | `data/` | Supplied assessment pack — do not edit. `DATA_FORMAT.md`, `dataset_statistics.json`, `data/required_inputs.json` explain it |
 
-## Models chosen (all local, CPU)
+## Models chosen (CPU-only runtime; optional CUDA for offline indexing/training)
 
 | Component | Model / method | Notes |
 | --- | --- | --- |
-| Hindi + English OCR | EasyOCR 1.7.2, `en` and `hi,en` recognisers | Models cached in `~/.EasyOCR`; used only for the two image-only controlled scans |
-| Dense retrieval | `sentence-transformers/all-MiniLM-L6-v2`, frozen mean-pooled vectors, 384-d | Deterministic hashing fallback exists (`backend = hashing_fallback`) if the model cannot be loaded; label is always shown |
-| Sparse retrieval | BM25Okapi over the same 6,864 chunks | Pure Python rank_bm25-style implementation in `vaidh/search.py` |
-| Hybrid | Reciprocal Rank Fusion (k = 60) of Sparse and Dense top-60 candidate lists | Filters applied before scoring/fusion |
-| Reranker | `StandardScaler` + `LogisticRegression(class_weight="balanced")` over 4 features: BM25 score, dense cosine, query-term coverage, normalised passage length | Two frozen configurations (`full_with_hard_negatives`, `no_hard_negatives` ablation) |
-| Meeting-role span classifier | `prajjwal1/bert-mini` (4-layer BERT, 11.2M parameters, 128-token context window) with a 12-label sequence-classification head; fine-tuned with cross-entropy weighted by inverse train-class frequency (weights from the train split only) | Same architecture, label map, spans and context rule before and after fine-tuning; two settings (lr 1e-4 / 4 epochs and lr 5e-5 / 3 epochs) are compared only on the 10 dev meetings |
-| Answering | Extractive sentence selection from retrieved passages with citation markers and limiting/contradicting evidence | Returns `insufficient_evidence` when dense cosine < 0.20 and query-term coverage < 0.35 (or coverage < 0.12 without dense) |
-| NER / comparison / claims | Transparent rules (`vaidh/ingestion.py`, `comparison.py`, `claims.py`) | Rules are auditable; limitations are recorded and shown |
+| Hindi + English OCR | EasyOCR 1.7.2, `en` and `hi,en` recognisers | Models cached in `~/.EasyOCR`; raw OCR is always primary, with optional labelled Devanagari digit/punctuation normalization (`normalize_ocr_text`) |
+| Dense retrieval | `BAAI/bge-base-en-v1.5`, frozen CLS-pooled vectors, 768-d, `max_len=512` | Query prefix `"Represent this sentence for searching relevant passages: "`; eliminates 84.6% chunk truncation of old MiniLM-192; deterministic hashing fallback exists |
+| Sparse retrieval | BM25Okapi (`k1=1.2, b=0.75`) over the same 6,864 chunks | Tuned on 48 non-public validation queries; pure Python/NumPy in `vaidh/search.py` |
+| Hybrid | Weighted Reciprocal Rank Fusion (`k=40, w_sparse=0.5`) of Sparse and Dense top-60 lists | Filters applied before scoring/fusion; cache keys include `index_fingerprint` |
+| Reranker | `PairwiseLinearRanker` (`StandardScaler` + L2 `LogisticRegression` on `x_pos - x_neg` within query) over 7 non-collinear features (`zclean7`) | `full_with_hard_negatives` and `no_hard_negatives` ablation; 6-fold family `GroupKFold` CV (`neg_warn=[]`) |
+| Meeting-role span classifier | `BAAI/bge-base-en-v1.5` (12-layer BERT, 109M params, `v2_meta_wide`, `max_len=256`, 12 labels) | Dampened inverse-frequency class weights (`α=0.5`), label smoothing `0.05`, cosine LR, dynamic padding, early stopping on dev macro-F1; leak-free structural metadata only (no speaker names/labels); dev `0.8385`, `public_eval` `0.8306` |
+| Answering | Extractive sentence selection from retrieved passages with citation markers and limiting/contradicting evidence | Returns `insufficient_evidence` when `bge-base` dense cosine `< 0.50` and query-term coverage `< 0.35` (or coverage `< 0.12` without dense) |
+| NER / comparison / claims | Transparent rules (`vaidh/ingestion.py`, `comparison.py`, `claims.py`) | Supports Hindi rupee amounts, `s./sec.`, NFKC ligatures, passive-voice attribution, and negation polarity |
 
 ## Installation
 
@@ -43,7 +43,7 @@ pip install -r requirements.txt
 Important notes:
 - Install `torchvision==0.17.0` **before** `easyocr` (EasyOCR 1.7.2 imports torchvision).
 - Keep `numpy==1.26.4` (installing EasyOCR may upgrade numpy to 2.x and break torch 2.2; re-pin `pip install numpy==1.26.4` if that happens).
-- First run downloads local model weights from the internet (Hugging Face `all-MiniLM-L6-v2`, `prajjwal1/bert-mini`; EasyOCR `en`/`hi` weights). After that the app works offline from the local caches. No API keys or accounts are needed.
+- First run downloads local model weights from the internet (Hugging Face `BAAI/bge-base-en-v1.5`, used for dense search and fine-tuned for meeting roles; EasyOCR `en`/`hi` weights). After that the app works offline from the local caches (`local_files_only=True` attempted first). No API keys or accounts are needed.
 - If a model cannot be loaded, the app shows the failing step and keeps a usable baseline (Sparse search / hashing embeddings) where applicable.
 
 ## Startup
@@ -67,28 +67,28 @@ python scripts/run_all.py
 Or step by step:
 
 ```bash
-python scripts/01_prepare_documents.py   # 4 public pages, OCR + CER, entities, 5 client PDFs, duplicate check, 6,864 chunks over 244 records / 1,000,000 words
-python scripts/02_build_indexes.py       # BM25 index + MiniLM dense embeddings (514 s)
-python scripts/03_make_checked_pairs.py  # writes annotations/checked_pairs.jsonl (80 rows) + summary
-python scripts/04_evaluate_search.py     # Sparse/Dense/Hybrid + graph off/on evaluation, filter demo
-python scripts/05_train_reranker.py      # validation selection, freeze, public evaluation on shared 20-passage Hybrid pools
-python scripts/06_train_meeting_model.py # initial vs fine-tuned on train/dev/public_eval; saves models, logs, evaluation
+python scripts/01_prepare_documents.py   # 4 public pages, raw+optional OCR CER, entities, 5 client PDFs, duplicate check, 6,864 chunks
+python scripts/02_build_indexes.py --device auto --batch-size 64  # BM25 (1.44 s) + bge-base-en-v1.5 512-tok (88.4 s on RTX 2050 fp16)
+python scripts/03_make_checked_pairs.py  # writes annotations/checked_pairs.jsonl (220 rows, 18/6 families) + summary
+python scripts/04_evaluate_search.py     # Sparse/Dense/Hybrid + 41-node/18-edge graph off/on evaluation, filter demo
+python scripts/05_train_reranker.py      # 6-fold family CV, PairwiseLinearRanker zclean7, freeze, shared top-20 public eval
+python scripts/06_train_meeting_model.py --device auto  # bge-base-en-v1.5 v2_meta_wide 256-tok (~6 min on RTX 2050 fp16)
 python scripts/07_evaluate_review.py     # claim checks, review-example check, scenarios, Client A predictions/minutes, demo answers
-python scripts/08_measure_performance.py # per-method timing, cache optimisation before/after, RAM
+python scripts/08_measure_performance.py # CPU-only timing, cache optimisation before/after (152.07 -> 9.44 ms warm), RSS
 ```
 
-Logs are written under `artifacts/logs/`. The meeting model uses the 4-layer `prajjwal1/bert-mini` instead of a 6-layer MiniLM because full fine-tuning of the 6-layer model was ~6.5 min/epoch on this CPU; the 4-layer model completed the 7-epoch tuning grid in about 21 minutes and reached public_eval macro-F1 0.7541 (initial 0.0523).
+Logs are written under `artifacts/logs/`. Runtime `streamlit run app.py` always runs **CPU-only** and loads `BAAI/bge-base-en-v1.5` and `artifacts/meeting/final_model/` from local caches (`local_files_only=True` first, zero API keys). With RTX 2050 fp16 and dynamic padding, `BAAI/bge-base-en-v1.5` (`v2_meta_wide`, `max_len=256`, `lr=3e-5`, `cw_alpha=0.5`, `label_smoothing=0.05`) achieved dev macro-F1 **0.8385** and `public_eval` macro-F1 **0.8306** (initial **0.0218**, 64/337 errors).
 
 ## Artifacts produced
 
 | Artifact | Content |
 | --- | --- |
-| `annotations/checked_pairs.jsonl` | 80 manually read rows: `row_id, question_id, question, passage_id, document_id, offset_start, offset_end, label, reason, family_label, question_split, hard_negative, passage` |
+| `annotations/checked_pairs.jsonl` | 220 manually read rows: `row_id, question_id, question, passage_id, document_id, offset_start, offset_end, label, reason, family_label, question_split, hard_negative, passage` |
 | `artifacts/ingestion/` | `documents.json` (pages, entities, client docs, hashes), `ocr_evaluation.json`, `entity_evaluation.json`, `failed_step.json` |
 | `artifacts/corpus/` | `chunks.jsonl` (6,864 passages with IDs and offsets), `chunk_stats.json`, `registry.json` |
 | `artifacts/index/` | `bm25.pkl`, `dense_embeddings.npy`, `chunk_ids.json`, `index_meta.json` |
 | `artifacts/search_eval/` | `search_metrics.json`, `filter_demo.json`, `demo_answers.json` |
-| `artifacts/graph/` | `graph.json` (12 records, 34 nodes, 14 evidence edges), `graph_evaluation.json` |
+| `artifacts/graph/` | `graph.json` (12 records, 41 nodes, 18 evidence edges), `graph_evaluation.json` |
 | `artifacts/reranker/` | `model_full_with_hard_negatives.joblib`, `model_no_hard_negatives.joblib`, `freeze_manifest.json`, `validation_results.json`, `training_log.json`, `public_eval_results.json`, `pairs_summary.json` |
 | `artifacts/meeting/` | `initial_model/`, `final_model/`, `evaluation.json`, `predictions_public_eval.jsonl`, `predictions_public_eval_initial.jsonl`, `predictions_dev*.jsonl`, `training_log.json`, `client_a_predictions.json`, `client_a_minutes.json` |
 | `artifacts/claims/` | `claim_predictions.json`, `review_example_check.json` |

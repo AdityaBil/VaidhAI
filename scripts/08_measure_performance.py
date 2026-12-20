@@ -60,7 +60,7 @@ def main() -> None:
     cache_hits = 0
     for q in queries:
         flt = query_filters(q)
-        key = f"search|hybrid|{flt['court']}|{flt['date_to']}|{flt['doc_type']}|10|{query_question(q)}"
+        key = f"{engine.index_fingerprint}|search|hybrid|{flt['court']}|{flt['date_to']}|{flt['doc_type']}|10|{query_question(q)}"
         # cold pass: cache miss -> compute and store
         engine._query_embed_cache.clear()
         t0 = time.perf_counter()
@@ -116,7 +116,11 @@ def main() -> None:
         },
         "workload": {
             "queries": len(queries),
-            "configuration": "Hybrid (BM25 + MiniLM dense, RRF k=60), filters from each supplied query, top_k=10, full 244-record / 1,000,000-word corpus (6,864 passages)",
+            "configuration": (
+                f"Hybrid (BM25 k1={config.SPARSE_K1}/b={config.SPARSE_B} + {config.EMBED_MODEL_NAME} "
+                f"max_len={config.EMBED_MAX_LENGTH}, RRF k={config.RRF_K}, w_sparse={config.HYBRID_SPARSE_WEIGHT}), "
+                f"filters from each supplied query, top_k=10, full 244-record / 1,000,000-word corpus ({len(engine.chunks):,} passages)"
+            ),
             "timed_operation": "query embedding + filtered Sparse/Dense ranking + RRF + result assembly; model load excluded",
         },
         "search_method_times_uncached": method_times,

@@ -18,3 +18,4 @@
 2026-12-20 14:41:51,710 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
 2026-12-20 14:48:12,230 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
 2026-12-20 14:48:57,653 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
+2026-12-20 21:23:17,438 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable

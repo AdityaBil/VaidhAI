@@ -135,7 +135,7 @@
       "cited_version_id": "v1",
       "decision": "unsupported",
       "reason_code": "contradicted_by_cited_passage",
-      "reason": "The claim says the parties agree, but the cited passage records a dispute or denial.",
+      "reason": "The claim says the parties agree or a fact is undisputed, but the cited passage records a dispute or denial.",
       "permitted": true,
       "cited_text": "It disputes that the certiﬁcate was voluntary and denies that\nthe invoice was fully settled.",
       "expected": "unsupported",

@@ -7,11 +7,15 @@ import streamlit as st
 
 from . import config
 from .matter_access import AccessDenied, MatterAccess
-from .ui_common import load_json
+from .ui_common import load_json, section_header
 
 
 def render(access: MatterAccess, client: str) -> None:
-    st.subheader("Documents, OCR, entities and corpus coverage")
+    section_header(
+        "Documents, OCR, Entities & Corpus Coverage",
+        "4 public sample pages, 5 client PDFs, duplicate SHA-256 alias detection, and 6,864 indexed passages.",
+        badge="Task 1",
+    )
     ing = load_json(config.INGEST_DIR / "documents.json", "Document ingestion output", "python scripts/01_prepare_documents.py")
     if ing is None:
         return
@@ -55,19 +59,27 @@ def render(access: MatterAccess, client: str) -> None:
     ocr = load_json(config.INGEST_DIR / "ocr_evaluation.json", "OCR evaluation", "python scripts/01_prepare_documents.py")
     if ocr:
         st.write(f"Sample size: **{ocr['summary']['sample_size']} pages**. Normalisation: {ocr['summary']['normalisation']}. "
-                 f"Mean CER (exact): {ocr['summary']['mean_cer_exact']:.4f}; mean CER (normalised): {ocr['summary']['mean_cer_normalised']:.4f}.")
+                 f"Mean raw CER (exact): {ocr['summary']['mean_cer_exact']:.4f}; mean raw CER (normalised): {ocr['summary']['mean_cer_normalised']:.4f}"
+                 + (f"; mean optional post-processed CER (normalised): {ocr['summary']['mean_cer_postprocessed_normalised']:.4f}."
+                    if ocr['summary'].get('mean_cer_postprocessed_normalised') is not None else "."))
         rows = [{
             "document_id": r["document_id"], "page": r["page"], "language": r["language"], "method": r["method"],
             "engine": r["engine"], "ref_chars": r["reference_chars_normalised"], "pred_chars": r["prediction_chars_normalised"],
-            "CER exact": r["cer_exact"], "CER normalised": r["cer_normalised"], "negation preserved": r["negation_preserved"],
+            "CER exact (raw)": r["cer_exact"], "CER norm (raw)": r["cer_normalised"],
+            "CER norm (opt post-proc)": r.get("cer_postprocessed_normalised"),
+            "negation preserved": r["negation_preserved"],
             "amount tokens (ref)": ", ".join(r["amount_tokens_reference"]),
-            "amount tokens (OCR)": ", ".join(r["amount_tokens_prediction"]),
+            "amount tokens (OCR raw)": ", ".join(r["amount_tokens_prediction"]),
         } for r in ocr["items"]]
         st.dataframe(rows, use_container_width=True, hide_index=True)
         for r in ocr["items"]:
             with st.expander(f"OCR text vs reference — {r['document_id']} ({r['language']})"):
                 st.markdown("**OCR output (kept raw):**")
                 st.code(r["ocr_text"])
+                if r.get("ocr_text_postprocessed") and r["ocr_text_postprocessed"] != r["ocr_text"]:
+                    st.markdown("**Optional post-processed OCR text (labelled separately; raw kept untouched):**")
+                    st.code(r["ocr_text_postprocessed"])
+                    st.caption("Rule: " + str(r.get("postprocessing_rule", "")))
                 st.markdown("**Supplied reference:**")
                 st.code(r["reference_text"])
                 st.info("Limitation: " + r["limitation"])

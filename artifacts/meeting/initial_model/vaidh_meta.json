@@ -1,0 +1,6 @@
+{
+  "base_model": "BAAI/bge-base-en-v1.5",
+  "input_mode": "v2_meta_wide",
+  "max_len": 256,
+  "trained": false
+}

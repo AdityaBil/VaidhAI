@@ -9,7 +9,7 @@ from .evaluation import (PASSAGE_MATCH_RULE, load_queries, query_filters, query_
 from .graph import graph_retrieve, load_graph
 from .reranker import PREFERRED_NAME, rerank_with_saved
 from .search import DenseUnavailable
-from .ui_common import load_json, show_citation
+from .ui_common import load_json, render_answer_box, section_header, show_citation
 from .utils import read_json
 
 
@@ -25,7 +25,11 @@ def _citation_from_chunk(chunk: dict, index: int) -> dict:
 
 
 def render(engine, access, client: str) -> None:
-    st.subheader("Search the shared public legal library")
+    section_header(
+        "Search the Shared Public Legal Library",
+        "Hybrid BM25 + BGE-Base retrieval, optional knowledge-graph expansion, pairwise reranker, and extractive cited answers.",
+        badge="Task 2",
+    )
     try:
         cov = engine.coverage()
         c1, c2, c3, c4 = st.columns(4)
@@ -124,9 +128,9 @@ def render(engine, access, client: str) -> None:
         st.markdown("### Short answer (extractive, with citations)")
         ans = run["answer"]
         if ans["status"] == "insufficient_evidence":
-            st.warning(ans["answer"] + " " + ans.get("caveat", ""))
+            render_answer_box(ans["answer"] + " " + ans.get("caveat", ""), is_warning=True)
         else:
-            st.success(ans["answer"])
+            render_answer_box(ans["answer"], is_warning=False)
             if ans.get("limiting_evidence"):
                 st.markdown("**Evidence that limits or contradicts the client's position / answer:**")
                 for lim in ans["limiting_evidence"]:

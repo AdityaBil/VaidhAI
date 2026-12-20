@@ -181,6 +181,28 @@
       }
     },
     {
+      "node_id": "sec-contract-70",
+      "type": "section",
+      "label": "Indian Contract Act s. 70",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "70",
+      "section_title": "Obligation of person enjoying benefit of non-gratuitous act.—Where a person lawfully does",
+      "statute_offset_start": 448,
+      "statute_offset_end": 1088,
+      "statute_evidence": "70.Obligation of person enjoying benefit of non-gratuitous act.—Where a person lawfully does \nanything for another person, or delivers anything to him, not intending to do so gratuitously, and such \nother person enjoys the benefit thereof, the latter is bound to make compensation to the former in respect \nof, or to restore, the thing so done or delivered1. \nIllustrations \n(a) A, a tradesman, leaves goods at B’s house by mistake. B treats the goods as his own. He is bound to pay A for them. \n(b) A saves B’s property from fire. A is not entitled to compensation from B, if the circumstances show that he intended to \nact gratuitously. \n"
+    },
+    {
+      "node_id": "sec-contract-71",
+      "type": "section",
+      "label": "Indian Contract Act s. 71",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "71",
+      "section_title": "Responsibility of finder of goods.—A person who finds goods belonging to another, and takes",
+      "statute_offset_start": 1088,
+      "statute_offset_end": 1260,
+      "statute_evidence": "71.Responsibility of finder of goods.—A person who finds goods belonging to another, and takes \nthem into his custody, is subject to the same responsibility as a bailee2. \n"
+    },
+    {
       "node_id": "sec-contract-72",
       "type": "section",
       "label": "Indian Contract Act s. 72",
@@ -188,19 +210,19 @@
       "section_number": "72",
       "section_title": "Liability of person to whom money is paid, or thing delivered, by mistake or under",
       "statute_offset_start": 1260,
-      "statute_offset_end": 2360,
-      "statute_evidence": "72. Liability of person to whom money is paid, or thing delivered, by mistake or under \ncoercion.—A person to whom money has been paid, or anything delivered, by mistake or under coercion, \nmust repay or return it. \nIllustrations \n(a)A and B jointly owe 100 rupees to C, A alone pays the amount to C, and B, not knowing this fact, pays 100 rupees over \nagain to C. C is bound to repay the amount to B. \n(b)A railway company refuses to deliver up certain goods to the consignee, except upon the payment of an illegal charge for \ncarriage. The consignee pays the sum charged in order to obtain the goods. He is entitled to recover so much of the charge as was \nillegally excessive. \nCHAPTER VI \nOF THE CONSEQUENCES OF BREACH OF CONTRACT \n73.Compensation for loss or damage caused by breach of contract.—When a contract has been \nbroken, the party who suffers by such breach is entitled to receive, from the party who has broken the \ncontract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual \ncourse of things from such breach, or which the parties knew, wh"
+      "statute_offset_end": 1996,
+      "statute_evidence": "72. Liability of person to whom money is paid, or thing delivered, by mistake or under \ncoercion.—A person to whom money has been paid, or anything delivered, by mistake or under coercion, \nmust repay or return it. \nIllustrations \n(a)A and B jointly owe 100 rupees to C, A alone pays the amount to C, and B, not knowing this fact, pays 100 rupees over \nagain to C. C is bound to repay the amount to B. \n(b)A railway company refuses to deliver up certain goods to the consignee, except upon the payment of an illegal charge for \ncarriage. The consignee pays the sum charged in order to obtain the goods. He is entitled to recover so much of the charge as was \nillegally excessive. \nCHAPTER VI \nOF THE CONSEQUENCES OF BREACH OF CONTRACT \n"
     },
     {
-      "node_id": "sec-contract-1",
+      "node_id": "sec-contract-73",
       "type": "section",
-      "label": "Indian Contract Act s. 1",
+      "label": "Indian Contract Act s. 73",
       "act_doc_id": "statute-contract-extract",
-      "section_number": "1",
-      "section_title": "As to suits by minors under s. 70 in Presidency Small Cause Courts, see the Presidency Small Cause Courts Act, 1882",
-      "statute_offset_start": 3159,
-      "statute_offset_end": 3365,
-      "statute_evidence": " \n \n                                                          \n1. As to suits by minors under s. 70 in Presidency Small Cause Courts, see the Presidency Small Cause Courts Act, 1882  \n(15 of 1882), s. 32. \n"
+      "section_number": "73",
+      "section_title": "Compensation for loss or damage caused by breach of contract.—When a contract has been",
+      "statute_offset_start": 1996,
+      "statute_offset_end": 3096,
+      "statute_evidence": "73.Compensation for loss or damage caused by breach of contract.—When a contract has been \nbroken, the party who suffers by such breach is entitled to receive, from the party who has broken the \ncontract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual \ncourse of things from such breach, or which the parties knew, when they made the contract, to be likely to \nresult from the breach of it. \nSuch compensation is not to be given for any remote and indirect loss or damage sustained by reason \nof the breach. \nCompensation for failure to discharge obligation resembling those created by contract.—When \nan obligation resembling those created by contract has been incurred and has not been discharged, any \nperson injured by the failure to discharge it is entitled to receive the same compensation from the party in \ndefault, as if such person had contracted to discharge it and had broken his contract. \nExplanation.—In estimating the loss or damage arising from a breach of contract, the means which \nexisted of remedying the inconvenience caused by the"
     },
     {
       "node_id": "sec-contract-74",
@@ -212,6 +234,61 @@
       "statute_offset_start": 11960,
       "statute_offset_end": 13060,
       "statute_evidence": "74. Compensation for breach of contract where penalty stipulated for.—1[When a contract has \nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the \ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, \nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who \nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may \nbe, the penalty stipulated for. \nExplanation.—A stipulation for increased interest from the date of default may be a stipulation by \nway of penalty.] \nException.—When any person enters into any bail-bond, recognizance or other instrument of the \nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of \nany 3[State Government], gives any bond for the performance of any public duty or act in which the \npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the \nwhole sum mentioned t"
+    },
+    {
+      "node_id": "sec-contract-75",
+      "type": "section",
+      "label": "Indian Contract Act s. 75",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "75",
+      "section_title": "Party rightfully rescinding contract, entitled to compensation.—A person who rightfully",
+      "statute_offset_start": 15444,
+      "statute_offset_end": 16213,
+      "statute_evidence": "75.Party rightfully rescinding contract, entitled to compensation.—A person who rightfully \nrescinds a contract is entitled to compensation for any damage which he has sustained through the  \nnon-fulfilment of the contract. \nIllustration \nA, a singer, contracts with B, the manager of a theatre, to sing at his theatre for two nights in every week during the next two \nmonths, and B engages to pay her 100 rupees for each night’s performance. On the sixth night, A wilfully absents herself from \nthe theatre, and B, in consequence, rescinds the contract. B is entitled to claim compensation for the damage which he has \nsustained through the non-fulfilment of the contract. \n[CHAPTER VII.—SALES OF GOODS.] Rep.by the Indian Sale of Goods Act, 1930 (3 of 1930), s. 65. \n"
+    },
+    {
+      "node_id": "sec-contract-76",
+      "type": "section",
+      "label": "Indian Contract Act s. 76",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "76",
+      "section_title": "[‘Goods’ of defined.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 16213,
+      "statute_offset_end": 16259,
+      "statute_evidence": "76.[‘Goods’ of defined.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-77",
+      "type": "section",
+      "label": "Indian Contract Act s. 77",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "77",
+      "section_title": "[‘Sale defined.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 16259,
+      "statute_offset_end": 16300,
+      "statute_evidence": "77.[‘Sale defined.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-78",
+      "type": "section",
+      "label": "Indian Contract Act s. 78",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "78",
+      "section_title": "[Sale how effected.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 16300,
+      "statute_offset_end": 16345,
+      "statute_evidence": "78.[Sale how effected.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-79",
+      "type": "section",
+      "label": "Indian Contract Act s. 79",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "79",
+      "section_title": "[Transferofownershipofthingsold,whichhasyettobeascertained,madeorfinished.]Rep.bys. 65, ibid.",
+      "statute_offset_start": 16345,
+      "statute_offset_end": 16443,
+      "statute_evidence": "79.[Transferofownershipofthingsold,whichhasyettobeascertained,madeorfinished.]Rep.bys. 65, ibid. \n"
     },
     {
       "node_id": "sec-contract-80",
@@ -481,6 +558,62 @@
       "note": "A citation link shows the judgment mentions the provision, not that the court agreed with it or that the law is unchanged."
     },
     {
+      "edge_id": "e-sc-2438a5933b0f5db1-mentions-sec-contract-73",
+      "source": "sc-2438a5933b0f5db1",
+      "target": "sec-contract-73",
+      "type": "mentions_law_section",
+      "evidence": {
+        "document_id": "sc-2438a5933b0f5db1",
+        "text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+        "offset_start": 56244,
+        "offset_end": 56395,
+        "exact_text": "On this issue, learned counsel for the parties referred to the interpretation given to Sections 73 and 74 of the Indian Contract Act in Sir Chunilal V."
+      },
+      "note": "A citation link shows the judgment mentions the provision, not that the court agreed with it or that the law is unchanged."
+    },
+    {
+      "edge_id": "e-sec-contract-73-is-in-statute-contract-extract",
+      "source": "sec-contract-73",
+      "target": "statute-contract-extract",
+      "type": "section_in_extract",
+      "evidence": {
+        "document_id": "statute-contract-extract",
+        "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+        "offset_start": 1996,
+        "offset_end": 3096,
+        "exact_text": "73.Compensation for loss or damage caused by breach of contract.—When a contract has been \nbroken, the party who suffers by such breach is entitled to receive, from the party who has broken the \ncontract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual \ncourse of things from such breach, or which the parties knew, when they made the contract, to be likely to \nresult from the breach of it. \nSuch compensation is not to be given for any remote and indirect loss or damage sustained by reason \nof the breach. \nCompensation for failure to discharge obliga"
+      },
+      "note": "Section heading and opening text are present in the supplied statutory extract."
+    },
+    {
+      "edge_id": "e-sc-2438a5933b0f5db1-mentions-sec-contract-70",
+      "source": "sc-2438a5933b0f5db1",
+      "target": "sec-contract-70",
+      "type": "mentions_law_section",
+      "evidence": {
+        "document_id": "sc-2438a5933b0f5db1",
+        "text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+        "offset_start": 63539,
+        "offset_end": 63830,
+        "exact_text": "It was held by this Court that forfeiture of earnest money under a contract for sale of property does not fall within Section 70 of the Contract Act, if the amount is reasonable, because the forfeiture of a reasonable sum paid as earnest money does not amount to the imposition of a penalty."
+      },
+      "note": "A citation link shows the judgment mentions the provision, not that the court agreed with it or that the law is unchanged."
+    },
+    {
+      "edge_id": "e-sec-contract-70-is-in-statute-contract-extract",
+      "source": "sec-contract-70",
+      "target": "statute-contract-extract",
+      "type": "section_in_extract",
+      "evidence": {
+        "document_id": "statute-contract-extract",
+        "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+        "offset_start": 448,
+        "offset_end": 1088,
+        "exact_text": "70.Obligation of person enjoying benefit of non-gratuitous act.—Where a person lawfully does \nanything for another person, or delivers anything to him, not intending to do so gratuitously, and such \nother person enjoys the benefit thereof, the latter is bound to make compensation to the former in respect \nof, or to restore, the thing so done or delivered1. \nIllustrations \n(a) A, a tradesman, leaves goods at B’s house by mistake. B treats the goods as his own. He is bound to pay A for them. \n(b) A saves B’s property from fire. A is not entitled to compensation from B, if the circumstances show "
+      },
+      "note": "Section heading and opening text are present in the supplied statutory extract."
+    },
+    {
       "edge_id": "e-sc-abaf0e20b5b849c1-mentions-sec-arbitration-8",
       "source": "sc-abaf0e20b5b849c1",
       "target": "sec-arbitration-8",
@@ -623,8 +756,8 @@
   ],
   "edge_counts_by_type": {
     "mentions_case": 6,
-    "mentions_law_section": 5,
-    "section_in_extract": 3
+    "mentions_law_section": 7,
+    "section_in_extract": 5
   },
   "entity_resolution": {
     "judgment_aliases": {

@@ -5,6 +5,7 @@ The checker never reads reference_status. Scoring is done in a separate function
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 from . import config
@@ -19,18 +20,37 @@ MONTHS = (
 CLAIM_DATE_RE = re.compile(rf"\b(\d{{1,2}})\s+({MONTHS})\s+(\d{{4}})\b")
 CLAIM_AMOUNT_RE = re.compile(r"(?:INR|Rs\.?|₹)\s*([\d,]+)")
 
-COURT_ATTRIBUTION_RE = re.compile(r"\b(?:court|judge|tribunal)\s+(?:found|held|established|decided|ruled)|establishes that|proves that|confirmed that", re.I)
-PARTY_ATTRIBUTION_RE = re.compile(r"\b(?:asserts?|says?|states?|claims?|alleges?|petitioner|respondent|reply|petition)\b", re.I)
-EVIDENCE_PARTY_RE = re.compile(r"\b(?:petitioner|respondent|says|states|asserts?|alleges?|claims?|note says)\b", re.I)
-EVIDENCE_NO_FINDING_RE = re.compile(r"\b(?:does not state|does not record|no court finding|not a court|records? no court finding|assertions?)\b", re.I)
-EVIDENCE_CONTRADICT_RE = re.compile(r"\b(?:disputes?|denies|denied|not voluntary|under pressure|conflicting)\b", re.I)
-AGREEMENT_RE = re.compile(r"\b(?:agree|agreed|agreement|common ground|admitted)\b", re.I)
-FULL_PAY_RE = re.compile(r"\b(?:paid in full|payment was completed|fully paid)\b", re.I)
-PARTIAL_PAY_RE = re.compile(r"\b(?:only|partial|remains unpaid|not been fully paid)\b", re.I)
+COURT_ATTRIBUTION_RE = re.compile(
+    r"\b(?:court|judge|tribunal|bench)\s+(?:has\s+)?(?:found|held|established|decided|ruled|determined|concluded)"
+    r"|\b(?:found|held|ruled|determined|decided|established)\s+by\s+the\s+(?:court|judge|tribunal|bench)"
+    r"|\b(?:establishes|proves|confirmed|conclusively\s+shows|has\s+been\s+established)\s+that"
+    r"|\bit\s+is\s+(?:judicially\s+)?settled\s+that",
+    re.I,
+)
+PARTY_ATTRIBUTION_RE = re.compile(
+    r"\b(?:asserts?|asserted|says?|said|states?|stated|claims?|claimed|alleges?|alleged|contends?|submits?|maintains?|according\s+to|petitioner|respondent|reply|petition)\b",
+    re.I,
+)
+EVIDENCE_PARTY_RE = re.compile(
+    r"\b(?:petitioner|respondent|says|states|stated|asserts?|alleges?|claims?|contends?|note\s+says|according\s+to)\b",
+    re.I,
+)
+EVIDENCE_NO_FINDING_RE = re.compile(
+    r"\b(?:does\s+not\s+state|does\s+not\s+record|is\s+not\s+recorded|not\s+stated|no\s+court\s+finding|not\s+a\s+court|records?\s+no\s+court\s+finding|omits?|assertions?)\b",
+    re.I,
+)
+EVIDENCE_CONTRADICT_RE = re.compile(
+    r"\b(?:disputes?|denies|denied|does\s+not\s+agree|not\s+agreed|disagreed|refutes?|contests?|not\s+voluntary|under\s+pressure|coercion|duress|conflicting|contrary)\b",
+    re.I,
+)
+AGREEMENT_RE = re.compile(r"\b(?:agree|agreed|agreement|common\s+ground|admitted|undisputed|both\s+sides\s+accept)\b", re.I)
+FULL_PAY_RE = re.compile(r"\b(?:paid\s+in\s+full|payment\s+was\s+completed|fully\s+paid|settled\s+in\s+full|fully\s+settled|discharged\s+in\s+full|full\s+payment)\b", re.I)
+PARTIAL_PAY_RE = re.compile(r"\b(?:only|partial|partially\s+paid|remains\s+unpaid|balance\s+remains|outstanding|not\s+been\s+fully\s+paid|not\s+paid\s+in\s+full)\b", re.I)
+NEGATED_CLAIM_RE = re.compile(r"\b(?:not|never|did\s+not|was\s+not|were\s+not|has\s+not|have\s+not|no\s+payment)\b", re.I)
 
 
 def _norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s or "").strip().lower()
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", s or "")).strip().lower()
 
 
 def _dates(text: str) -> list[tuple[int, str, int]]:
@@ -190,23 +210,34 @@ def check_claim(claim: str, evidence: dict[str, Any], claim_matter: str, access:
             "cited_text": cited_text,
         }
 
-    # 5. "Parties agree" vs a passage showing a dispute/denial
+    # 5. "Parties agree" / affirmative full-payment claim contradicted by dispute/denial in cited passage
     if AGREEMENT_RE.search(claim) and EVIDENCE_CONTRADICT_RE.search(cited_text):
         return {
             "claim": claim, "cited_document_id": doc["document_id"], "cited_version_id": doc["version_id"],
             "decision": "unsupported", "reason_code": "contradicted_by_cited_passage",
             "permitted": True,
-            "reason": "The claim says the parties agree, but the cited passage records a dispute or denial.",
+            "reason": "The claim says the parties agree or a fact is undisputed, but the cited passage records a dispute or denial.",
             "cited_text": cited_text,
         }
+    if FULL_PAY_RE.search(c) and not NEGATED_CLAIM_RE.search(c):
+        if re.search(r"\b(?:denies|denied|disputes?|disputed)\b.{0,55}\b(?:fully\s+settled|settled\s+in\s+full|paid\s+in\s+full|fully\s+paid|full\s+payment)", ev, re.I):
+            return {
+                "claim": claim, "cited_document_id": doc["document_id"], "cited_version_id": doc["version_id"],
+                "decision": "unsupported", "reason_code": "contradicted_by_cited_passage",
+                "permitted": True,
+                "reason": "The claim asserts full settlement/payment, but the cited passage explicitly denies or disputes it.",
+                "cited_text": cited_text,
+            }
 
     # 6. Party-assertion support: claim explicitly attributes the statement to a party and matches content
-    claim_is_attributed = bool(re.search(r"\b(?:asserts?|says?|states?|petitioner|reply|respondent|petition)\b", claim, re.I))
+    claim_is_attributed = bool(PARTY_ATTRIBUTION_RE.search(claim))
     if claim_is_attributed and EVIDENCE_PARTY_RE.search(cited_text):
         # claimed numbers/dates must not conflict (already checked)
         c_full, ev_full = bool(FULL_PAY_RE.search(claim)), bool(FULL_PAY_RE.search(cited_text))
         c_part, ev_part = bool(PARTIAL_PAY_RE.search(claim)), bool(PARTIAL_PAY_RE.search(cited_text))
-        if (c_part and ev_full) or (c_full and ev_part):
+        c_neg = bool(NEGATED_CLAIM_RE.search(claim))
+        ev_neg = bool(NEGATED_CLAIM_RE.search(cited_text))
+        if (c_part and ev_full) or (c_full and ev_part) or (c_full and not c_neg and ev_neg and re.search(r"\b(?:denies|disputes?|not\s+(?:been\s+)?fully)\b", cited_text, re.I)):
             return {
                 "claim": claim, "cited_document_id": doc["document_id"], "cited_version_id": doc["version_id"],
                 "decision": "unsupported", "reason_code": "payment_status_mismatch",
@@ -214,8 +245,22 @@ def check_claim(claim: str, evidence: dict[str, Any], claim_matter: str, access:
                 "reason": "The claim and cited passage describe different payment statuses.",
                 "cited_text": cited_text,
             }
+        # Negation flip check: e.g. claim says "petitioner asserts INR 80,000 was not received" vs "received only INR 80,000"
+        if c_neg != ev_neg and re.search(r"\b(?:received|paid|settled|voluntary)\b", claim, re.I) and not (c_part and ev_part):
+            return {
+                "claim": claim, "cited_document_id": doc["document_id"], "cited_version_id": doc["version_id"],
+                "decision": "unsupported", "reason_code": "negation_mismatch",
+                "permitted": True,
+                "reason": "The claim polarity (negated vs affirmative) conflicts with the cited passage.",
+                "cited_text": cited_text,
+            }
         # require some shared content token beyond attribution words
-        c_words = set(re.findall(r"[a-z0-9]+", c)) - {"the", "a", "an", "that", "was", "is", "of", "on", "in", "to", "says", "said", "reply", "petitioner", "respondent", "asserts", "assert", "states", "only", "and"}
+        c_words = set(re.findall(r"[a-z0-9]+", c)) - {
+            "the", "a", "an", "that", "was", "were", "is", "are", "by", "has", "been", "of", "on", "in", "to",
+            "says", "said", "reply", "petitioner", "respondent", "petition", "asserts", "assert", "asserted",
+            "states", "stated", "claims", "claimed", "alleges", "alleged", "contends", "submits", "according",
+            "only", "and", "not",
+        }
         ev_words = set(re.findall(r"[a-z0-9]+", ev))
         shared = c_words & ev_words
         if len(shared) >= 2:

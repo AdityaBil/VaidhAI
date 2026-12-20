@@ -1,34 +1,49 @@
 {
-  "rows": 80,
-  "distinct_questions": 20,
-  "train_rows": 64,
-  "train_questions": 16,
-  "train_families": 8,
-  "validation_rows": 16,
-  "validation_questions": 4,
-  "validation_families": 2,
+  "rows": 220,
+  "distinct_questions": 48,
+  "train_rows": 164,
+  "train_questions": 36,
+  "train_families": 18,
+  "validation_rows": 56,
+  "validation_questions": 12,
+  "validation_families": 6,
   "families": [
+    "family-04bc7115a5805daf",
+    "family-0b08b41fd5416ac2",
+    "family-11edc6cbca692465",
     "family-1949ab53000a610b",
     "family-1af65b5a2ce293cd",
+    "family-24c10e53ca5af7af",
     "family-3fb66a970bd0bedb",
     "family-4c1f0b0c3734ecf5",
     "family-4e655fc38bcb1296",
+    "family-516119d17d5c3806",
+    "family-55dae5f33de0f96d",
     "family-6c659fa7c98f60d1",
+    "family-702198830cce9d5d",
     "family-775b0a0316124d07",
+    "family-7d68891e3ba6244c",
     "family-8d7e404719b57e7b",
+    "family-944b723c7f066c92",
+    "family-a5543b1234206ae5",
     "family-c61c9a2c08d2f9fe",
-    "family-cbd21ae74d7a7188"
+    "family-cbd21ae74d7a7188",
+    "family-cdfcd2a2b1359087",
+    "family-de380d5fffdebb98",
+    "family-e7d1d0aa129a7da1",
+    "family-f0caf9530048b9e0"
   ],
-  "hard_negative_rows": 20,
+  "hard_negative_rows": 64,
+  "cross_doc_negative_rows": 28,
   "label_counts": {
-    "relevant": 38,
-    "irrelevant": 42
+    "relevant": 89,
+    "irrelevant": 131
   },
-  "checking_method": "Each passage was read in its source document context and labelled 1 (answers/addresses the question) or 0 (different issue, narrative-only, or misleading word match). Labels and reasons are stored per row.",
+  "checking_method": "Each full passage was read in its source document context and labelled 1 (answers/addresses the question) or 0 (different issue, narrative-only, party contention, or misleading word match). Labels and reasons are stored per row. Cross-doc negatives from other same-split families simulate real Hybrid pools.",
   "exclusions": [
     "public_eval and shared_public_reference documents and all supplied reference passages are excluded from questions and passages",
     "family-a330c08ff684ecce is excluded because its train record shares 12-gram text with supplied reference passages",
-    "validation families family-aftaruddin-under-raiyat and family-anup-roy-pay-upgradation are held out from training completely"
+    "6 validation families (family-04bc7115a5805daf, family-0b08b41fd5416ac2, family-11edc6cbca692465, family-4c1f0b0c3734ecf5, family-6c659fa7c98f60d1, family-944b723c7f066c92) and all of their passages are held out from training completely"
   ],
   "path": "annotations/checked_pairs.jsonl"
 }

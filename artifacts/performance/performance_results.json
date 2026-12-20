@@ -7,23 +7,23 @@
   },
   "workload": {
     "queries": 10,
-    "configuration": "Hybrid (BM25 + MiniLM dense, RRF k=60), filters from each supplied query, top_k=10, full 244-record / 1,000,000-word corpus (6,864 passages)",
+    "configuration": "Hybrid (BM25 k1=1.2/b=0.75 + BAAI/bge-base-en-v1.5 max_len=512, RRF k=40, w_sparse=0.5), filters from each supplied query, top_k=10, full 244-record / 1,000,000-word corpus (6,864 passages)",
     "timed_operation": "query embedding + filtered Sparse/Dense ranking + RRF + result assembly; model load excluded"
   },
   "search_method_times_uncached": {
     "sparse": {
-      "mean_ms": 8.19,
-      "median_ms": 9.85,
+      "mean_ms": 7.18,
+      "median_ms": 7.23,
       "runs": 10
     },
     "dense": {
-      "mean_ms": 28.35,
-      "median_ms": 30.48,
+      "mean_ms": 138.63,
+      "median_ms": 147.82,
       "runs": 10
     },
     "hybrid": {
-      "mean_ms": 9.76,
-      "median_ms": 10.94,
+      "mean_ms": 8.47,
+      "median_ms": 9.28,
       "runs": 10
     }
   },
@@ -33,30 +33,30 @@
       "runs": 10,
       "cache_use": "none",
       "latency": {
-        "mean_ms": 33.37,
-        "median_ms": 32.91,
-        "min_ms": 28.09,
-        "max_ms": 38.09
+        "mean_ms": 152.07,
+        "median_ms": 140.42,
+        "min_ms": 111.8,
+        "max_ms": 265.79
       }
     },
     "after_cold_first_request": {
       "runs": 10,
       "cache_use": "cache miss, writes entry",
       "latency": {
-        "mean_ms": 36.78,
-        "median_ms": 35.15,
-        "min_ms": 29.96,
-        "max_ms": 57.62
+        "mean_ms": 137.23,
+        "median_ms": 134.58,
+        "min_ms": 109.71,
+        "max_ms": 174.84
       }
     },
     "after_warm_repeat_request": {
       "runs": 10,
       "cache_use": "10/10 warm hits",
       "latency": {
-        "mean_ms": 10.76,
-        "median_ms": 10.76,
-        "min_ms": 9.52,
-        "max_ms": 11.88
+        "mean_ms": 9.44,
+        "median_ms": 8.93,
+        "min_ms": 8.15,
+        "max_ms": 11.98
       }
     },
     "quality_check": {
@@ -76,10 +76,10 @@
       }
     },
     "memory_mib": {
-      "process_rss_before_measurements": 44.9,
-      "process_rss_after_models_loaded": 420.0,
-      "process_rss_after_uncached_queries": 424.6,
-      "process_rss_after_cached_passes": 425.7,
+      "process_rss_before_measurements": 43.3,
+      "process_rss_after_models_loaded": 759.3,
+      "process_rss_after_uncached_queries": 763.8,
+      "process_rss_after_cached_passes": 764.4,
       "note": "RSS is the whole Python process; model weights account for most of it. Caching results changes response time, not peak model RAM."
     },
     "decision": "Keep the cache: identical top-5 results for 10/10 queries, repeated request time drops sharply, no extra model RAM. Cache entries are per matter and version, so switching client or selecting a different response version cannot reuse stale results."

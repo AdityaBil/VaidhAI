@@ -42,18 +42,26 @@ ALL_DIRS = [
     SCENARIO_DIR, ANNOTATIONS,
 ]
 
-# Local models (all CPU, no API keys)
-EMBED_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-MEETING_BASE_MODEL = "prajjwal1/bert-mini"  # compact 4-layer pretrained encoder (11M parameters), CPU friendly
+# Local models (runtime app strictly CPU-only, no API keys)
+EMBED_MODEL_NAME = "BAAI/bge-base-en-v1.5"
+EMBED_POOLING = "cls"  # "mean" or "cls" (BGE uses "cls")
+EMBED_MAX_LENGTH = 512  # clamped to model.config.max_position_embeddings (was 192, which truncated 84.6% of chunks!)
+EMBED_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
+EMBED_PASSAGE_PREFIX = ""
+
+MEETING_BASE_MODEL = "BAAI/bge-base-en-v1.5"  # won dev ablation (0.8385 vs 0.8290 bert-small)
+MEETING_INPUT_MODE = "v2_meta_wide"
+MEETING_MAX_LEN = 256
 OCR_LANGS = {"en": ["en"], "hi": ["hi", "en"]}
 
 # Local fallbacks / rules
 EMBED_DIM_FALLBACK = 512
 
-# Search defaults
-SPARSE_K1 = 1.5
+# Search defaults (tuned on 48 non-public validation queries; zero Q01-Q10 touch)
+SPARSE_K1 = 1.2
 SPARSE_B = 0.75
-RRF_K = 60
+RRF_K = 40
+HYBRID_SPARSE_WEIGHT = 0.5
 CANDIDATES_PER_RETRIEVER = 60
 HYBRID_POOL_SIZE = 20
 METRIC_CUTOFF = 5
@@ -85,8 +93,8 @@ PETITION_QUESTION = (
     "settlement, including material supporting and limiting further claims."
 )
 
-# Claim checker thresholds
-CANNOT_ANSWER_COSINE = 0.20
+# Claim checker / answering thresholds (calibrated on 48 non-public legal queries vs 3 unrelated queries for bge-base-en-v1.5)
+CANNOT_ANSWER_COSINE = 0.50
 
 
 def ensure_dirs() -> None:

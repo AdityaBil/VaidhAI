@@ -162,6 +162,28 @@ def extract_pdf_page(path: Path | str, page_number: int, language: str = "en", m
 # CER evaluation for the controlled synthetic scans
 # ---------------------------------------------------------------------------
 
+DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+def normalize_ocr_text(text: str, language: str = "en") -> str:
+    """Explicit, optional post-OCR normalization stage.
+
+    Converts Devanagari digits to ASCII, fixes OCR letter 'O'/'o' inside digit
+    runs (e.g. '2O26' -> '2026'), normalises sentence-final danda confused with
+    ASCII '|', 'I', 'l', and visarga 'ः' used as ':' after Hindi words.
+    NEVER overwrites raw OCR output; raw and post-processed CER are reported separately.
+    """
+    out = unicodedata.normalize("NFC", text)
+    if language == "hi":
+        out = out.translate(DEVANAGARI_DIGITS)
+        out = re.sub(r"(?<=\d)[Oo](?=\d)", "0", out)
+        out = re.sub(r"(?<=[-/])[Oo](?=\d)", "0", out)
+        out = re.sub(r"([\u0900-\u097F])ः(?=\s|$|[A-Za-z0-9])", r"\1:", out)
+        out = re.sub(r"(?<=[\u0900-\u097F])[|Il](?=\s|$)", "।", out)
+        out = re.sub(r"(?<=\d)[|](?=\s|$)", "।", out)
+    return out
+
+
 def cer(prediction: str, reference: str, normalise: bool = True) -> dict[str, Any]:
     if normalise:
         p = normalize_for_cer(prediction)
@@ -190,9 +212,13 @@ def evaluate_ocr() -> dict[str, Any]:
         result = ocr_pdf_page(ref["path"], ref["page"], language=lang)
         exact = cer(result["text"], ref["reference_text"], normalise=False)
         norm = cer(result["text"], ref["reference_text"], normalise=True)
+        post_text = normalize_ocr_text(result["text"], language=lang)
+        post_exact = cer(post_text, ref["reference_text"], normalise=False)
+        post_norm = cer(post_text, ref["reference_text"], normalise=True)
         # Meaning-preservation checks for negation, amounts and invoice reference
         neg_ok = bool(re.search(r"\bNOT\b", result["text"])) if lang == "en" else ("नहीं" in result["text"])
         amt_tokens_pred = _token_set(r"(?:INR|Rs\.?)?\s?[\d०-९][\d,०-९]{2,}", result["text"])
+        amt_tokens_post = _token_set(r"(?:INR|Rs\.?)?\s?\d[\d,]{2,}", post_text)
         amt_tokens_ref = _token_set(r"(?:INR|Rs\.?)?\s?[\d०-९][\d,०-९]{2,}", ref["reference_text"])
         rows.append({
             "document_id": ref["document_id"],
@@ -208,16 +234,26 @@ def evaluate_ocr() -> dict[str, Any]:
             "cer_exact": round(exact["cer"], 4),
             "cer_normalised": round(norm["cer"], 4),
             "edits_normalised": norm["edits"],
+            "postprocessing_rule": (
+                "Optional labelled stage: Devanagari digits ०-९ -> ASCII 0-9, 'O'/'o' inside digit runs -> '0', "
+                "Devanagari visarga 'ः' after Hindi words -> ':', sentence-final '|','I','l' after Devanagari/digits -> '।'"
+                if lang == "hi" else "Unicode NFC only (no English text edits applied)"
+            ),
+            "ocr_text_postprocessed": post_text,
+            "cer_postprocessed_exact": round(post_exact["cer"], 4),
+            "cer_postprocessed_normalised": round(post_norm["cer"], 4),
+            "edits_postprocessed_normalised": post_norm["edits"],
             "negation_preserved": neg_ok,
             "amount_tokens_reference": sorted(amt_tokens_ref),
             "amount_tokens_prediction": sorted(amt_tokens_pred),
+            "amount_tokens_postprocessed": sorted(amt_tokens_post),
             "ocr_text": result["text"],
             "reference_text": ref["reference_text"],
             "ocr_boxes": result["boxes"],
             "limitation": (
-                "Hindi OCR misread Devanagari digits (४,८०,००० vs 4,80,000), dropped/duplicated words and "
-                "used Latin punctuation; English OCR read a full stop as a colon and changed line order. "
-                "Raw OCR text is kept untouched; numeric fields come from the authored ground truth only for scoring."
+                "Raw Hindi OCR misreads Devanagari digits (४,८०,००० vs 4,80,000), reads '2026' as '२O२6', "
+                "and confuses danda '।' with '|','I','l' and ':' with visarga 'ः'. Raw OCR text and raw CER are "
+                "kept untouched; the optional post-processed output/CER is reported separately."
             ) if lang == "hi" else (
                 "English OCR changed a full stop to a colon and placed the wrapped word 'paid.' after the next line. "
                 "Meaning (NOT, INR 480,000, INR 80,000) was preserved."
@@ -227,7 +263,10 @@ def evaluate_ocr() -> dict[str, Any]:
         "sample_size": len(rows),
         "mean_cer_exact": round(sum(r["cer_exact"] for r in rows) / len(rows), 4),
         "mean_cer_normalised": round(sum(r["cer_normalised"] for r in rows) / len(rows), 4),
+        "mean_cer_postprocessed_exact": round(sum(r["cer_postprocessed_exact"] for r in rows) / len(rows), 4),
+        "mean_cer_postprocessed_normalised": round(sum(r["cer_postprocessed_normalised"] for r in rows) / len(rows), 4),
         "normalisation": "Unicode NFC + whitespace collapse (same rule on prediction and reference)",
+        "postprocessing_note": "Raw OCR CER is always primary; optional post-processed CER uses Devanagari digit/punctuation normalization.",
     }
     write_json(config.INGEST_DIR / "ocr_evaluation.json", {"summary": summary, "items": rows})
     return {"summary": summary, "items": rows}
@@ -241,17 +280,25 @@ MONTHS = (
     "January|February|March|April|May|June|July|August|September|October|November|December|"
     "Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec"
 )
+HI_MONTHS = (
+    "जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर"
+)
 ENTITY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("AMOUNT", re.compile(r"(?:INR|Rs\.?|₹)\s?\d[\d,]*(?:\.\d+)?(?:/-)?")),
+    ("AMOUNT", re.compile(r"(?:INR|Rs\.?|₹)\s?[\d०-९][\d,०-९]*(?:\.\d+)?(?:/-)?")),
+    ("AMOUNT", re.compile(r"[\d०-९][\d,०-९]*(?:\.\d+)?\s*(?:रुपये|रु\.?)")),
     ("DATE", re.compile(rf"\b\d{{1,2}}\s+(?:{MONTHS})\s+\d{{4}}\b")),
     ("DATE", re.compile(rf"\b(?:{MONTHS})\s+\d{{1,2}},\s*\d{{4}}\b")),
-    ("LAW_REF", re.compile(r"\b(?:Section|s\.|Sec\.)\s*\d+[A-Za-z()]*\s+of\s+the\s+(?:Indian\s+)?[A-Z][A-Za-z ]+Act(?:,?\s*\d{4})?")),
+    ("DATE", re.compile(rf"[\d०-९]{{1,2}}\s+(?:{HI_MONTHS})\s+[\d०-९]{{4}}")),
+    ("LAW_REF", re.compile(r"\b(?:Section|s\.|Sec\.|sec\.)\s*\d+[A-Za-z()]*\s+of\s+the\s+(?:Indian\s+)?[A-Z][A-Za-z ]+Act(?:,?\s*\d{4})?")),
     ("LAW_REF", re.compile(r"\b(?:Indian Contract Act|Transfer of Property Act|Registration Act|Arbitration and Conciliation Act|Limitation Act|Specific Relief Act|Code of Civil Procedure)(?:,\s*\d{4})?")),
     ("LAW_REF", re.compile(r"\b(?:Article|Art\.)\s*\d+[A-Za-z()]*")),
+    ("LAW_REF", re.compile(r"\b(?:AIR\s+\d{4}\s+[A-Z]+\s+\d+|\(\d{4}\)\s+\d+\s+(?:SCC|SCR)\s+\d+)\b")),
+    ("LAW_REF", re.compile(r"\b(?:s\.|sec\.|Sec\.|ss\.)\s*\d+[A-Za-z()]*")),
     ("CASE_NAME", re.compile(r"\b[A-Z][A-Za-z.&']+(?:\s+[A-Z][A-Za-z.&']+){0,5}\s+(?:vs\.?|v\.)\s+[A-Z][A-Za-z.&']+(?:\s+[A-Z][A-Za-z.&']+){0,5}")),
     ("IDENTIFIER", re.compile(r"\b(?:INV|PO|OCR|TXN)-[A-Z0-9-]+\b")),
     ("IDENTIFIER", re.compile(r"\b[ABC]-[A-Z]+-\d+\b")),
     ("PARTY", re.compile(r"\b(?:Aster Components|Horizon Assemblies|Malabar Trading|Coastal Devices)\b")),
+    ("ORG", re.compile(r"\b[A-Z][A-Za-z0-9&.]*(?:\s+[A-Z][A-Za-z0-9&.]*){0,4}\s+(?:Pvt\.?\s*Ltd\.?|Private\s+Limited|Limited|Ltd\.?|LLP|Corp\.?|Corporation|Inc\.?)\b")),
 ]
 
 
@@ -538,9 +585,11 @@ def run_entity_check(ingestion: dict[str, Any]) -> dict[str, Any]:
         "all_returned_entities_including_unchecked_docs": len(preds),
         "dnf_note": "Entity matching requires exact source span AND exact label on the same document version.",
         "limitations": (
-            "Rules cover Indian amounts, English dates, party names, identifiers and common Act names only; "
-            "they miss Hindi dates/amounts, abbreviated citations and organisation names not in the party list. "
-            "The checked list is small (client PDFs + English scan) and is not a general NER benchmark."
+            "Rules cover Indian amounts (including Devanagari digits/रुपये), English & Hindi dates, known party names, "
+            "generic corporate suffixes (Ltd/LLP/Pvt Ltd/Corp), identifiers, Act names, and abbreviated citations (s./sec./Art./AIR/SCC). "
+            "Note: supplied Hindi Contract Act PDF p2 (statute-contract-source-hi) uses ABCDEE+Arial Unicode MS with a broken "
+            "legacy ToUnicode CMap (e.g., 'प्रस् थापिा'), so native extraction yields corrupted Devanagari with 0 rule entities. "
+            "The checked list (55 spans: client PDFs + English scan) is small and not a general NER benchmark."
         ),
         "expected": expected,
         "unmatched_examples": [

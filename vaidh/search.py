@@ -105,38 +105,92 @@ class BM25Index:
 # Embeddings: local sentence-transformer or deterministic hashing fallback
 # ---------------------------------------------------------------------------
 
-class MiniLMEmbedder:
-    backend = "sentence-transformers/all-MiniLM-L6-v2 (frozen, mean pooled)"
-    model_name = config.EMBED_MODEL_NAME
+class DenseEmbedder:
+    """Local transformer embedder (supports mean/cls pooling, prefixes, and full chunk windows).
 
-    def __init__(self):
+    Offline indexing can pass device='auto' to use CUDA when available; runtime SearchEngine
+    always loads on CPU.
+    """
+
+    def __init__(
+        self,
+        model_name: str | None = None,
+        pooling: str | None = None,
+        max_length: int | None = None,
+        query_prefix: str | None = None,
+        passage_prefix: str | None = None,
+        device: str = "cpu",
+    ):
         import torch
         from transformers import AutoModel, AutoTokenizer
 
-        torch.set_num_threads(max(1, min(8, (torch.get_num_threads() or 4))))
+        self.model_name = model_name or config.EMBED_MODEL_NAME
+        self.pooling = (pooling or config.EMBED_POOLING).lower()
+        self.query_prefix = config.EMBED_QUERY_PREFIX if query_prefix is None else query_prefix
+        self.passage_prefix = config.EMBED_PASSAGE_PREFIX if passage_prefix is None else passage_prefix
+        if device == "auto":
+            self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        else:
+            self.device = device
+        if self.device == "cpu":
+            torch.set_num_threads(max(1, min(8, (torch.get_num_threads() or 4))))
         self._torch = torch
-        self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
-        self.model = AutoModel.from_pretrained(self.model_name)
+        try:
+            self.tokenizer = AutoTokenizer.from_pretrained(self.model_name, local_files_only=True)
+            self.model = AutoModel.from_pretrained(self.model_name, local_files_only=True).to(self.device)
+        except Exception:
+            self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+            self.model = AutoModel.from_pretrained(self.model_name).to(self.device)
         self.model.eval()
         self.dim = int(self.model.config.hidden_size)
+        cfg_max = int(getattr(self.model.config, "max_position_embeddings", 512))
+        req_max = max_length or config.EMBED_MAX_LENGTH
+        self.max_length = min(req_max, cfg_max)
+        self.backend = f"{self.model_name} (frozen, {self.pooling} pooled, max_len={self.max_length})"
 
-    def encode(self, texts: list[str], batch_size: int = 32, max_length: int = 192, progress: bool = False) -> np.ndarray:
+    def encode(self, texts: list[str], batch_size: int = 32, max_length: int | None = None,
+               progress: bool = False, is_query: bool = False) -> np.ndarray:
         torch = self._torch
+        if not texts:
+            return np.zeros((0, self.dim), dtype=np.float32)
+        prefix = self.query_prefix if is_query else self.passage_prefix
+        pref_texts = [prefix + t for t in texts] if prefix else texts
+        ml = min(max_length or self.max_length, self.max_length)
+        # Sort by char length for minimal padding during bulk indexing
+        order = sorted(range(len(pref_texts)), key=lambda i: len(pref_texts[i])) if len(pref_texts) > batch_size else list(range(len(pref_texts)))
+        sorted_texts = [pref_texts[i] for i in order]
+        use_amp = self.device == "cuda"
         out: list[np.ndarray] = []
         with torch.no_grad():
-            for start in range(0, len(texts), batch_size):
-                batch = texts[start:start + batch_size]
-                enc = self.tokenizer(batch, padding=True, truncation=True, max_length=max_length, return_tensors="pt")
-                model_out = self.model(**enc)
-                mask = enc["attention_mask"].unsqueeze(-1).float()
-                summed = (model_out.last_hidden_state * mask).sum(dim=1)
-                counts = mask.sum(dim=1).clamp(min=1e-9)
-                emb = summed / counts
+            for start in range(0, len(sorted_texts), batch_size):
+                batch = sorted_texts[start:start + batch_size]
+                enc = self.tokenizer(batch, padding=True, truncation=True, max_length=ml, return_tensors="pt")
+                enc = {k: v.to(self.device) for k, v in enc.items()}
+                if use_amp:
+                    with torch.cuda.amp.autocast(dtype=torch.float16):
+                        model_out = self.model(**enc)
+                else:
+                    model_out = self.model(**enc)
+                hs = model_out.last_hidden_state.float()
+                if self.pooling == "cls":
+                    emb = hs[:, 0]
+                else:
+                    mask = enc["attention_mask"].unsqueeze(-1).float()
+                    emb = (hs * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-9)
                 emb = torch.nn.functional.normalize(emb, p=2, dim=1)
                 out.append(emb.cpu().numpy().astype(np.float32))
                 if progress and (start // batch_size) % 20 == 0:
-                    logger.info("Embedded %s/%s passages", min(start + batch_size, len(texts)), len(texts))
-        return np.vstack(out) if out else np.zeros((0, self.dim), dtype=np.float32)
+                    logger.info("Embedded %s/%s passages (%s)", min(start + batch_size, len(texts)), len(texts), self.device)
+        mat = np.vstack(out)
+        if order != list(range(len(pref_texts))):
+            inv = np.empty_like(mat)
+            for pos, orig_idx in enumerate(order):
+                inv[orig_idx] = mat[pos]
+            return inv
+        return mat
+
+
+MiniLMEmbedder = DenseEmbedder
 
 
 class HashingEmbedder:
@@ -145,8 +199,10 @@ class HashingEmbedder:
     backend = "deterministic_hashing_embedding (local fallback; not a semantic transformer)"
     model_name = "hashing-ngram-512"
     dim = config.EMBED_DIM_FALLBACK
+    max_length = config.EMBED_MAX_LENGTH
 
-    def encode(self, texts: list[str], batch_size: int = 64, max_length: int = 192, progress: bool = False) -> np.ndarray:
+    def encode(self, texts: list[str], batch_size: int = 64, max_length: int | None = None,
+               progress: bool = False, is_query: bool = False) -> np.ndarray:
         mat = np.zeros((len(texts), self.dim), dtype=np.float32)
         for i, text in enumerate(texts):
             toks = tokenize(text)
@@ -166,12 +222,12 @@ class HashingEmbedder:
         return mat
 
 
-def make_embedder(prefer_minilm: bool = True):
+def make_embedder(prefer_minilm: bool = True, device: str = "cpu"):
     if prefer_minilm:
         try:
-            return MiniLMEmbedder()
+            return DenseEmbedder(device=device)
         except Exception as exc:
-            logger.warning("MiniLM unavailable (%s); using deterministic hashing fallback", exc)
+            logger.warning("Dense transformer unavailable (%s); using deterministic hashing fallback", exc)
     return HashingEmbedder()
 
 
@@ -179,20 +235,20 @@ def make_embedder(prefer_minilm: bool = True):
 # Index build / metadata
 # ---------------------------------------------------------------------------
 
-def build_indexes(prefer_minilm: bool = True) -> dict[str, Any]:
+def build_indexes(prefer_minilm: bool = True, device: str = "auto", batch_size: int = 64) -> dict[str, Any]:
     config.ensure_dirs()
     chunks = read_jsonl(config.CORPUS_DIR / "chunks.jsonl")
     texts = [c["text"] for c in chunks]
     chunk_ids = [c["chunk_id"] for c in chunks]
     t0 = time.time()
-    bm25 = BM25Index().fit(texts)
+    bm25 = BM25Index(k1=config.SPARSE_K1, b=config.SPARSE_B).fit(texts)
     bm25.save(str(config.INDEX_DIR / "bm25.pkl"))
     sparse_seconds = time.time() - t0
-    logger.info("Sparse BM25 index built: %s chunks in %.2fs", len(chunks), sparse_seconds)
+    logger.info("Sparse BM25 index built (k1=%s, b=%s): %s chunks in %.2fs", config.SPARSE_K1, config.SPARSE_B, len(chunks), sparse_seconds)
 
-    embedder = make_embedder(prefer_minilm=prefer_minilm)
+    embedder = make_embedder(prefer_minilm=prefer_minilm, device=device)
     t1 = time.time()
-    emb = embedder.encode(texts, batch_size=32, progress=True)
+    emb = embedder.encode(texts, batch_size=batch_size, progress=True, is_query=False)
     dense_seconds = time.time() - t1
     np.save(config.INDEX_DIR / "dense_embeddings.npy", emb)
     write_json(config.INDEX_DIR / "chunk_ids.json", chunk_ids)
@@ -204,7 +260,9 @@ def build_indexes(prefer_minilm: bool = True) -> dict[str, Any]:
         "chunks": stats["chunks"],
         "chunk_ids": len(chunk_ids),
         "sparse": {
-            "method": "BM25 over word tokens, k1=1.5, b=0.75",
+            "method": f"BM25 over word tokens, k1={config.SPARSE_K1}, b={config.SPARSE_B}",
+            "k1": config.SPARSE_K1,
+            "b": config.SPARSE_B,
             "indexed_records": stats["documents_with_chunks"],
             "indexed_words": stats["words"],
             "indexed_chunks": len(chunks),
@@ -216,6 +274,10 @@ def build_indexes(prefer_minilm: bool = True) -> dict[str, Any]:
         "dense": {
             "backend": embedder.backend,
             "model_name": embedder.model_name,
+            "pooling": getattr(embedder, "pooling", "hash"),
+            "max_length": getattr(embedder, "max_length", config.EMBED_MAX_LENGTH),
+            "query_prefix": getattr(embedder, "query_prefix", ""),
+            "passage_prefix": getattr(embedder, "passage_prefix", ""),
             "is_fallback": isinstance(embedder, HashingEmbedder),
             "dimension": int(emb.shape[1]),
             "indexed_records": stats["documents_with_chunks"],
@@ -223,10 +285,19 @@ def build_indexes(prefer_minilm: bool = True) -> dict[str, Any]:
             "indexed_chunks": int(emb.shape[0]),
             "build_seconds": round(dense_seconds, 2),
             "index_file": "artifacts/index/dense_embeddings.npy",
-            "embedding_rule": "mean pooled token states, L2 normalised; chunk max_length=192 tokens",
+            "embedding_rule": (
+                f"{getattr(embedder, 'pooling', 'mean')} pooled token states, L2 normalised; "
+                f"chunk max_length={getattr(embedder, 'max_length', config.EMBED_MAX_LENGTH)} tokens"
+            ),
         },
         "hybrid": {
-            "method": "Reciprocal Rank Fusion (RRF), k=60, over sparse top-60 and dense top-60 filtered candidates",
+            "method": (
+                f"Weighted Reciprocal Rank Fusion (RRF), k={config.RRF_K}, "
+                f"w_sparse={config.HYBRID_SPARSE_WEIGHT}, w_dense={round(1.0 - config.HYBRID_SPARSE_WEIGHT, 3)}, "
+                f"over sparse top-{config.CANDIDATES_PER_RETRIEVER} and dense top-{config.CANDIDATES_PER_RETRIEVER} filtered candidates"
+            ),
+            "rrf_k": config.RRF_K,
+            "w_sparse": config.HYBRID_SPARSE_WEIGHT,
             "reuses_indexes": ["artifacts/index/bm25.pkl", "artifacts/index/dense_embeddings.npy"],
         },
     }
@@ -260,11 +331,16 @@ def filter_mask(chunks: list[dict[str, Any]], court: str | None = None,
     return mask, notes
 
 
-def rrf_fuse(rankings: list[list[tuple[int, float]]], k: int = config.RRF_K) -> list[tuple[int, float]]:
+def rrf_fuse(rankings: list[list[tuple[int, float]]], k: int = config.RRF_K,
+             weights: list[float] | None = None) -> list[tuple[int, float]]:
+    if weights is None:
+        weights = [1.0] * len(rankings)
     scores: dict[int, float] = {}
-    for ranking in rankings:
+    for w, ranking in zip(weights, rankings):
+        if w <= 0 or not ranking:
+            continue
         for rank, (idx, _score) in enumerate(ranking, start=1):
-            scores[idx] = scores.get(idx, 0.0) + 1.0 / (k + rank)
+            scores[idx] = scores.get(idx, 0.0) + w / (k + rank)
     return sorted(scores.items(), key=lambda x: (-x[1], x[0]))
 
 
@@ -290,13 +366,32 @@ class SearchEngine:
                 self.dense_error = {"message": f"Dense index not available: {exc}", "failed_step": "load_dense_index"}
 
     @property
+    def index_fingerprint(self) -> str:
+        dm = self.meta.get("dense", {})
+        sm = self.meta.get("sparse", {})
+        hm = self.meta.get("hybrid", {})
+        return (
+            f"{dm.get('model_name')}|{dm.get('pooling','mean')}|{dm.get('max_length',config.EMBED_MAX_LENGTH)}|"
+            f"k1={sm.get('k1',config.SPARSE_K1)}|b={sm.get('b',config.SPARSE_B)}|"
+            f"rrf={hm.get('rrf_k',config.RRF_K)}|ws={hm.get('w_sparse',config.HYBRID_SPARSE_WEIGHT)}"
+        )
+
+    @property
     def embedder(self):
         if self._embedder is None:
             if self.meta["dense"].get("is_fallback"):
                 self._embedder = HashingEmbedder()
             else:
                 try:
-                    self._embedder = MiniLMEmbedder()
+                    dm = self.meta["dense"]
+                    self._embedder = DenseEmbedder(
+                        model_name=dm.get("model_name", config.EMBED_MODEL_NAME),
+                        pooling=dm.get("pooling", config.EMBED_POOLING),
+                        max_length=dm.get("max_length", config.EMBED_MAX_LENGTH),
+                        query_prefix=dm.get("query_prefix", config.EMBED_QUERY_PREFIX),
+                        passage_prefix=dm.get("passage_prefix", config.EMBED_PASSAGE_PREFIX),
+                        device="cpu",
+                    )
                 except Exception as exc:
                     raise DenseUnavailable(
                         "Local embedding model could not be loaded. Sparse search is still usable.",
@@ -306,7 +401,7 @@ class SearchEngine:
 
     def embed_query(self, query: str) -> np.ndarray:
         if query not in self._query_embed_cache:
-            vec = self.embedder.encode([query], batch_size=1)[0]
+            vec = self.embedder.encode([query], batch_size=1, is_query=True)[0]
             self._query_embed_cache[query] = vec
         return self._query_embed_cache[query]
 
@@ -333,7 +428,7 @@ class SearchEngine:
         """Run one method with filters applied consistently before ranking."""
         method = method.lower()
         filter_key = f"{court}|{date_to}|{doc_type}"
-        cache_key = f"{method}|{filter_key}|{top_k}|{query}"
+        cache_key = f"{self.index_fingerprint}|{method}|{filter_key}|{top_k}|{query}"
         if use_cache and cache_key in self._search_cache:
             results = self._search_cache[cache_key]
             return {"method": method, "query": query, "results": results, "filter_notes": self._search_cache.get(cache_key + "|notes"),
@@ -360,7 +455,9 @@ class SearchEngine:
                 dense_c = []
                 degraded = exc.as_dict()
                 logger.warning("Dense unavailable during hybrid search; degrading to Sparse: %s", exc.message)
-            fused = rrf_fuse([sparse_c, dense_c], k=config.RRF_K)[:top_k]
+            w_sparse = float(self.meta.get("hybrid", {}).get("w_sparse", config.HYBRID_SPARSE_WEIGHT))
+            rrf_k = int(self.meta.get("hybrid", {}).get("rrf_k", config.RRF_K))
+            fused = rrf_fuse([sparse_c, dense_c], k=rrf_k, weights=[w_sparse, 1.0 - w_sparse] if dense_c else [1.0, 0.0])[:top_k]
             s_map = dict(sparse_c)
             d_map = dict(dense_c)
             per_scores = [{"bm25": s_map.get(i), "dense_cosine": d_map.get(i)} for i, _ in fused]

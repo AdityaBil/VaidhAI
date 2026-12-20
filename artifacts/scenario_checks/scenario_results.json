@@ -143,7 +143,7 @@
           "status": "error",
           "failed_step": "open_pdf",
           "message": "Cannot open PDF: deliberately_unreadable.pdf",
-          "detail": "Failed to open file 'C:\\\\Users\\\\adity\\\\AppData\\\\Local\\\\Temp\\\\vaidh_fail_hzhpjdaf\\\\deliberately_unreadable.pdf' as type pdf."
+          "detail": "Failed to open file 'C:\\\\Users\\\\adity\\\\AppData\\\\Local\\\\Temp\\\\vaidh_fail_ets2jhe6\\\\deliberately_unreadable.pdf' as type pdf."
         },
         "dense_unavailable": {
           "status": "degraded_but_usable",

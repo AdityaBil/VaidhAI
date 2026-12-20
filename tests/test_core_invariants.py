@@ -222,7 +222,8 @@ def test_reranker_public_eval_uses_shared_pools_and_no_leakage() -> None:
     assert train_fams.isdisjoint(val_fams)
 
     refs = read_jsonl(config.REFERENCES_PATH)
-    ref_doc_ids = {ref["document_id"] for row in refs for ref in row.get("reference_passages", [])}
+    ref_doc_ids = {ref["document_id"] for row in refs for ref in row.get("relevant_passages", [])}
+    assert ref_doc_ids, "expected non-empty reference document set"
     pair_doc_ids = {r["document_id"] for r in pairs}
     assert pair_doc_ids.isdisjoint(ref_doc_ids)
 
@@ -259,8 +260,12 @@ def test_evaluate_rerankers_public_shares_exact_pool(tmp_path: Path, monkeypatch
             }
 
     class FakeExtractor:
-        def features(self, question: str, passages: list[str]) -> np.ndarray:
-            return np.array([[float(i), 0.1 * i, 0.5, 2.0] for i in range(len(passages))], dtype=np.float64)
+        def features(self, question: str, passages: list[str], mode: str = "zclean7") -> np.ndarray:
+            ncols = 7 if mode == "zclean7" else 4
+            return np.array(
+                [[float(i), 0.1 * i, 0.5, 0.4, 0.2, 0.0, 2.0][:ncols] for i in range(len(passages))],
+                dtype=np.float64,
+            )
 
     eng = FakeEngine()
     out = reranker.evaluate_rerankers_public(eng, extractor=FakeExtractor())
@@ -316,3 +321,89 @@ def test_meeting_examples_input_excludes_labels() -> None:
         assert "public_eval" not in mi
         assert "label_id" not in mi
         assert "reference_status" not in mi
+
+
+# ---------------------------------------------------------------------------
+# 7. Regression tests for deep optimization upgrades
+# ---------------------------------------------------------------------------
+
+def test_normalize_ocr_text_converts_devanagari_digits_without_mutating_raw() -> None:
+    from vaidh import ingestion
+
+    raw = "राशि ४,८०,००० रुपये, वर्षः २O२6, नियमI"
+    norm = ingestion.normalize_ocr_text(raw, language="hi")
+    assert "४,८०,०००" in raw  # caller's raw string is immutable
+    assert "4,80,000" in norm
+    assert "2026" in norm
+    assert "वर्ष:" in norm
+    assert "नियम।" in norm
+
+
+def test_meeting_v2_meta_wide_excludes_speaker_names_and_labels() -> None:
+    _, label_names = meeting_model.load_label_schema()
+    l2i = {name: i for i, name in enumerate(label_names)}
+    examples = meeting_model.make_examples("public_eval", l2i, input_mode="v2_meta_wide")
+    assert len(examples) == 337
+    speaker_names = {ex["speaker"] for ex in examples if ex.get("speaker")}
+    for ex in examples:
+        mi = ex["model_input"]
+        header = mi.split(" | P2:")[0]
+        assert "[TGT]" in mi and "[/TGT]" in mi
+        assert "public_eval" not in mi
+        assert "reference_status" not in mi
+        for sp in speaker_names:
+            assert sp not in header
+        for lab in label_names:
+            assert lab not in header
+
+
+def test_search_index_fingerprint_tracks_model_and_weights() -> None:
+    from vaidh.search import SearchEngine
+
+    eng = SearchEngine(load_dense=False)
+    fp = eng.index_fingerprint
+    assert config.EMBED_MODEL_NAME in fp
+    assert f"k1={config.SPARSE_K1}" in fp
+    assert f"rrf={config.RRF_K}" in fp
+    assert f"ws={config.HYBRID_SPARSE_WEIGHT}" in fp
+
+
+def test_claims_handles_passive_negation_and_ligature(isolated_access: MatterAccess) -> None:
+    # NFKC ligature normalization inside _norm should match "certiﬁcate" against "certificate"
+    assert "certificate" in claims._norm("no-dues certiﬁcate")
+    # Negated settlement denial must not be accepted as supported
+    ev = {"document_id": "matter-a-response", "version_id": "v1", "offset_start": 0, "offset_end": 400}
+    res = claims.check_claim(
+        claim="Client A's reply confirms that the invoice was settled in full and no sum remains due.",
+        evidence=ev,
+        claim_matter="matter-a",
+        access=isolated_access,
+    )
+    assert res["decision"] != "supported"
+
+
+def test_reranker_reuses_precomputed_passage_embeddings() -> None:
+    class StubBM25:
+        doc_len = np.array([10.0, 12.0])
+        k1 = 1.2
+        b = 0.75
+        idf = {"section": 1.0, "penalty": 1.5}
+
+    class FailOnPassageEncode:
+        def encode(self, texts: list[str], batch_size: int = 32, is_query: bool = False) -> np.ndarray:
+            assert is_query, "passage embedding should come from engine.embeddings, not embedder.encode"
+            return np.array([[1.0, 0.0, 0.0]], dtype=np.float32)
+
+    class StubEngine:
+        bm25 = StubBM25()
+        dense_available = True
+        embeddings = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float32)
+        embedder = FailOnPassageEncode()
+
+        def embed_query(self, text: str) -> np.ndarray:
+            return np.array([1.0, 0.0, 0.0], dtype=np.float32)
+
+    ext = reranker.FeatureExtractor(StubEngine())
+    X = ext.features("section penalty", ["Section 74 penalty", "Unrelated text"], chunk_indices=[0, 1])
+    assert X.shape == (2, len(reranker.FEATURES))
+    assert X[0, 1] > X[1, 1]  # cosine_z favours chunk 0 aligned with query vector

@@ -4,3 +4,9 @@
 2026-12-20 13:54:13,713 | INFO | vaidh.reranker | Config no_hard_negatives: selected C=10.0, validation MRR@5=1.0000
 2026-12-20 13:54:13,742 | INFO | vaidh.reranker | Frozen model full_with_hard_negatives: C=0.1, train_rows=64, coef={'bm25_score': 0.164542, 'cosine_similarity': 0.396769, 'term_coverage': 0.440176, 'log_passage_length': 0.047309}
 2026-12-20 13:54:13,768 | INFO | vaidh.reranker | Frozen model no_hard_negatives: C=10.0, train_rows=48, coef={'bm25_score': -0.607864, 'cosine_similarity': 2.039768, 'term_coverage': 1.288788, 'log_passage_length': 0.497675}
+2026-12-20 21:17:43,588 | INFO | vaidh.reranker | Checked pairs: 220 rows (164 train / 18 fams, 56 validation / 6 fams)
+2026-12-20 21:20:13,572 | INFO | vaidh.reranker | Embedded 48 questions and 161 passages in 150.0s
+2026-12-20 21:20:13,998 | INFO | vaidh.reranker | Config full_with_hard_negatives: selected C=0.03, CV MRR@5=0.9398, val MRR@5=0.9583
+2026-12-20 21:20:14,301 | INFO | vaidh.reranker | Config no_hard_negatives: selected C=0.01, CV MRR@5=0.9722, val MRR@5=0.9167
+2026-12-20 21:20:14,402 | INFO | vaidh.reranker | Frozen model full_with_hard_negatives: kind=pairwise C=0.03 train_rows=164 coef={'bm25_z': 0.627905, 'cosine_z': 0.355298, 'term_coverage': 0.36835, 'idf_coverage': 0.126161, 'bigram_overlap': -0.033029, 'section_match': -0.130522, 'log_passage_length': -0.023745} neg_warn=[]
+2026-12-20 21:20:14,466 | INFO | vaidh.reranker | Frozen model no_hard_negatives: kind=pairwise C=0.01 train_rows=115 coef={'bm25_z': 0.334959, 'cosine_z': 0.246717, 'term_coverage': 0.23069, 'idf_coverage': 0.210804, 'bigram_overlap': 0.138075, 'section_match': 0.1029, 'log_passage_length': 0.050569} neg_warn=[]

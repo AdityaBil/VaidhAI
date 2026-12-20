@@ -24,8 +24,8 @@ MAX_LEN = 128
 NEIGHBOUR_WORDS = 22
 BATCH_SIZE = 32
 TUNING_RUNS = [
-    {"lr": 1e-4, "epochs": 4, "weight_decay": 0.01, "class_weight": "balanced"},
-    {"lr": 5e-5, "epochs": 3, "weight_decay": 0.01, "class_weight": "balanced"},
+    {"lr": 5e-5, "epochs": 6, "weight_decay": 0.01, "cw_alpha": 0.5, "label_smoothing": 0.05},
+    {"lr": 3e-5, "epochs": 6, "weight_decay": 0.01, "cw_alpha": 0.5, "label_smoothing": 0.05},
 ]
 
 
@@ -35,14 +35,58 @@ def load_label_schema() -> tuple[list[int], list[str]]:
     return [l["id"] for l in labels], [l["name"] for l in labels]
 
 
-def build_context_text(spans: list[dict[str, Any]], i: int) -> str:
-    """Fixed context rule used for initial and fine-tuned models: previous + target + next span."""
-    prev = spans[i - 1]["text"].strip() if i > 0 else ""
+def _pos_bucket(i: int, n: int) -> str:
+    r = i / max(1, n)
+    if r < 0.2:
+        return "start"
+    if r < 0.45:
+        return "early_mid"
+    if r < 0.75:
+        return "late_mid"
+    return "end"
+
+
+def build_context_text(spans: list[dict[str, Any]], i: int, mode: str = "v0_baseline") -> str:
+    """Fixed leak-free context rule used identically for initial and fine-tuned models.
+
+    Never includes speaker names, gold labels, annotation-origin fields, or split IDs.
+    """
     target = spans[i]["text"].strip()
-    nxt = spans[i + 1]["text"].strip() if i + 1 < len(spans) else ""
-    prev = " ".join(prev.split()[-NEIGHBOUR_WORDS:])
-    nxt = " ".join(nxt.split()[:NEIGHBOUR_WORDS])
-    return f"{prev} [CTX] {target} [CTX] {nxt}".strip()
+    if mode == "v0_baseline":
+        prev = spans[i - 1]["text"].strip() if i > 0 else ""
+        nxt = spans[i + 1]["text"].strip() if i + 1 < len(spans) else ""
+        prev = " ".join(prev.split()[-NEIGHBOUR_WORDS:])
+        nxt = " ".join(nxt.split()[:NEIGHBOUR_WORDS])
+        return f"{prev} [CTX] {target} [CTX] {nxt}".strip()
+    n = len(spans)
+    cur_t = spans[i].get("turn_id")
+    cur_sp = spans[i].get("speaker")
+    prev_same_turn = "same_turn" if (i > 0 and spans[i - 1].get("turn_id") == cur_t) else "new_turn"
+    prev_same_spk = "same_spk" if (i > 0 and spans[i - 1].get("speaker") == cur_sp) else "chg_spk"
+    nxt_same_turn = "same_turn_next" if (i + 1 < n and spans[i + 1].get("turn_id") == cur_t) else "end_turn"
+    pb = _pos_bucket(i, n)
+    pct = int(round(100 * i / max(1, n - 1)))
+    is_q = "qmark" if target.endswith("?") else "stmt"
+    wlen = len(target.split())
+    meta = f"pos={pb}({pct}%) | {prev_same_turn} | {prev_same_spk} | {nxt_same_turn} | words={wlen} | {is_q}"
+    if mode == "v2_meta_wide":
+        prev2 = " ".join(spans[i - 2]["text"].strip().split()[-20:]) if i > 1 else ""
+        prev1 = " ".join(spans[i - 1]["text"].strip().split()[-36:]) if i > 0 else ""
+        nxt1 = " ".join(spans[i + 1]["text"].strip().split()[:36]) if i + 1 < n else ""
+        nxt2 = " ".join(spans[i + 2]["text"].strip().split()[:20]) if i + 2 < n else ""
+        pt = "same" if (i > 0 and spans[i - 1].get("turn_id") == cur_t) else "prev"
+        nt = "same" if (i + 1 < n and spans[i + 1].get("turn_id") == cur_t) else "next"
+        return f"{meta} | P2: {prev2} | P1({pt}): {prev1} [TGT] {target} [/TGT] N1({nt}): {nxt1} | N2: {nxt2}"
+    if mode == "v3_deberta_clean":
+        prev2 = " ".join(spans[i - 2]["text"].strip().split()[-24:]) if i > 1 else ""
+        prev1 = " ".join(spans[i - 1]["text"].strip().split()[-40:]) if i > 0 else ""
+        nxt1 = " ".join(spans[i + 1]["text"].strip().split()[:40]) if i + 1 < n else ""
+        nxt2 = " ".join(spans[i + 2]["text"].strip().split()[:24]) if i + 2 < n else ""
+        pt = "same turn" if (i > 0 and spans[i - 1].get("turn_id") == cur_t) else "prior turn"
+        nt = "same turn" if (i + 1 < n and spans[i + 1].get("turn_id") == cur_t) else "next turn"
+        head = f"Meeting position: {pb} ({pct}%). Turn: {prev_same_turn.replace('_', ' ')}, {nxt_same_turn.replace('_', ' ')}. Length: {wlen} words."
+        return f"{head} Earlier: {prev2} // Previous ({pt}): {prev1} >> TARGET: {target} << Following ({nt}): {nxt1} // Later: {nxt2}"
+    raise ValueError(f"Unknown meeting input mode: {mode}")
 
 
 def load_split(split: str) -> list[dict[str, Any]]:
@@ -58,7 +102,7 @@ def load_split(split: str) -> list[dict[str, Any]]:
     return out
 
 
-def make_examples(split: str, label_to_id: dict[str, int]) -> list[dict[str, Any]]:
+def make_examples(split: str, label_to_id: dict[str, int], input_mode: str = "v0_baseline") -> list[dict[str, Any]]:
     examples = []
     for meeting in load_split(split):
         spans = meeting["spans"]
@@ -76,7 +120,7 @@ def make_examples(split: str, label_to_id: dict[str, int]) -> list[dict[str, Any
                 "offset_end": s["offset_end"],
                 "label": s["label"],
                 "label_id": label_to_id[s["label"]],
-                "model_input": build_context_text(spans, i),
+                "model_input": build_context_text(spans, i, mode=input_mode),
             })
     return examples
 
@@ -88,17 +132,20 @@ def _set_seed(seed: int = 42) -> None:
     torch.manual_seed(seed)
 
 
-def _predict_examples(model, tokenizer, examples: list[dict[str, Any]], label_names: list[str], batch_size: int = 64) -> list[dict[str, Any]]:
+def _predict_examples(model, tokenizer, examples: list[dict[str, Any]], label_names: list[str],
+                      batch_size: int = 64, max_len: int | None = None, device: str = "cpu") -> list[dict[str, Any]]:
     import torch
     model.eval()
+    ml = max_len or MAX_LEN
     out = []
     texts = [e["model_input"] for e in examples]
     with torch.no_grad():
         for start in range(0, len(texts), batch_size):
             batch = texts[start:start + batch_size]
-            enc = tokenizer(batch, padding=True, truncation=True, max_length=MAX_LEN, return_tensors="pt")
+            enc = tokenizer(batch, padding=True, truncation=True, max_length=ml, return_tensors="pt")
+            enc = {k: v.to(device) for k, v in enc.items()}
             logits = model(**enc).logits
-            probs = torch.softmax(logits, dim=-1).cpu().numpy()
+            probs = torch.softmax(logits.float(), dim=-1).cpu().numpy()
             preds = probs.argmax(axis=-1)
             for j, e in enumerate(examples[start:start + batch_size]):
                 out.append({
@@ -142,97 +189,176 @@ def score_predictions(preds: list[dict[str, Any]], label_ids: list[int], label_n
 
 
 def _train_one(tokenizer, base_name: str, train_examples: list[dict[str, Any]],
-               lr: float, epochs: int, weight_decay: float, label_names: list[str],
-               log_prefix: str, class_weight: str | None = None) -> tuple[Any, list[dict[str, Any]]]:
+               dev_examples: list[dict[str, Any]] | None,
+               label_ids: list[int], label_names: list[str],
+               lr: float, epochs: int, weight_decay: float,
+               log_prefix: str, cw_alpha: float = 0.0, label_smoothing: float = 0.0,
+               max_len: int = MAX_LEN, batch_size: int = BATCH_SIZE, grad_accum: int = 1,
+               warmup_ratio: float = 0.1, patience: int = 2, seed: int = 42,
+               device: str = "cpu") -> tuple[Any, list[dict[str, Any]], dict[str, Any]]:
+    import copy
     import torch
     from torch.utils.data import DataLoader, TensorDataset
     from transformers import AutoModelForSequenceClassification
 
-    loss_weight = None
-    if class_weight == "balanced":
-        counts = np.bincount([e["label_id"] for e in train_examples], minlength=len(label_names)).astype(float)
-        weights = len(train_examples) / (len(label_names) * np.maximum(counts, 1.0))
-        loss_weight = torch.tensor(weights, dtype=torch.float)
+    use_cuda = device == "cuda" and torch.cuda.is_available()
+    dev_t = torch.device("cuda" if use_cuda else "cpu")
+    use_amp = use_cuda
 
-    _set_seed(42)
+    loss_weight = None
+    if cw_alpha and cw_alpha > 0.0:
+        counts = np.bincount([e["label_id"] for e in train_examples], minlength=len(label_names)).astype(float)
+        weights = (len(train_examples) / (len(label_names) * np.maximum(counts, 1.0))) ** cw_alpha
+        weights = weights / np.mean(weights)
+        loss_weight = torch.tensor(weights, dtype=torch.float, device=dev_t)
+
+    _set_seed(seed)
+    if use_cuda:
+        torch.cuda.manual_seed_all(seed)
     model = AutoModelForSequenceClassification.from_pretrained(base_name, num_labels=len(label_names))
-    model.train()
+    model.to(dev_t)
     train_texts = [e["model_input"] for e in train_examples]
     train_labels = [e["label_id"] for e in train_examples]
-    enc = tokenizer(train_texts, padding=True, truncation=True, max_length=MAX_LEN, return_tensors="pt")
+    enc = tokenizer(train_texts, padding=True, truncation=True, max_length=max_len, return_tensors="pt")
     ds = TensorDataset(enc["input_ids"], enc["attention_mask"], torch.tensor(train_labels, dtype=torch.long))
-    loader = DataLoader(ds, batch_size=BATCH_SIZE, shuffle=True, generator=torch.Generator().manual_seed(42))
+    loader = DataLoader(ds, batch_size=batch_size, shuffle=True, generator=torch.Generator().manual_seed(seed))
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
-    total_steps = max(1, len(loader) * epochs)
-    warmup = max(1, int(0.1 * total_steps))
+    steps_per_ep = max(1, math.ceil(len(loader) / max(1, grad_accum)))
+    total_steps = max(1, steps_per_ep * epochs)
+    warmup = max(1, int(warmup_ratio * total_steps))
+    scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+
     log: list[dict[str, Any]] = []
-    step = 0
+    opt_step = 0
+    best_dev_macro = -1.0
+    best_dev_score = None
+    best_epoch = 0
+    best_state = None
+    no_improve = 0
     t0 = time.time()
     for epoch in range(1, epochs + 1):
+        model.train()
         epoch_loss = 0.0
         n_batches = 0
-        for input_ids, attention_mask, labels in loader:
-            step += 1
-            # linear warmup then linear decay
-            if step <= warmup:
-                lr_now = lr * step / warmup
-            else:
-                lr_now = lr * max(0.0, (total_steps - step) / max(1, total_steps - warmup))
-            for g in optimizer.param_groups:
-                g["lr"] = lr_now
-            optimizer.zero_grad()
-            outputs = model(input_ids=input_ids, attention_mask=attention_mask)
-            loss = torch.nn.functional.cross_entropy(outputs.logits, labels, weight=loss_weight)
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            optimizer.step()
-            epoch_loss += float(loss.item())
+        optimizer.zero_grad(set_to_none=True)
+        for bi, (input_ids, attention_mask, labels) in enumerate(loader, start=1):
+            input_ids = input_ids.to(dev_t, non_blocking=use_cuda)
+            attention_mask = attention_mask.to(dev_t, non_blocking=use_cuda)
+            labels = labels.to(dev_t, non_blocking=use_cuda)
+            with torch.cuda.amp.autocast(enabled=use_amp, dtype=torch.float16):
+                outputs = model(input_ids=input_ids, attention_mask=attention_mask)
+                raw_loss = torch.nn.functional.cross_entropy(
+                    outputs.logits, labels, weight=loss_weight, label_smoothing=label_smoothing
+                )
+                loss = raw_loss / max(1, grad_accum)
+            scaler.scale(loss).backward()
+            epoch_loss += float(raw_loss.item())
             n_batches += 1
-            if n_batches % 20 == 0:
-                msg = f"{log_prefix} epoch {epoch} batch {n_batches}/{len(loader)} loss {epoch_loss / n_batches:.4f} lr {lr_now:.2e}"
-                logger.info(msg)
-                log.append({"event": "batch", "epoch": epoch, "batch": n_batches, "avg_loss": round(epoch_loss / n_batches, 4), "lr": lr_now})
-        entry = {"event": "epoch_end", "epoch": epoch, "epoch_loss": round(epoch_loss / max(1, n_batches), 4),
-                 "elapsed_seconds": round(time.time() - t0, 1)}
+            if bi % grad_accum == 0 or bi == len(loader):
+                opt_step += 1
+                if opt_step <= warmup:
+                    lr_now = lr * opt_step / warmup
+                else:
+                    prog = (opt_step - warmup) / max(1, total_steps - warmup)
+                    lr_now = lr * 0.5 * (1.0 + math.cos(math.pi * min(1.0, prog)))
+                for g in optimizer.param_groups:
+                    g["lr"] = lr_now
+                scaler.unscale_(optimizer)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                scaler.step(optimizer)
+                scaler.update()
+                optimizer.zero_grad(set_to_none=True)
+        entry: dict[str, Any] = {
+            "event": "epoch_end", "epoch": epoch,
+            "epoch_loss": round(epoch_loss / max(1, n_batches), 4),
+            "elapsed_seconds": round(time.time() - t0, 1),
+        }
+        if dev_examples:
+            dev_preds = _predict_examples(model, tokenizer, dev_examples, label_names,
+                                          batch_size=64, max_len=max_len, device=str(dev_t))
+            dev_sc = score_predictions(dev_preds, label_ids, label_names)
+            entry["dev_macro_f1"] = dev_sc["macro_f1"]
+            entry["dev_micro_f1"] = dev_sc["micro_f1"]
+            logger.info("%s epoch %s/%s loss=%.4f dev_macro=%.4f dev_micro=%.4f elapsed=%.1fs",
+                        log_prefix, epoch, epochs, entry["epoch_loss"], dev_sc["macro_f1"], dev_sc["micro_f1"], entry["elapsed_seconds"])
+            if dev_sc["macro_f1"] > best_dev_macro:
+                best_dev_macro = dev_sc["macro_f1"]
+                best_dev_score = dev_sc
+                best_epoch = epoch
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+                no_improve = 0
+            else:
+                no_improve += 1
+                if patience and no_improve >= patience:
+                    log.append(entry)
+                    logger.info("%s early stop at epoch %s (best epoch %s dev_macro=%.4f)", log_prefix, epoch, best_epoch, best_dev_macro)
+                    break
+        else:
+            logger.info("%s epoch %s done: loss %.4f elapsed %.1fs", log_prefix, epoch, entry["epoch_loss"], entry["elapsed_seconds"])
         log.append(entry)
-        logger.info("%s epoch %s done: loss %.4f elapsed %.1fs", log_prefix, epoch, entry["epoch_loss"], entry["elapsed_seconds"])
-    return model, log
+
+    if best_state is not None:
+        model.load_state_dict(best_state)
+    model.to("cpu")
+    meta = {"best_epoch": best_epoch or epochs, "device_used": str(dev_t), "amp_fp16": use_amp,
+            "best_dev_score": best_dev_score}
+    return model, log, meta
 
 
-def train_and_evaluate() -> dict[str, Any]:
-    """Train initial/fine-tuned meeting models, tune on dev, evaluate on public_eval, save artifacts."""
+def train_and_evaluate(device: str = "auto", model_path_override: str | None = None,
+                       input_mode: str | None = None, max_len: int | None = None,
+                       runs: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Train initial/fine-tuned meeting models, tune on dev, evaluate on public_eval once, save artifacts."""
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     config.ensure_dirs()
     torch.set_num_threads(max(1, min(8, os.cpu_count() or 4)))
+    if device == "auto":
+        run_device = "cuda" if torch.cuda.is_available() else "cpu"
+    else:
+        run_device = device
+    base_source = model_path_override or config.MEETING_BASE_MODEL
+    mode = input_mode or config.MEETING_INPUT_MODE
+    ml = int(max_len or config.MEETING_MAX_LEN)
+    run_grid = runs or TUNING_RUNS
+
     label_ids, label_names = load_label_schema()
     label_to_id = {n: i for i, n in enumerate(label_names)}
-    train_examples = make_examples("train", label_to_id)
-    dev_examples = make_examples("dev", label_to_id)
-    eval_examples = make_examples("public_eval", label_to_id)
+    train_examples = make_examples("train", label_to_id, input_mode=mode)
+    dev_examples = make_examples("dev", label_to_id, input_mode=mode)
+    eval_examples = make_examples("public_eval", label_to_id, input_mode=mode)
+    ctx_desc = (
+        f"previous span (last {NEIGHBOUR_WORDS} words) + ' [CTX] ' + target span + ' [CTX] ' + next span (first {NEIGHBOUR_WORDS} words); max_length={ml}"
+        if mode == "v0_baseline"
+        else f"mode={mode} (position bucket/%, turn transition, same/change speaker flag, length, qmark, +/-2 neighbour spans, [TGT]/[/TGT] markers; no speaker names or labels); max_length={ml}"
+    )
     dataset_stats = {
         "train_meetings": len({e["meeting_id"] for e in train_examples}), "train_spans": len(train_examples),
         "dev_meetings": len({e["meeting_id"] for e in dev_examples}), "dev_spans": len(dev_examples),
         "public_eval_meetings": len({e["meeting_id"] for e in eval_examples}), "public_eval_spans": len(eval_examples),
         "base_model": config.MEETING_BASE_MODEL,
-        "context_rule": f"previous span (last {NEIGHBOUR_WORDS} words) + ' [CTX] ' + target span + ' [CTX] ' + next span (first {NEIGHBOUR_WORDS} words); max_length={MAX_LEN}",
-        "loss": "cross-entropy with inverse-frequency class weights (from train split only); initial baseline uses the untrained head",
-        "model_inputs": ["context text only (neighbour spans + target span); no labels, split ids, origin fields or reference outputs"],
+        "input_mode": mode,
+        "max_len": ml,
+        "context_rule": ctx_desc,
+        "device_trained": run_device,
+        "loss": "cross-entropy with optional dampened class weights (from train split only) and label smoothing; cosine lr + early stopping on dev macro-F1",
+        "model_inputs": ["leak-free span context + structural metadata only (no speaker names, labels, split ids, origin fields or reference outputs)"],
     }
     logger.info("Meeting dataset: %s", dataset_stats)
 
-    tokenizer = AutoTokenizer.from_pretrained(config.MEETING_BASE_MODEL)
+    tokenizer = AutoTokenizer.from_pretrained(base_source)
     # Initial baseline: same architecture, label mapping, spans and context rule; classification head is randomly
     # initialised and the model has NOT been fine-tuned on train.jsonl.
     _set_seed(42)
-    initial_model = AutoModelForSequenceClassification.from_pretrained(config.MEETING_BASE_MODEL, num_labels=len(label_names))
+    initial_model = AutoModelForSequenceClassification.from_pretrained(base_source, num_labels=len(label_names))
     initial_dir = config.MEETING_DIR / "initial_model"
     initial_model.save_pretrained(str(initial_dir))
     tokenizer.save_pretrained(str(initial_dir))
+    write_json(initial_dir / "vaidh_meta.json", {"base_model": config.MEETING_BASE_MODEL, "input_mode": mode, "max_len": ml, "trained": False})
 
-    dev_initial = _predict_examples(initial_model, tokenizer, dev_examples, label_names)
-    eval_initial = _predict_examples(initial_model, tokenizer, eval_examples, label_names)
+    dev_initial = _predict_examples(initial_model, tokenizer, dev_examples, label_names, max_len=ml, device="cpu")
+    eval_initial = _predict_examples(initial_model, tokenizer, eval_examples, label_names, max_len=ml, device="cpu")
     dev_initial_score = score_predictions(dev_initial, label_ids, label_names)
     eval_initial_score = score_predictions(eval_initial, label_ids, label_names)
     logger.info("Initial model: dev macro-F1 %.4f, public_eval macro-F1 %.4f", dev_initial_score["macro_f1"], eval_initial_score["macro_f1"])
@@ -241,35 +367,58 @@ def train_and_evaluate() -> dict[str, Any]:
     best_run = None
     best_dev = -1.0
     best_model = None
-    for run_cfg in TUNING_RUNS:
-        model, run_log = _train_one(
-            tokenizer, config.MEETING_BASE_MODEL, train_examples,
-            lr=run_cfg["lr"], epochs=run_cfg["epochs"], weight_decay=run_cfg["weight_decay"],
-            label_names=label_names, log_prefix=f"run(lr={run_cfg['lr']},ep={run_cfg['epochs']})",
-            class_weight=run_cfg.get("class_weight"),
+    best_meta = None
+    for run_cfg in run_grid:
+        model, run_log, rmeta = _train_one(
+            tokenizer, base_source, train_examples, dev_examples,
+            label_ids=label_ids, label_names=label_names,
+            lr=run_cfg["lr"], epochs=run_cfg["epochs"], weight_decay=run_cfg.get("weight_decay", 0.01),
+            log_prefix=f"run(lr={run_cfg['lr']},ep={run_cfg['epochs']},a={run_cfg.get('cw_alpha',0.0)},ls={run_cfg.get('label_smoothing',0.0)})",
+            cw_alpha=float(run_cfg.get("cw_alpha", 0.0)),
+            label_smoothing=float(run_cfg.get("label_smoothing", 0.0)),
+            max_len=ml,
+            batch_size=int(run_cfg.get("batch_size", BATCH_SIZE)),
+            grad_accum=int(run_cfg.get("grad_accum", 1)),
+            warmup_ratio=float(run_cfg.get("warmup_ratio", 0.1)),
+            patience=int(run_cfg.get("patience", 2)),
+            seed=int(run_cfg.get("seed", 42)),
+            device=run_device,
         )
-        dev_preds = _predict_examples(model, tokenizer, dev_examples, label_names)
-        dev_score = score_predictions(dev_preds, label_ids, label_names)
+        dev_score = rmeta["best_dev_score"] or score_predictions(
+            _predict_examples(model, tokenizer, dev_examples, label_names, max_len=ml, device="cpu"),
+            label_ids, label_names,
+        )
         entry = {
-            "config": run_cfg,
+            "config": {**run_cfg, "input_mode": mode, "max_len": ml, "best_epoch": rmeta["best_epoch"]},
             "dev_macro_f1": dev_score["macro_f1"],
             "dev_micro_f1": dev_score["micro_f1"],
             "dev_per_class": dev_score["per_class"],
             "train_log": run_log,
         }
         tuning_log.append(entry)
-        logger.info("Tuning run lr=%s epochs=%s -> dev macro-F1 %.4f", run_cfg["lr"], run_cfg["epochs"], dev_score["macro_f1"])
+        logger.info("Tuning run %s -> best_ep=%s dev macro-F1 %.4f", run_cfg, rmeta["best_epoch"], dev_score["macro_f1"])
         if dev_score["macro_f1"] > best_dev:
             best_dev = dev_score["macro_f1"]
-            best_run = run_cfg
+            best_run = entry["config"]
             best_model = model
+            best_meta = rmeta
 
     tuned_dir = config.MEETING_DIR / "final_model"
     best_model.save_pretrained(str(tuned_dir))
     tokenizer.save_pretrained(str(tuned_dir))
+    write_json(tuned_dir / "vaidh_meta.json", {
+        "base_model": config.MEETING_BASE_MODEL,
+        "input_mode": mode,
+        "max_len": ml,
+        "trained": True,
+        "selected_config": best_run,
+        "best_epoch": best_meta["best_epoch"] if best_meta else None,
+        "device_trained": run_device,
+    })
 
-    dev_tuned = _predict_examples(best_model, tokenizer, dev_examples, label_names)
-    eval_tuned = _predict_examples(best_model, tokenizer, eval_examples, label_names)
+    # Always evaluate saved model on CPU so numbers match CPU app runtime
+    dev_tuned = _predict_examples(best_model, tokenizer, dev_examples, label_names, max_len=ml, device="cpu")
+    eval_tuned = _predict_examples(best_model, tokenizer, eval_examples, label_names, max_len=ml, device="cpu")
     dev_tuned_score = score_predictions(dev_tuned, label_ids, label_names)
     eval_tuned_score = score_predictions(eval_tuned, label_ids, label_names)
 
@@ -331,7 +480,7 @@ def train_and_evaluate() -> dict[str, Any]:
         "limitations": [
             "Synthetic meetings use recurring phrases/templates; high scores may not transfer to real transcripts.",
             "Client A's meeting is in public_eval but is private Client A evidence; it is excluded from training and tuning.",
-            "Each span is classified with at most one neighbour on each side in a single 128-token window; long-range revision/cancellation is handled downstream in minutes rules, not by the classifier.",
+            f"Each span is classified with local neighbour context in a single {ml}-token window (mode={mode}); long-range revision/cancellation is handled downstream in minutes rules, not by the classifier.",
             "Initial and fine-tuned models use the same architecture, label order, spans and context rule; only the weights change.",
         ],
     }
@@ -344,18 +493,23 @@ def train_and_evaluate() -> dict[str, Any]:
         "fine_tuned_public_eval_macro_f1": eval_tuned_score["macro_f1"],
     })
     logger.info("Fine-tuned model: dev macro-F1 %.4f, public_eval macro-F1 %.4f (initial %.4f)",
-                eval_tuned_score["macro_f1"], eval_tuned_score["macro_f1"], eval_initial_score["macro_f1"])
+                dev_tuned_score["macro_f1"], eval_tuned_score["macro_f1"], eval_initial_score["macro_f1"])
     return results
 
 
 def saved_model_fingerprint() -> str:
     """Fingerprint of the saved fine-tuned meeting model, used in matter-scoped cache keys so stale minutes are not served."""
     model_dir = config.MEETING_DIR / "final_model"
+    meta_path = model_dir / "vaidh_meta.json"
+    meta_tag = ""
+    if meta_path.exists():
+        mst = meta_path.stat()
+        meta_tag = f"|meta:{mst.st_size}:{int(mst.st_mtime)}"
     for name in ("model.safetensors", "pytorch_model.bin"):
         path = model_dir / name
         if path.exists():
             st = path.stat()
-            return f"{name}:{st.st_size}:{int(st.st_mtime)}"
+            return f"{name}:{st.st_size}:{int(st.st_mtime)}{meta_tag}"
     raise FileNotFoundError(f"Meeting model weights not found in {model_dir}. Run scripts/06_train_meeting_model.py")
 
 
@@ -366,14 +520,22 @@ def load_predictor(model_dir: Path | str | None = None):
 
     model_dir = Path(model_dir) if model_dir else config.MEETING_DIR / "final_model"
     if not (model_dir / "config.json").exists():
-        raise FileNotFoundError(f"Meeting model not found at {model_dir}. Run scripts/05_train_meeting_model.py")
+        raise FileNotFoundError(f"Meeting model not found at {model_dir}. Run scripts/06_train_meeting_model.py")
     tokenizer = AutoTokenizer.from_pretrained(str(model_dir))
     model = AutoModelForSequenceClassification.from_pretrained(str(model_dir))
     model.eval()
     return model, tokenizer
 
 
-def predict_meeting_row(meeting_row: dict[str, Any], model, tokenizer) -> list[dict[str, Any]]:
+def predict_meeting_row(meeting_row: dict[str, Any], model, tokenizer,
+                        input_mode: str | None = None, max_len: int | None = None) -> list[dict[str, Any]]:
+    meta_path = config.MEETING_DIR / "final_model" / "vaidh_meta.json"
+    if (input_mode is None or max_len is None) and meta_path.exists():
+        meta = read_json(meta_path)
+        input_mode = input_mode or meta.get("input_mode", "v0_baseline")
+        max_len = max_len or int(meta.get("max_len", MAX_LEN))
+    input_mode = input_mode or config.MEETING_INPUT_MODE
+    max_len = max_len or config.MEETING_MAX_LEN
     label_ids, label_names = load_label_schema()
     spans = meeting_row["spans"]
     examples = []
@@ -383,9 +545,9 @@ def predict_meeting_row(meeting_row: dict[str, Any], model, tokenizer) -> list[d
             "speaker": s["speaker"], "text": s["text"], "offset_start": s["offset_start"],
             "offset_end": s["offset_end"], "label": s.get("label", ""),
             "label_id": label_ids.index(next(k for k, v in zip(label_ids, label_names) if v == s.get("label"))) if s.get("label") in label_names else 0,
-            "model_input": build_context_text(spans, i),
+            "model_input": build_context_text(spans, i, mode=input_mode),
         })
-    preds = _predict_examples(model, tokenizer, examples, label_names)
+    preds = _predict_examples(model, tokenizer, examples, label_names, max_len=max_len, device="cpu")
     return [
         {
             "span_id": p["span_id"], "turn_id": p["turn_id"], "speaker": p["speaker"], "text": p["text"],

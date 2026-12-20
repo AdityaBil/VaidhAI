@@ -16,7 +16,7 @@ from .meeting_model import load_predictor, saved_model_fingerprint
 from .minutes import client_a_row, generate_minutes, render_minutes_markdown
 from .scenario_checks import run_all as run_scenarios
 from .search import DenseUnavailable, SearchEngine
-from .ui_common import load_json
+from .ui_common import load_json, section_header
 
 
 def _ev_block(ev: dict | None, label: str, key: str) -> None:
@@ -29,7 +29,11 @@ def _ev_block(ev: dict | None, label: str, key: str) -> None:
 
 
 def render(access, client: str, engine) -> None:
-    st.subheader(f"Client evidence review — {CLIENTS_LABEL(client)}")
+    section_header(
+        f"Client Evidence Review — {CLIENTS_LABEL(client)}",
+        "Dynamic payment comparison, versioned citations, claim checks, meeting-role minutes, isolation & performance.",
+        badge="Tasks 4–5",
+    )
     try:
         comp = compare_client_accounts(client, access)
     except AccessDenied as exc:

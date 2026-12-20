@@ -5,9 +5,9 @@
   "precision": 1.0,
   "recall": 1.0,
   "f1": 1.0,
-  "all_returned_entities_including_unchecked_docs": 62,
+  "all_returned_entities_including_unchecked_docs": 66,
   "dnf_note": "Entity matching requires exact source span AND exact label on the same document version.",
-  "limitations": "Rules cover Indian amounts, English dates, party names, identifiers and common Act names only; they miss Hindi dates/amounts, abbreviated citations and organisation names not in the party list. The checked list is small (client PDFs + English scan) and is not a general NER benchmark.",
+  "limitations": "Rules cover Indian amounts (including Devanagari digits/रुपये), English & Hindi dates, known party names, generic corporate suffixes (Ltd/LLP/Pvt Ltd/Corp), identifiers, Act names, and abbreviated citations (s./sec./Art./AIR/SCC). Note: supplied Hindi Contract Act PDF p2 (statute-contract-source-hi) uses ABCDEE+Arial Unicode MS with a broken legacy ToUnicode CMap (e.g., 'प्रस् थापिा'), so native extraction yields corrupted Devanagari with 0 rule entities. The checked list (55 spans: client PDFs + English scan) is small and not a general NER benchmark.",
   "expected": [
     {
       "document_id": "matter-a-petition",

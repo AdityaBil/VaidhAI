@@ -96,3 +96,19 @@
 2026-12-20 14:40:03,498 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 3 done: loss 1.3458 elapsed 544.9s
 2026-12-20 14:40:07,703 | INFO | vaidh.meeting | Tuning run lr=5e-05 epochs=3 -> dev macro-F1 0.5667
 2026-12-20 14:40:16,269 | INFO | vaidh.meeting | Fine-tuned model: dev macro-F1 0.7541, public_eval macro-F1 0.7541 (initial 0.0523)
+2026-12-20 21:17:45,863 | INFO | vaidh.meeting | Meeting dataset: {'train_meetings': 80, 'train_spans': 3893, 'dev_meetings': 10, 'dev_spans': 316, 'public_eval_meetings': 10, 'public_eval_spans': 337, 'base_model': 'prajjwal1/bert-small', 'input_mode': 'v2_meta_wide', 'max_len': 256, 'context_rule': 'mode=v2_meta_wide (position bucket/%, turn transition, same/change speaker flag, length, qmark, +/-2 neighbour spans, [TGT]/[/TGT] markers; no speaker names or labels); max_length=256', 'device_trained': 'cuda', 'loss': 'cross-entropy with optional dampened class weights (from train split only) and label smoothing; cosine lr + early stopping on dev macro-F1', 'model_inputs': ['leak-free span context + structural metadata only (no speaker names, labels, split ids, origin fields or reference outputs)']}
+2026-12-20 21:18:38,834 | INFO | vaidh.meeting | Initial model: dev macro-F1 0.0254, public_eval macro-F1 0.0317
+2026-12-20 21:19:01,281 | INFO | vaidh.meeting | run(lr=5e-05,ep=6,a=0.5,ls=0.05) epoch 1/6 loss=2.1198 dev_macro=0.7230 dev_micro=0.7278 elapsed=19.8s
+2026-12-20 21:19:21,689 | INFO | vaidh.meeting | run(lr=5e-05,ep=6,a=0.5,ls=0.05) epoch 2/6 loss=0.7394 dev_macro=0.8289 dev_micro=0.8323 elapsed=40.3s
+2026-12-20 21:19:42,074 | INFO | vaidh.meeting | run(lr=5e-05,ep=6,a=0.5,ls=0.05) epoch 3/6 loss=0.3870 dev_macro=0.8136 dev_micro=0.8133 elapsed=60.7s
+2026-12-20 21:20:02,335 | INFO | vaidh.meeting | run(lr=5e-05,ep=6,a=0.5,ls=0.05) epoch 4/6 loss=0.3592 dev_macro=0.8146 dev_micro=0.8165 elapsed=80.9s
+2026-12-20 21:20:02,335 | INFO | vaidh.meeting | run(lr=5e-05,ep=6,a=0.5,ls=0.05) early stop at epoch 4 (best epoch 2 dev_macro=0.8289)
+2026-12-20 21:20:02,534 | INFO | vaidh.meeting | Tuning run {'lr': 5e-05, 'epochs': 6, 'weight_decay': 0.01, 'cw_alpha': 0.5, 'label_smoothing': 0.05} -> best_ep=2 dev macro-F1 0.8289
+2026-12-20 21:20:24,057 | INFO | vaidh.meeting | run(lr=3e-05,ep=6,a=0.5,ls=0.05) epoch 1/6 loss=2.2735 dev_macro=0.5831 dev_micro=0.6108 elapsed=19.3s
+2026-12-20 21:20:44,478 | INFO | vaidh.meeting | run(lr=3e-05,ep=6,a=0.5,ls=0.05) epoch 2/6 loss=1.1172 dev_macro=0.7883 dev_micro=0.7943 elapsed=39.7s
+2026-12-20 21:21:05,012 | INFO | vaidh.meeting | run(lr=3e-05,ep=6,a=0.5,ls=0.05) epoch 3/6 loss=0.5434 dev_macro=0.8142 dev_micro=0.8196 elapsed=60.2s
+2026-12-20 21:21:25,386 | INFO | vaidh.meeting | run(lr=3e-05,ep=6,a=0.5,ls=0.05) epoch 4/6 loss=0.3993 dev_macro=0.8230 dev_micro=0.8259 elapsed=80.6s
+2026-12-20 21:21:45,778 | INFO | vaidh.meeting | run(lr=3e-05,ep=6,a=0.5,ls=0.05) epoch 5/6 loss=0.3742 dev_macro=0.8290 dev_micro=0.8323 elapsed=101.0s
+2026-12-20 21:22:06,238 | INFO | vaidh.meeting | run(lr=3e-05,ep=6,a=0.5,ls=0.05) epoch 6/6 loss=0.3685 dev_macro=0.8220 dev_micro=0.8259 elapsed=121.5s
+2026-12-20 21:22:06,407 | INFO | vaidh.meeting | Tuning run {'lr': 3e-05, 'epochs': 6, 'weight_decay': 0.01, 'cw_alpha': 0.5, 'label_smoothing': 0.05} -> best_ep=5 dev macro-F1 0.8290
+2026-12-20 21:23:02,983 | INFO | vaidh.meeting | Fine-tuned model: dev macro-F1 0.8290, public_eval macro-F1 0.8013 (initial 0.0317)

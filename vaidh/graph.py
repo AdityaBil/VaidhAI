@@ -22,21 +22,21 @@ ACT_SPECS = [
         "act_name": "Indian Contract Act",
         "short": "Contract Act",
         "aliases": [r"Indian Contract Act", r"Contract Act"],
-        "section_re": re.compile(r"(?m)^\s*(\d{1,2}[A-Z]?)\.\s+([^\n]{3,120})"),
+        "section_re": re.compile(r"(?m)^\s*(\d{1,2}[A-Z]?)\.\s*([^\n]{3,120})"),
     },
     {
         "doc_id": "statute-arbitration-extract",
         "act_name": "Arbitration and Conciliation Act",
         "short": "Arbitration Act",
         "aliases": [r"Arbitration and Conciliation Act", r"Arbitration Act", r"Arbitration & Conciliation Act"],
-        "section_re": re.compile(r"(?m)^\s*(\d{1,2}[A-Z]?)\.\s+([^\n]{3,120})"),
+        "section_re": re.compile(r"(?m)^\s*(\d{1,2}[A-Z]?)\.\s*([^\n]{3,120})"),
     },
     {
         "doc_id": "statute-limitation-extract",
         "act_name": "Limitation Act",
         "short": "Limitation Act",
         "aliases": [r"Limitation Act"],
-        "section_re": re.compile(r"(?m)^\s*(\d{1,2}[A-Z]?)\.\s+([^\n]{3,120})"),
+        "section_re": re.compile(r"(?m)^\s*(\d{1,2}[A-Z]?)\.\s*([^\n]{3,120})"),
     },
 ]
 
@@ -67,9 +67,14 @@ def _parse_statute_sections(doc: dict[str, Any], spec: dict[str, Any]) -> list[d
     out = []
     for i, m in enumerate(matches):
         num = m.group(1)
-        # ignore footnote lines ("1 Subs. by ...")
+        # ignore footnote lines ("1 Subs. by ...", "1. As to suits ...")
         title = m.group(2).strip()
-        if re.match(r"^(?:Subs\.|Ins\.|Added|Rep\.|See|Omitted)", title):
+        if re.match(r"^(?:Subs\.|Ins\.|Added|Rep\.|See|Omitted|As to\s+suits|Cf\.|Ibid\.)", title, re.I):
+            continue
+        if not re.match(r"^[A-Z\[]", title):
+            continue
+        # avoid false footnote numbers far out of sequence in Contract Act extract (starts at s. 72)
+        if spec["doc_id"] == "statute-contract-extract" and num.isdigit() and int(num) < 70:
             continue
         start = m.start()
         end = matches[i + 1].start() if i + 1 < len(matches) else min(len(text), start + 900)
@@ -359,8 +364,15 @@ def graph_retrieve(engine: SearchEngine, query: str, base_results: list[dict[str
                         "seed_rank": s_rank,
                         "target_document_id": doc_id,
                         "target_title": meta.get("title"),
+                        "target_document_type": meta.get("document_type"),
                         "reason": why,
                         "path_edge_ids": [ed["edge_id"] for ed in new_path],
+                        "context_note": (
+                            "Linked statutory extract has null court/decision_date metadata and is strictly excluded "
+                            "from filtered ranked results; shown separately for reference only."
+                            if meta.get("document_type") == "statutory_extract"
+                            else "Excluded by active query filters."
+                        ),
                     })
                     continue
                 # Retrieve best passages in the target document (same scoring as Hybrid, restricted to this doc)
@@ -441,11 +453,18 @@ def graph_retrieve(engine: SearchEngine, query: str, base_results: list[dict[str
     fused = combined[:top_k]
     for rank, r in enumerate(fused, start=1):
         r["rank"] = rank
+    # Separate informational list of linked statutory extracts blocked only by null court/date metadata.
+    # NEVER included in ranked `results` or retrieval metrics!
+    linked_statutory_context = [
+        b for b in blocked
+        if b.get("target_document_type") == "statutory_extract" and "metadata missing" in b.get("reason", "")
+    ]
     return {
         "results": fused,
         "graph_passages_added": sum(1 for r in fused if r.get("retrieval_source") == "graph"),
         "examined_paths": examined_paths,
         "blocked_links": blocked,
+        "linked_statutory_context": linked_statutory_context,
         "seed_documents": seed_rank,
         "fusion_rule": "RRF with base rank i -> 1/(60+i); graph passage -> 1/(60 + seed_rank + path_length), then sort and cut to top_k.",
     }
@@ -498,6 +517,7 @@ def evaluate_graph(engine: SearchEngine, access=None) -> dict[str, Any]:
                          for r in on_top],
                 "examined_paths": g["examined_paths"][:3],
                 "blocked_links": g["blocked_links"][:10],
+                "linked_statutory_context": g.get("linked_statutory_context", [])[:10],
             },
         }
         off_recalls.append(off_score["recall_at_5"]); on_recalls.append(on_score["recall_at_5"])

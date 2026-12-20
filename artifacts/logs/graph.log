@@ -2,3 +2,6 @@
 2026-12-20 13:52:07,823 | INFO | vaidh.graph | Graph built: 12 records, 34 nodes, 17 edges ({'mentions_case': 6, 'mentions_law_section': 7, 'section_in_extract': 4})
 2026-12-20 13:53:26,143 | INFO | vaidh.graph | Graph built: 12 records, 34 nodes, 16 edges ({'mentions_case': 6, 'mentions_law_section': 6, 'section_in_extract': 4})
 2026-12-20 13:53:59,403 | INFO | vaidh.graph | Graph built: 12 records, 34 nodes, 14 edges ({'mentions_case': 6, 'mentions_law_section': 5, 'section_in_extract': 3})
+2026-12-20 20:21:41,547 | INFO | vaidh.graph | Graph built: 12 records, 41 nodes, 18 edges ({'mentions_case': 6, 'mentions_law_section': 7, 'section_in_extract': 5})
+2026-12-20 20:23:20,855 | INFO | vaidh.graph | Graph built: 12 records, 41 nodes, 18 edges ({'mentions_case': 6, 'mentions_law_section': 7, 'section_in_extract': 5})
+2026-12-20 21:17:39,921 | INFO | vaidh.graph | Graph built: 12 records, 41 nodes, 18 edges ({'mentions_case': 6, 'mentions_law_section': 7, 'section_in_extract': 5})

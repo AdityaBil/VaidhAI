@@ -5,11 +5,15 @@ import pandas as pd
 import streamlit as st
 
 from . import config
-from .ui_common import load_json
+from .ui_common import load_json, section_header
 
 
 def render() -> None:
-    st.subheader("Task 3 — trained passage reranker")
+    section_header(
+        "Trained Passage Reranker",
+        "Pairwise L2 ranker over 7 non-collinear features (zclean7), 6-fold case-family CV, and frozen public comparison.",
+        badge="Task 3",
+    )
     summary = load_json(config.RERANKER_DIR / "pairs_summary.json", "Checked-pair summary", "python scripts/03_make_checked_pairs.py")
     val = load_json(config.RERANKER_DIR / "validation_results.json", "Validation results", "python scripts/05_train_reranker.py")
     frozen = load_json(config.RERANKER_DIR / "freeze_manifest.json", "Frozen model manifest", "python scripts/05_train_reranker.py")
@@ -34,8 +38,11 @@ def render() -> None:
         rows = []
         for name, cfg in val["configs"].items():
             for g in cfg["grid_results"]:
-                rows.append({"configuration": name, "C": g["C"], "train_rows": g["train_rows"],
-                             "mean validation MRR@5": g["mean_validation_mrr_at_5"]})
+                row = {"configuration": name, "C": g["C"], "train_rows": g["train_rows"]}
+                if "cv_mrr_at_5" in g:
+                    row["6-fold CV MRR@5"] = g["cv_mrr_at_5"]
+                row["mean validation MRR@5"] = g["mean_validation_mrr_at_5"]
+                rows.append(row)
         st.dataframe(rows, use_container_width=True, hide_index=True)
         st.write(f"**Selected C:** full_with_hard_negatives = {val['configs']['full_with_hard_negatives']['selected_C']}; "
                  f"no_hard_negatives = {val['configs']['no_hard_negatives']['selected_C']}.")
@@ -80,4 +87,12 @@ def render() -> None:
         for m in ("hybrid_baseline", "full_with_hard_negatives", "no_hard_negatives"):
             st.markdown(f"**{m}** — top 5:")
             st.dataframe(pq["methods"][m]["top5_ranking"], use_container_width=True, hide_index=True)
-        st.info("Limitation: validation selected `no_hard_negatives` (validation MRR@5 1.0 vs 0.875), but on public queries it scores lower than Hybrid and the full configuration. Q06 and Q10 score 0 for all methods because the retrieved chunks do not meet the declared 50%-overlap matching rule with the reference spans. This is reported as measured, without selecting by public scores.")
+        pref_cfg = public["preferred_configuration"]
+        pref_m = public["metrics"].get(pref_cfg, {})
+        hyb_m = public["metrics"].get("hybrid_baseline", {})
+        st.info(
+            f"Validation selected `{pref_cfg}`. Public MRR@5: Hybrid = {hyb_m.get('mrr_at_5')}, "
+            f"`{pref_cfg}` = {pref_m.get('mrr_at_5')} (Recall@5: {hyb_m.get('recall_at_5')} vs {pref_m.get('recall_at_5')}). "
+            "Public queries are never used to select hyperparameters or configurations. Q06 and Q10 score 0 on passage match "
+            "when retrieved chunks do not hit the declared 50%-overlap rule with the reference spans."
+        )

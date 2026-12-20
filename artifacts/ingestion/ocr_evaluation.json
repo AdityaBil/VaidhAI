@@ -3,7 +3,10 @@
     "sample_size": 2,
     "mean_cer_exact": 0.0533,
     "mean_cer_normalised": 0.0487,
-    "normalisation": "Unicode NFC + whitespace collapse (same rule on prediction and reference)"
+    "mean_cer_postprocessed_exact": 0.0095,
+    "mean_cer_postprocessed_normalised": 0.0047,
+    "normalisation": "Unicode NFC + whitespace collapse (same rule on prediction and reference)",
+    "postprocessing_note": "Raw OCR CER is always primary; optional post-processed CER uses Devanagari digit/punctuation normalization."
   },
   "items": [
     {
@@ -20,6 +23,11 @@
       "cer_exact": 0.0157,
       "cer_normalised": 0.0094,
       "edits_normalised": 3,
+      "postprocessing_rule": "Unicode NFC only (no English text edits applied)",
+      "ocr_text_postprocessed": "SYNTHETIC OCR EXERCISE\nThis is a controlled assessment page, not a court record:\nInvoice reference: OCR-2026-004. Total invoice amount: INR 480,000.\nThe amount received was INR 80,000. The invoice has NOT been fully paid.\nThe payment date is not recorded: Preserve the negation and the amounts when cleaning this\npage:",
+      "cer_postprocessed_exact": 0.0157,
+      "cer_postprocessed_normalised": 0.0094,
+      "edits_postprocessed_normalised": 3,
       "negation_preserved": true,
       "amount_tokens_reference": [
         "004",
@@ -28,6 +36,12 @@
         "INR 80,000"
       ],
       "amount_tokens_prediction": [
+        "004",
+        "2026",
+        "INR 480,000",
+        "INR 80,000"
+      ],
+      "amount_tokens_postprocessed": [
         "004",
         "2026",
         "INR 480,000",
@@ -83,6 +97,11 @@
       "cer_exact": 0.0909,
       "cer_normalised": 0.0879,
       "edits_normalised": 27,
+      "postprocessing_rule": "Optional labelled stage: Devanagari digits ०-९ -> ASCII 0-9, 'O'/'o' inside digit runs -> '0', Devanagari visarga 'ः' after Hindi words -> ':', sentence-final '|','I','l' after Devanagari/digits -> '।'",
+      "ocr_text_postprocessed": "कृत्रिम ओसीआर अभ्यास\nयह केवल मूल्यांकन के लिए बनाया गया पृष्ठ है। यह किसी अदालत का दस्तावेज नहीं है।\nचालान संख्या: OCR-2026-004। कुल चालान राशि: 4,80,000 रुपये।\nप्राप्त राशि 80,000 रुपये है। चालान का पूरा भुगतान नहीं हुआ है।\nभुगतान की तारीख दर्ज नहीं है। पाठ साफ करते समय राशि और नहीं शब्द को सुरक्षित रखें।",
+      "cer_postprocessed_exact": 0.0032,
+      "cer_postprocessed_normalised": 0.0,
+      "edits_postprocessed_normalised": 0,
       "negation_preserved": true,
       "amount_tokens_reference": [
         " 4,80,000",
@@ -94,6 +113,12 @@
         " ४,८०,०००",
         " ८०,०००",
         "००४"
+      ],
+      "amount_tokens_postprocessed": [
+        " 4,80,000",
+        " 80,000",
+        "004",
+        "2026"
       ],
       "ocr_text": "कृत्रिम ओसीआर अभ्यास\nयह केवल मूल्यांकन के लिए बनाया गया पृष्ठ हैI यह किसी अदालत का दस्तावेज नहीं है|\nचालान संख्याः OCR-२O२6-००४| कुल चालान राशिः ४,८०,००० रुपये|\nप्राप्त राशि ८०,००० रुपये हैl चालान का पूरा भुगतान नहीं हुआ है|\nभुगतान की तारीख दर्ज नहीं हैl पाठ साफ करते समय राशि और नहीं शब्द को सुरक्षित रखें|",
       "reference_text": "कृत्रिम ओसीआर अभ्यास\nयह केवल मूल्यांकन के लिए बनाया गया पृष्ठ है। यह किसी अदालत का दस्तावेज नहीं है।\nचालान संख्या: OCR-2026-004। कुल चालान राशि: 4,80,000 रुपये।\nप्राप्त राशि 80,000 रुपये है। चालान का पूरा भुगतान नहीं हुआ है।\nभुगतान की तारीख दर्ज नहीं है। पाठ साफ करते समय राशि और नहीं शब्द को सुरक्षित रखें।\n",
@@ -124,7 +149,7 @@
           "y": 462.0
         }
       ],
-      "limitation": "Hindi OCR misread Devanagari digits (४,८०,००० vs 4,80,000), dropped/duplicated words and used Latin punctuation; English OCR read a full stop as a colon and changed line order. Raw OCR text is kept untouched; numeric fields come from the authored ground truth only for scoring."
+      "limitation": "Raw Hindi OCR misreads Devanagari digits (४,८०,००० vs 4,80,000), reads '2026' as '२O२6', and confuses danda '।' with '|','I','l' and ':' with visarga 'ः'. Raw OCR text and raw CER are kept untouched; the optional post-processed output/CER is reported separately."
     }
   ]
 }

@@ -4,29 +4,37 @@
   "chunks": 6864,
   "chunk_ids": 6864,
   "sparse": {
-    "method": "BM25 over word tokens, k1=1.5, b=0.75",
+    "method": "BM25 over word tokens, k1=1.2, b=0.75",
+    "k1": 1.2,
+    "b": 0.75,
     "indexed_records": 244,
     "indexed_words": 1000000,
     "indexed_chunks": 6864,
     "vocabulary": 24008,
     "avg_chunk_tokens": 176.1,
-    "build_seconds": 1.43,
+    "build_seconds": 1.44,
     "index_file": "artifacts/index/bm25.pkl"
   },
   "dense": {
-    "backend": "sentence-transformers/all-MiniLM-L6-v2 (frozen, mean pooled)",
-    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "backend": "BAAI/bge-base-en-v1.5 (frozen, cls pooled, max_len=512)",
+    "model_name": "BAAI/bge-base-en-v1.5",
+    "pooling": "cls",
+    "max_length": 512,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "passage_prefix": "",
     "is_fallback": false,
-    "dimension": 384,
+    "dimension": 768,
     "indexed_records": 244,
     "indexed_words": 1000000,
     "indexed_chunks": 6864,
-    "build_seconds": 514.0,
+    "build_seconds": 88.4,
     "index_file": "artifacts/index/dense_embeddings.npy",
-    "embedding_rule": "mean pooled token states, L2 normalised; chunk max_length=192 tokens"
+    "embedding_rule": "cls pooled token states, L2 normalised; chunk max_length=512 tokens"
   },
   "hybrid": {
-    "method": "Reciprocal Rank Fusion (RRF), k=60, over sparse top-60 and dense top-60 filtered candidates",
+    "method": "Weighted Reciprocal Rank Fusion (RRF), k=40, w_sparse=0.5, w_dense=0.5, over sparse top-60 and dense top-60 filtered candidates",
+    "rrf_k": 40,
+    "w_sparse": 0.5,
     "reuses_indexes": [
       "artifacts/index/bm25.pkl",
       "artifacts/index/dense_embeddings.npy"
