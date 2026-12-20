@@ -1,0 +1,72 @@
+Synthetic legal meeting: Domain dispute
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 10 May 2026. Speakers: Adil (lawyer), Pallavi (associate), Sanya (client representative), Priya (paralegal).
+
+[M01] Sanya: We need to discuss domain dispute. The memo and registrar extract disagree on registration date.
+
+[M02] Priya: I can see an internal note about it, but I cannot find the registrar history in the working folder.
+
+[M03] Sanya: I cannot verify that personally. Please distinguish what I said from what the documents say.
+
+[M04] Sanya: The date in a memo may not establish the registration history relevant to a domain dispute. That is my provisional reading of the terms.
+
+[M05] Adil: For the point on registration chronology, the research list includes Section 29 of the Trade Marks Act, 1999.
+
+[M06] Pallavi: What if we issue the current registration chronology as a final document?
+
+[M07] Priya: The registration chronology is still incomplete.
+
+[M08] Adil: No, the domain dispute note stays internal until we review the missing evidence.
+
+[M09] Adil: Add a task to check the domain dispute bundle for missing pages. We have not allocated a person or a date.
+
+[M10] Priya: I can record it as unassigned.
+
+[M11] Pallavi: We could retain the earlier copy alongside the registration chronology, recording where it came from.
+
+[M12] Sanya: I can ask our office for the registrar history. I will forward the requested registrar history by 13 May 2026.
+
+[M13] Pallavi: Who has the record now?
+
+[M14] Sanya: The office has just told me the registrar history is stored offsite. Change my delivery date to 17 May 2026, not 13 May 2026.
+
+[M15] Adil: Updated: Sanya will provide the registrar history by 17 May 2026. Put the revised date in the domain dispute minutes.
+
+[M16] Pallavi: If the record has a date, we should be able to point to the actual page.
+
+[M17] Sanya: Maybe the registration chronology would be better than trying to settle the disputed point now.
+
+[M18] Pallavi: The file heading is domain dispute. Is there a reference number on each item?
+
+[M19] Sanya: The index is incomplete. The registrar history is still missing.
+
+[M20] Sanya: Before anyone acts on the registration chronology, bear this in mind: A chronology could proceed from a date belonging to a later registrar record.
+
+[M21] Adil: I will flag the potential consequence in the internal note.
+
+[M22] Priya: We have not agreed a date for any external correspondence about domain dispute.
+
+[M23] Sanya: Can we include a one-page annex listing known gaps in domain dispute?
+
+[M24] Adil: Yes. Priya, prepare that annex, but no delivery date yet.
+
+[M25] Priya: Will the registration chronology identify the original source as well as the later copy?
+
+[M26] Adil: Yes, proceed with the registration chronology; keep the underlying records separate.
+
+[M27] Pallavi: Put my name against the registration chronology; delivery by 16 May 2026.
+
+[M28] Sanya: Okay, I do not have any additional source for that at present.
+
+[M29] Priya: Can I have a meeting date for reviewing registration chronology?
+
+[M30] Adil: The records team confirmed the internal review for 27 May 2026 at 10 a.m.
+
+[M31] Sanya: Finish the issue list for domain dispute by 16 May 2026.
+
+[M32] Adil: The internal team calendar now includes a second review of registration chronology on 4 June 2026 at 3 p.m.
+
+[M33] Sanya: I have no further records for domain dispute with me.
+
+[M34] Priya: I will circulate the internal minutes on domain dispute without recording unverified conclusions as findings.
+

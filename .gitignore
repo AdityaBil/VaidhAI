@@ -1,0 +1,20 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Secrets & local env
+.env
+.env.*
+
+# Internal agent / packaging artifacts
+.freebuff/
+FREEBUFF_EXECUTION_PROMPT.md
+*.zip
+
+# Runtime-generated cache (recreated on demand)
+artifacts/cache/

@@ -1,0 +1,72 @@
+Synthetic legal meeting: Loan covenant
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 13 June 2026. Speakers: Ananya (lawyer), Farah (associate), Manav (client representative), Devika (paralegal).
+
+[M01] Manav: We need to discuss loan covenant. The certificate refers to a financial period absent from the workbook.
+
+[M02] Farah: The index for loan covenant covers only part of the file. No one has shown me the calculation workbook yet.
+
+[M03] Manav: I cannot verify that personally. Please distinguish what I said from what the documents say.
+
+[M04] Farah: The Companies Act, 2013 is on the research list for this issue.
+
+[M05] Manav: My preliminary view is that a covenant certificate may not establish compliance if the relevant reporting period is unclear. I suggest leaving the final opinion on loan covenant out of the note for now.
+
+[M06] Farah: Could the Companies Act, 2013 be relevant to the question about loan covenant?
+
+[M07] Ananya: What record would tell us which account in loan covenant is correct?
+
+[M08] Farah: I suggest preparing the ratio source mapping; otherwise people may read the two accounts as one.
+
+[M09] Ananya: Yes. Farah, prepare the ratio source mapping by 19 June 2026. Flag the unresolved entries in the ratio source mapping explicitly.
+
+[M10] Farah: I will send the ratio source mapping to you on or before 19 June 2026.
+
+[M11] Ananya: Devika, could you take responsibility for requesting the calculation workbook by 15 June 2026?
+
+[M12] Devika: I can handle the request. I will contact the custodian of the calculation workbook on 15 June 2026.
+
+[M13] Manav: The original calculation workbook may be in the records office; I do not have it myself.
+
+[M14] Farah: If the record has a date, we should be able to point to the actual page.
+
+[M15] Manav: Before anyone acts on the ratio source mapping, bear this in mind: A lender report could use figures from the wrong period.
+
+[M16] Devika: I will include that possible consequence in the loan covenant note.
+
+[M17] Farah: We have not agreed a date for any external correspondence about loan covenant.
+
+[M18] Farah: Could we include the source of each entry in the ratio source mapping?
+
+[M19] Manav: Yes, include it.
+
+[M20] Devika: I will add it to the working note.
+
+[M21] Devika: Could we mark the calculation workbook as unavailable permanently?
+
+[M22] Manav: The custodian of the calculation workbook is away, but could still supply it.
+
+[M23] Ananya: Use “not yet received” for the calculation workbook; do not mark it permanently unavailable.
+
+[M24] Farah: Can I have a meeting date for reviewing ratio source mapping?
+
+[M25] Devika: The records team confirmed the internal review for 1 July 2026 at 11:30 a.m.
+
+[M26] Manav: Please have the loan covenant issue list ready by 16 June 2026.
+
+[M27] Farah: What if we issue the current ratio source mapping as a final document?
+
+[M28] Farah: The ratio source mapping is still incomplete.
+
+[M29] Ananya: No, the loan covenant note stays internal until we review the missing evidence.
+
+[M30] Devika: I can take ownership of the index check; I will report missing pages and duplicates.
+
+[M31] Ananya: Fine. No need to invent a deadline; we have not agreed one.
+
+[M32] Manav: If we do not find anything else, we should say so in the next note.
+
+[M33] Manav: I do not have any additional information today.
+
+[M34] Devika: I will prepare the loan covenant minutes with their source references.
+

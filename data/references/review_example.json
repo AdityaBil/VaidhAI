@@ -1,0 +1,105 @@
+{
+  "matter_id": "matter-a",
+  "active_response_at_start": "v1",
+  "fields": [
+    {
+      "field": "payment_status",
+      "petition": {
+        "value": "partial_payment_asserted",
+        "evidence": {
+          "document_id": "matter-a-petition",
+          "version_id": "v1",
+          "page": 1,
+          "offset_start": 335,
+          "offset_end": 387,
+          "exact_text": "The petitioner says it has received only INR 80,000.",
+          "offset_representation": "native_pdf_page_text",
+          "source_file": "data/matters/matter-a/petition.pdf"
+        }
+      },
+      "response_v1": {
+        "value": "full_payment_asserted",
+        "evidence": {
+          "document_id": "matter-a-response",
+          "version_id": "v1",
+          "page": 1,
+          "offset_start": 256,
+          "offset_end": 306,
+          "exact_text": "The respondent says payment was completed in full.",
+          "offset_representation": "native_pdf_page_text",
+          "source_file": "data/matters/matter-a/response_v1.pdf"
+        }
+      },
+      "comparison": "conflicting_assertions_no_court_finding"
+    },
+    {
+      "field": "amount_paid",
+      "petition": {
+        "value": 80000,
+        "currency": "INR",
+        "evidence": {
+          "document_id": "matter-a-petition",
+          "version_id": "v1",
+          "page": 1,
+          "offset_start": 335,
+          "offset_end": 387,
+          "exact_text": "The petitioner says it has received only INR 80,000.",
+          "offset_representation": "native_pdf_page_text",
+          "source_file": "data/matters/matter-a/petition.pdf"
+        }
+      },
+      "response_v1": {
+        "value": 480000,
+        "currency": "INR",
+        "evidence": {
+          "document_id": "matter-a-response",
+          "version_id": "v1",
+          "page": 1,
+          "offset_start": 307,
+          "offset_end": 360,
+          "exact_text": "It states that INR 480,000 was paid on\n28 March 2026.",
+          "offset_representation": "native_pdf_page_text",
+          "source_file": "data/matters/matter-a/response_v1.pdf"
+        }
+      },
+      "comparison": "conflicting_assertions_no_court_finding"
+    },
+    {
+      "field": "payment_date",
+      "petition": {
+        "value": null,
+        "status": "missing",
+        "evidence": {
+          "document_id": "matter-a-petition",
+          "version_id": "v1",
+          "page": 1,
+          "offset_start": 424,
+          "offset_end": 487,
+          "exact_text": "The\npetition does not state the date of the INR 80,000 receipt.",
+          "offset_representation": "native_pdf_page_text",
+          "source_file": "data/matters/matter-a/petition.pdf"
+        }
+      },
+      "response_v1": {
+        "value": "2026-03-28",
+        "evidence": {
+          "document_id": "matter-a-response",
+          "version_id": "v1",
+          "page": 1,
+          "offset_start": 307,
+          "offset_end": 360,
+          "exact_text": "It states that INR 480,000 was paid on\n28 March 2026.",
+          "offset_representation": "native_pdf_page_text",
+          "source_file": "data/matters/matter-a/response_v1.pdf"
+        }
+      },
+      "comparison": "one_missing_one_asserted"
+    }
+  ],
+  "revision_check": {
+    "document_id": "matter-a-response",
+    "apply_later": "v2",
+    "changed_asserted_payment_date": "2026-03-30",
+    "old_references": "Keep tied to v1; flag as superseded when presenting current results."
+  }
+}

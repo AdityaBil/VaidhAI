@@ -1,0 +1,84 @@
+Synthetic legal meeting: Software notices
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 12 May 2026. Speakers: Tanya (lawyer), Maya (associate), Nandini (client representative), Nikhil (paralegal).
+
+[M01] Tanya: Before we open the file, a quick background point. Bundled packages are absent from the dependency inventory. This is our software notices matter.
+
+[M02] Nikhil: I have the working notice reconciliation in front of me. It does not resolve the discrepancy.
+
+[M03] Nandini: There is some confusion over which software notices version is current. I do not want the note to make assumptions.
+
+[M04] Nikhil: For the point on notice reconciliation, the research list includes Section 19 of the Copyright Act, 1957.
+
+[M05] Tanya: That may be relevant, but my reading for now is narrower: a dependency notice may be relevant even if the package was omitted from an internal list.
+
+[M06] Maya: The Indian Contract Act, 1872 is another item on the reading list for software notices; its relevance is not settled.
+
+[M07] Nikhil: Which provision, if any, would make the Copyright Act, 1957 material to this issue?
+
+[M08] Tanya: Nikhil, could you take responsibility for requesting the release dependency list by 16 May 2026?
+
+[M09] Nikhil: Yes, I will request it by 16 May 2026.
+
+[M10] Nandini: The original release dependency list may be in the records office; I do not have it myself.
+
+[M11] Maya: An illegible image may need to be replaced before it can be used.
+
+[M12] Maya: The concern on software notices is practical: a software release could omit notices for components actually shipped.
+
+[M13] Nikhil: Who can confirm the underlying release dependency list?
+
+[M14] Nikhil: We have not agreed a date for any external correspondence about software notices.
+
+[M15] Tanya: For software notices, I would distinguish the actual scope and terms of any grant of rights from an informal description of permission when assessing legal effect.
+
+[M16] Nikhil: If the release dependency list cannot be produced, we might have to proceed without a reliable basis for the notice reconciliation.
+
+[M17] Nikhil: Could we include the source of each entry in the notice reconciliation?
+
+[M18] Tanya: Yes, include it.
+
+[M19] Maya: I can take care of that.
+
+[M20] Nandini: Could we share a final position on software notices with the other side this afternoon?
+
+[M21] Maya: The difference in the notice reconciliation has not been reconciled. We have not got the full source set for software notices.
+
+[M22] Tanya: Let us hold off. We have not approved an external final note on software notices.
+
+[M23] Maya: I suggest preparing the notice reconciliation; otherwise people may read the two accounts as one.
+
+[M24] Nikhil: How will we flag entries in the notice reconciliation that lack source evidence?
+
+[M25] Tanya: Let us do that first; no final position until we see the notice reconciliation.
+
+[M26] Maya: I can take that on. I will finish the notice reconciliation by 19 May 2026.
+
+[M27] Maya: Once the release dependency list arrives, I will update our notice reconciliation.
+
+[M28] Maya: I will send a working notice reconciliation to the client tomorrow.
+
+[M29] Nandini: Please wait. Our legal team has not seen the draft and wants to review it first.
+
+[M30] Tanya: Cancel the proposed external dispatch of the notice reconciliation. The notice reconciliation should remain in the restricted review folder.
+
+[M31] Tanya: That is a follow-up, but there is no date yet.
+
+[M32] Maya: If we do not find anything else, we should say so in the next note.
+
+[M33] Maya: Could we meet to review the notice reconciliation before we speak to the client?
+
+[M34] Tanya: Yes, I have booked our internal follow-up for 21 May 2026, 4:15 p.m.
+
+[M35] Nikhil: I will limit my brief to the agreed issues in software notices by 16 May 2026.
+
+[M36] Nikhil: Could we request a further document inspection on 7 June 2026?
+
+[M37] Tanya: We have not approved a client appointment for software notices; confirm it before adding it to the diary.
+
+[M38] Tanya: Anything else before we close?
+
+[M39] Nandini: I have no further records for software notices with me.
+
+[M40] Nikhil: I will prepare the software notices minutes with their source references.
+

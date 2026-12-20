@@ -1,0 +1,60 @@
+{
+  "records": 244,
+  "words": 1000000,
+  "chunks": 6864,
+  "chunks_by_type": {
+    "judgment": 6833,
+    "statutory_extract": 31
+  },
+  "documents_with_chunks": 244,
+  "offset_rule": "zero-based Unicode code points, end-exclusive, in exact supplied record text",
+  "chunking": {
+    "target_chars": 1000,
+    "overlap_chars": 160,
+    "boundary": "snapped to paragraph/newline/sentence boundary within window; corpus text is not recleaned"
+  },
+  "statute_page_links": {
+    "statute-arbitration-extract": [
+      {
+        "page": 9,
+        "offset_start": 0,
+        "offset_end": 3201
+      },
+      {
+        "page": 10,
+        "offset_start": 3203,
+        "offset_end": 6760
+      }
+    ],
+    "statute-contract-extract": [
+      {
+        "page": 29,
+        "offset_start": 0,
+        "offset_end": 3407
+      },
+      {
+        "page": 30,
+        "offset_start": 3409,
+        "offset_end": 9484
+      },
+      {
+        "page": 31,
+        "offset_start": 9486,
+        "offset_end": 14157
+      },
+      {
+        "page": 32,
+        "offset_start": 14159,
+        "offset_end": 17618
+      }
+    ],
+    "statute-limitation-extract": [
+      {
+        "page": 10,
+        "offset_start": 0,
+        "offset_end": 3801
+      }
+    ]
+  },
+  "judgment_page_maps_available": 3
+}

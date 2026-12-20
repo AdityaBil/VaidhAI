@@ -1,0 +1,80 @@
+Synthetic legal meeting: Audit sampling
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 22 April 2026. Speakers: Kavya (lawyer), Ravi (associate), Kabir (client representative), Rehan (paralegal).
+
+[M01] Kabir: The client called about audit sampling yesterday. A completed control has no supporting sample.
+
+[M02] Rehan: I can see an internal note about it, but I cannot find the control sample in the working folder.
+
+[M03] Kabir: I cannot verify that personally. Please distinguish what I said from what the documents say.
+
+[M04] Kavya: I want the minutes to reflect uncertainty; we have not resolved the issue today.
+
+[M05] Rehan: The Companies Act, 2013 is on the research list for this issue.
+
+[M06] Kabir: My preliminary view is that a closed control entry may not establish whether the documented sample meets the control criteria. I would not put a final opinion in the note yet.
+
+[M07] Kavya: We also need a check of whether the source file is complete. That is an agreed task, but no owner or deadline yet.
+
+[M08] Rehan: No one has volunteered for that yet.
+
+[M09] Ravi: We could retain the earlier copy alongside the evidence mapping, recording where it came from.
+
+[M10] Kavya: Kabir, please obtain the control sample and provide it by 25 April 2026.
+
+[M11] Kabir: I will check the original control sample and send the available material.
+
+[M12] Rehan: I can see why the missing document matters.
+
+[M13] Rehan: An illegible image may need to be replaced before it can be used.
+
+[M14] Kabir: Before anyone acts on the evidence mapping, bear this in mind: An unsupported completion status could be carried into the audit report.
+
+[M15] Ravi: I will record this risk against the evidence mapping.
+
+[M16] Kabir: For audit sampling, I would distinguish the source and scope of the relevant approval requirement from an entry marked complete in a tracker when assessing legal effect.
+
+[M17] Rehan: If the control sample cannot be produced, we might have to proceed without a reliable basis for the evidence mapping.
+
+[M18] Ravi: Could we share a final position on audit sampling with the other side this afternoon?
+
+[M19] Rehan: Without the control sample, I cannot confirm the disputed point.
+
+[M20] Kavya: Not yet. We are keeping the audit sampling position in draft today.
+
+[M21] Kabir: I will wait for the reviewed material.
+
+[M22] Ravi: What does the control sample establish about audit sampling?
+
+[M23] Kabir: It will show what was recorded, but not necessarily whether the disputed account is true.
+
+[M24] Rehan: If a copy of the control sample arrives, it should not be confused with the original.
+
+[M25] Kavya: Keep the version and format of the control sample explicit in the review.
+
+[M26] Kabir: Maybe the evidence mapping would be better than trying to settle the disputed point now.
+
+[M27] Kavya: How will we flag entries in the evidence mapping that lack source evidence?
+
+[M28] Kavya: Let us do that first; no final position until we see the evidence mapping.
+
+[M29] Ravi: Put my name against the evidence mapping; delivery by 30 April 2026.
+
+[M30] Ravi: Could we meet to review the evidence mapping before we speak to the client?
+
+[M31] Kabir: Yes, I have booked our internal follow-up for 30 April 2026, 11:30 a.m.
+
+[M32] Rehan: I will prepare the brief on the audit sampling issues we discussed by 29 April 2026.
+
+[M33] Ravi: The file custodian confirmed an internal document inspection for audit sampling on 17 May 2026 at 10 a.m.
+
+[M34] Rehan: I suggest keeping 21 May 2026 as a possible date for an external meeting.
+
+[M35] Kabir: Keep that as a suggestion only; the external meeting is not booked.
+
+[M36] Kavya: Anything else before we close?
+
+[M37] Kabir: No, I have not resolved the difference in the evidence mapping.
+
+[M38] Rehan: I will circulate the internal minutes on audit sampling without recording unverified conclusions as findings.
+

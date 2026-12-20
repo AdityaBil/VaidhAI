@@ -1,0 +1,60 @@
+Synthetic meeting: reviewing an employment settlement offer
+SYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events; not a real client meeting.
+Meeting date: 11 May 2026. Speakers: Neel (lawyer), Sara (researcher), Vivek (client representative).
+
+[M01] Neel: We are reviewing an employment settlement offer. The documents before us are an unsigned offer and the employee's account. The question for preparation is whether the proposed release includes unpaid expenses. Today's purpose is to organise evidence and work, not to decide which person is right or make a finding about liability.
+
+[M02] Vivek: I can explain how the file is arranged, but I have not personally checked every source. Please keep each document's account separate. If a date, owner or attachment is absent, the meeting record should say so instead of supplying a convenient assumption.
+
+[M03] Vivek: Our research note mentions the Indian Contract Act, 1872.
+
+[M04] Neel: That may be relevant, but my reading for now is narrower: the proposed release may not extend to a reimbursement claim if that claim falls outside its wording.
+
+[M05] Sara: The Industrial Disputes Act, 1947 is another item on the reading list for settlement offer; its relevance is not settled.
+
+[M06] Vivek: Which provision, if any, would make the Indian Contract Act, 1872 material to this issue?
+
+[M07] Vivek: I will collect the expense receipts and reimbursement policy and send the material to Neel by 14 May 2026. We need it because a proposed settlement amount is not evidence that reimbursement happened. If I cannot find an item, I will report the gap rather than replace it with something I remember.
+
+[M08] Neel: Please record another agreed action: ask for a readable copy of the signed employment agreement. We have not assigned a person and no deadline was agreed. Leave those fields empty. The person who raises a missing document is not automatically responsible for obtaining it.
+
+[M09] Neel: Our agreed decision is to examine which expenses are included or excluded by the release wording, including anything that limits the client's preferred account. Sara, please prepare that short note by 15 May 2026. Use actual passages rather than assuming that the document titles establish the answer.
+
+[M10] Sara: I accept the note assignment and its date. I will identify the sources used and state any unresolved question. My note will describe this supplied file; I will not present it as a complete investigation or a check of every later legal development.
+
+[M11] Sara: The concern on settlement offer is practical: signing before the expenses are reconciled could compromise an item not separately quantified.
+
+[M12] Vivek: Who can confirm the underlying expense receipts?
+
+[M13] Vivek: We have not agreed a date for any external correspondence about settlement offer.
+
+[M14] Neel: For settlement offer, I would distinguish the operative employment terms and any applicable policy from an entry in an internal register when assessing legal effect.
+
+[M15] Vivek: If the expense receipts cannot be produced, we might have to proceed without a reliable basis for the release wording.
+
+[M16] Vivek: Could we include the source of each entry in the release wording?
+
+[M17] Neel: Yes, include it.
+
+[M18] Sara: I will add it to the working note.
+
+[M19] Sara: My suggestion is to treat the offer as a proposal and keep the expense account separate. I am proposing a working method, not saying that the file has already been verified. We should retain enough detail for someone reviewing an earlier note to see which document was used.
+
+[M20] Neel: Agreed: treat the offer as a proposal and keep the expense account separate. That is our working decision for this review. It does not turn an allegation into a finding. When we describe whether the proposed release includes unpaid expenses, we must show who made the statement and what source is actually available.
+
+[M21] Sara: The custodian confirmed the original-document inspection for 25 May 2026 at 2 p.m.
+
+[M22] Neel: The cutoff for the internal issue note is 17 May 2026.
+
+[M23] Sara: The file custodian confirmed an internal document inspection for settlement offer on 1 June 2026 at 10 a.m.
+
+[M24] Vivek: I suggest keeping 10 June 2026 as a possible date for an external meeting.
+
+[M25] Neel: The suggested external settlement offer meeting is not booked.
+
+[M26] Vivek: Could we tell the employer that the offer is accepted? I am raising this for discussion, not promising to do it. I have not verified all the supporting material, and I do not want a tentative suggestion to appear in the record as an agreed instruction.
+
+[M27] Neel: We are not approving that suggested step. Our decision is to keep it pending until the evidence has been reviewed. No one is authorised by this meeting to act on it. The minutes should distinguish this decision from the suggestion so they do not create an invented commitment.
+
+[M28] Sara: I will update the expense table after the receipts arrive. This action depends on that material arriving; we have not set a calendar deadline for it. I will leave unanswered fields visible and keep the source of each earlier statement available for inspection.
+

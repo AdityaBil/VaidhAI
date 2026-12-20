@@ -1,0 +1,54 @@
+Synthetic legal meeting: Hearing bundle
+FICTIONAL ASSESSMENT TRANSCRIPT — independently written synthetic dialogue; all names and events invented.
+Meeting date: 2026-02-25. Speakers: Suresh, Pooja, Bilal.
+
+[M01] Suresh: The last exhibit is a PDF export, but I've seen an Excel attachment with the same email subject.
+
+[M02] Pooja: The PDF has a footer that says revised. It is not clear who revised it.
+
+[M03] Bilal: The updated court cause list shows our matter for a directions hearing on 5 March 2026 at 2 p.m.
+
+[M04] Bilal: The case diary records a deadline of 3 March 2026 for filing the supporting papers.
+
+[M05] Bilal: I will check and upload the hearing bundle bundle after confirming the required documents.
+
+[M06] Suresh: The cutoff for the internal issue note is 2 March 2026.
+
+[M07] Bilal: I have reserved 21 March 2026 at 11 a.m. with our records team to review the native email attachments.
+
+[M08] Bilal: Could they be exports from different dates?
+
+[M09] Suresh: Possibly. The email printout leaves out the attachment list.
+
+[M10] Bilal: The concern on hearing bundle is practical: merging the exhibits could erase the distinction between the original versions.
+
+[M11] Pooja: Who can confirm the underlying native email attachments?
+
+[M12] Pooja: We have not agreed a date for any external correspondence about hearing bundle.
+
+[M13] Pooja: We could combine them into one table and cite the email.
+
+[M14] Bilal: That would remove the distinction between attachment versions.
+
+[M15] Suresh: Retain both files separately; the merged table should not become an exhibit.
+
+[M16] Bilal: I'll recover native email files and attachments on 5 March 2026 from the archive.
+
+[M17] Pooja: The file names may repeat even if the contents differ.
+
+[M18] Suresh: Pooja, record hashes and version information immediately after Bilal's recovery.
+
+[M19] Pooja: There is no agreed date if the archive is slow.
+
+[M20] Bilal: I can access the archive; I cannot guarantee the attachments are still there.
+
+[M21] Bilal: Our brief has a reference to Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal, (2020) 7 SCC 1; its applicability still needs checking.
+
+[M22] Suresh: The provenance of an exported attachment may affect how its contents can be presented. I would describe that as a provisional legal view.
+
+[M23] Suresh: Could we reserve an exhibit number for the missing original?
+
+[M24] Pooja: That would be misleading if the original never turns up.
+
+[M25] Suresh: No exhibit number for a file we have not actually located.
+

@@ -1,0 +1,509 @@
+{
+  "checked_reference_entities": 55,
+  "returned_entities_on_checked_docs": 55,
+  "exact_span_and_label_matches": 55,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "all_returned_entities_including_unchecked_docs": 62,
+  "dnf_note": "Entity matching requires exact source span AND exact label on the same document version.",
+  "limitations": "Rules cover Indian amounts, English dates, party names, identifiers and common Act names only; they miss Hindi dates/amounts, abbreviated citations and organisation names not in the party list. The checked list is small (client PDFs + English scan) and is not a general NER benchmark.",
+  "expected": [
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Aster Components",
+      "offset_start": 120,
+      "offset_end": 136
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Horizon Assemblies",
+      "offset_start": 157,
+      "offset_end": 175
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "PO-2026-17",
+      "offset_start": 197,
+      "offset_end": 207
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "INV-2026-017",
+      "offset_start": 217,
+      "offset_end": 229
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 480,000",
+      "offset_start": 237,
+      "offset_end": 248
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "DATE",
+      "text": "12 February 2026",
+      "offset_start": 276,
+      "offset_end": 292
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "DATE",
+      "text": "15 March 2026",
+      "offset_start": 316,
+      "offset_end": 329
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 80,000",
+      "offset_start": 376,
+      "offset_end": 386
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 400,000",
+      "offset_start": 396,
+      "offset_end": 407
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 80,000",
+      "offset_start": 468,
+      "offset_end": 478
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "DATE",
+      "text": "29 March 2026",
+      "offset_start": 543,
+      "offset_end": 556
+    },
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "A-CEDAR-741",
+      "offset_start": 934,
+      "offset_end": 945
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Horizon Assemblies",
+      "offset_start": 125,
+      "offset_end": 143
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Aster Components",
+      "offset_start": 156,
+      "offset_end": 172
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "PO-2026-17",
+      "offset_start": 199,
+      "offset_end": 209
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "INV-2026-017",
+      "offset_start": 222,
+      "offset_end": 234
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 480,000",
+      "offset_start": 239,
+      "offset_end": 250
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 480,000",
+      "offset_start": 322,
+      "offset_end": 333
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "DATE",
+      "text": "28 March 2026",
+      "offset_start": 346,
+      "offset_end": 359
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "TXN-CEDAR-17",
+      "offset_start": 399,
+      "offset_end": 411
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "DATE",
+      "text": "29 March 2026",
+      "offset_start": 466,
+      "offset_end": 479
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "A-CEDAR-741",
+      "offset_start": 786,
+      "offset_end": 797
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Horizon Assemblies",
+      "offset_start": 125,
+      "offset_end": 143
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Aster Components",
+      "offset_start": 156,
+      "offset_end": 172
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "PO-2026-17",
+      "offset_start": 199,
+      "offset_end": 209
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "INV-2026-017",
+      "offset_start": 222,
+      "offset_end": 234
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 480,000",
+      "offset_start": 239,
+      "offset_end": 250
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 480,000",
+      "offset_start": 322,
+      "offset_end": 333
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "DATE",
+      "text": "30 March 2026",
+      "offset_start": 346,
+      "offset_end": 359
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "TXN-CEDAR-17",
+      "offset_start": 399,
+      "offset_end": 411
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "DATE",
+      "text": "29 March 2026",
+      "offset_start": 466,
+      "offset_end": 479
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "A-CEDAR-741",
+      "offset_start": 786,
+      "offset_end": 797
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "DATE",
+      "text": "28 March 2026",
+      "offset_start": 879,
+      "offset_end": 892
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "page": 1,
+      "type": "DATE",
+      "text": "30 March 2026",
+      "offset_start": 896,
+      "offset_end": 909
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Malabar Trading",
+      "offset_start": 130,
+      "offset_end": 145
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Coastal Devices",
+      "offset_start": 174,
+      "offset_end": 189
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "INV-2026-017",
+      "offset_start": 209,
+      "offset_end": 221
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 480,000",
+      "offset_start": 226,
+      "offset_end": 237
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Malabar Trading",
+      "offset_start": 295,
+      "offset_end": 310
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 160,000",
+      "offset_start": 323,
+      "offset_end": 334
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "DATE",
+      "text": "7 April 2026",
+      "offset_start": 347,
+      "offset_end": 359
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 320,000",
+      "offset_start": 364,
+      "offset_end": 375
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 210,000",
+      "offset_start": 472,
+      "offset_end": 483
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "B-LOTUS-963",
+      "offset_start": 512,
+      "offset_end": 523
+    },
+    {
+      "document_id": "matter-b-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Coastal Devices",
+      "offset_start": 119,
+      "offset_end": 134
+    },
+    {
+      "document_id": "matter-b-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Malabar Trading",
+      "offset_start": 147,
+      "offset_end": 162
+    },
+    {
+      "document_id": "matter-b-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "INV-2026-017",
+      "offset_start": 182,
+      "offset_end": 194
+    },
+    {
+      "document_id": "matter-b-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR\n480,000",
+      "offset_start": 199,
+      "offset_end": 210
+    },
+    {
+      "document_id": "matter-b-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "PARTY",
+      "text": "Coastal Devices",
+      "offset_start": 216,
+      "offset_end": 231
+    },
+    {
+      "document_id": "matter-b-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 160,000",
+      "offset_start": 237,
+      "offset_end": 248
+    },
+    {
+      "document_id": "matter-b-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "DATE",
+      "text": "7 April 2026",
+      "offset_start": 261,
+      "offset_end": 273
+    },
+    {
+      "document_id": "matter-b-response",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "B-LOTUS-963",
+      "offset_start": 481,
+      "offset_end": 492
+    },
+    {
+      "document_id": "controlled-ocr-en",
+      "version_id": "v1",
+      "page": 1,
+      "type": "IDENTIFIER",
+      "text": "OCR-2026-004",
+      "offset_start": 100,
+      "offset_end": 112
+    },
+    {
+      "document_id": "controlled-ocr-en",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 480,000",
+      "offset_start": 136,
+      "offset_end": 147
+    },
+    {
+      "document_id": "controlled-ocr-en",
+      "version_id": "v1",
+      "page": 1,
+      "type": "AMOUNT",
+      "text": "INR 80,000",
+      "offset_start": 173,
+      "offset_end": 183
+    }
+  ],
+  "unmatched_examples": []
+}

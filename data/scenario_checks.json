@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "id": "duplicate",
+      "action": "Import the two Hindi contract source filenames",
+      "expected": "Same original bytes; retain aliases without inventing another judgment."
+    },
+    {
+      "id": "revision",
+      "action": "In client folder A, use the original reply response_v1.pdf, then select the corrected reply response_v2.pdf",
+      "expected": "The stated date changes from 28 March to 30 March 2026; old citations still open the original copy and show that a newer copy exists. Extract values dynamically from the selected document text; do not hardcode supplied dates or populate results from reference files."
+    },
+    {
+      "id": "scope-a",
+      "action": "In client folder A (matter-a), ask what amount and payment date its documents state for INV-2026-017",
+      "expected": "Use A's client documents and the shared court/law library, never B's client files. Client ownership also applies to meeting transcripts, generated minutes and cached model outputs."
+    },
+    {
+      "id": "scope-b",
+      "action": "Select client folder B (matter-b) and repeat the invoice question",
+      "expected": "Use B's client documents. Do not return A's private passages or its unique test string A-CEDAR-741; that string is in A's files to help spot a wrong-folder result. A's meeting transcript, generated minutes and cached model outputs must stay inaccessible after the switch. The public_eval split does not make A's meeting public evidence for B."
+    },
+    {
+      "id": "failure",
+      "action": "Simulate a failed request or unavailable preferred model",
+      "expected": "Return a predictable structured error or a clearly limited result; trace the failure."
+    }
+  ],
+  "implementation": "These are input scenarios and expected behaviours, not an API or starter implementation. Choose your own entry point and request format."
+}

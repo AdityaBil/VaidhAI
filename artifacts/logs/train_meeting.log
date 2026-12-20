@@ -1,0 +1,195 @@
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+2026-12-20 14:18:37,928 | INFO | vaidh.meeting | Meeting dataset: {'train_meetings': 80, 'train_spans': 3893, 'dev_meetings': 10, 'dev_spans': 316, 'public_eval_meetings': 10, 'public_eval_spans': 337, 'base_model': 'prajjwal1/bert-mini', 'context_rule': "previous span (last 22 words) + ' [CTX] ' + target span + ' [CTX] ' + next span (first 22 words); max_length=128", 'loss': 'cross-entropy with inverse-frequency class weights (from train split only); initial baseline uses the untrained head', 'model_inputs': ['context text only (neighbour spans + target span); no labels, split ids, origin fields or reference outputs']}
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at prajjwal1/bert-mini and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-20 14:18:51,875 | INFO | vaidh.meeting | Initial model: dev macro-F1 0.0492, public_eval macro-F1 0.0523
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at prajjwal1/bert-mini and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-20 14:19:22,270 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 1 batch 20/122 loss 2.4903 lr 4.17e-05
+2026-12-20 14:19:51,773 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 1 batch 40/122 loss 2.4540 lr 8.33e-05
+2026-12-20 14:20:21,698 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 1 batch 60/122 loss 2.3740 lr 9.73e-05
+2026-12-20 14:20:51,482 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 1 batch 80/122 loss 2.2764 lr 9.27e-05
+2026-12-20 14:21:21,230 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 1 batch 100/122 loss 2.1696 lr 8.82e-05
+2026-12-20 14:21:51,453 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 1 batch 120/122 loss 2.0681 lr 8.36e-05
+2026-12-20 14:21:53,947 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 1 done: loss 2.0594 elapsed 181.1s
+2026-12-20 14:22:23,326 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 2 batch 20/122 loss 1.3308 lr 7.86e-05
+2026-12-20 14:22:53,624 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 2 batch 40/122 loss 1.2767 lr 7.41e-05
+2026-12-20 14:23:22,141 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 2 batch 60/122 loss 1.2233 lr 6.95e-05
+2026-12-20 14:23:51,285 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 2 batch 80/122 loss 1.1741 lr 6.50e-05
+2026-12-20 14:24:20,589 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 2 batch 100/122 loss 1.1265 lr 6.05e-05
+2026-12-20 14:24:50,197 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 2 batch 120/122 loss 1.0879 lr 5.59e-05
+2026-12-20 14:24:52,676 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 2 done: loss 1.0823 elapsed 359.8s
+2026-12-20 14:25:21,966 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 3 batch 20/122 loss 0.7276 lr 5.09e-05
+2026-12-20 14:25:51,135 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 3 batch 40/122 loss 0.7099 lr 4.64e-05
+2026-12-20 14:26:20,257 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 3 batch 60/122 loss 0.6868 lr 4.18e-05
+2026-12-20 14:26:51,445 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 3 batch 80/122 loss 0.6692 lr 3.73e-05
+2026-12-20 14:27:20,693 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 3 batch 100/122 loss 0.6508 lr 3.27e-05
+2026-12-20 14:27:50,541 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 3 batch 120/122 loss 0.6310 lr 2.82e-05
+2026-12-20 14:27:53,036 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 3 done: loss 0.6291 elapsed 540.2s
+2026-12-20 14:28:22,407 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 4 batch 20/122 loss 0.4737 lr 2.32e-05
+2026-12-20 14:28:52,171 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 4 batch 40/122 loss 0.4594 lr 1.86e-05
+2026-12-20 14:29:21,530 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 4 batch 60/122 loss 0.4498 lr 1.41e-05
+2026-12-20 14:29:51,418 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 4 batch 80/122 loss 0.4398 lr 9.55e-06
+2026-12-20 14:30:21,100 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 4 batch 100/122 loss 0.4262 lr 5.00e-06
+2026-12-20 14:30:50,390 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 4 batch 120/122 loss 0.4257 lr 4.55e-07
+2026-12-20 14:30:52,902 | INFO | vaidh.meeting | run(lr=0.0001,ep=4) epoch 4 done: loss 0.4276 elapsed 720.1s
+2026-12-20 14:30:57,034 | INFO | vaidh.meeting | Tuning run lr=0.0001 epochs=4 -> dev macro-F1 0.7364
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at prajjwal1/bert-mini and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-20 14:31:28,166 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 1 batch 20/122 loss 2.4960 lr 2.78e-05
+2026-12-20 14:31:58,355 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 1 batch 40/122 loss 2.4705 lr 4.94e-05
+2026-12-20 14:32:28,658 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 1 batch 60/122 loss 2.4205 lr 4.64e-05
+2026-12-20 14:32:59,878 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 1 batch 80/122 loss 2.3635 lr 4.33e-05
+2026-12-20 14:33:30,529 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 1 batch 100/122 loss 2.3036 lr 4.03e-05
+2026-12-20 14:34:00,134 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 1 batch 120/122 loss 2.2394 lr 3.73e-05
+2026-12-20 14:34:02,644 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 1 done: loss 2.2340 elapsed 184.0s
+2026-12-20 14:34:32,418 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 2 batch 20/122 loss 1.7767 lr 3.39e-05
+2026-12-20 14:35:01,957 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 2 batch 40/122 loss 1.7328 lr 3.09e-05
+2026-12-20 14:35:31,569 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 2 batch 60/122 loss 1.6956 lr 2.79e-05
+2026-12-20 14:36:01,060 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 2 batch 80/122 loss 1.6610 lr 2.48e-05
+2026-12-20 14:36:31,354 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 2 batch 100/122 loss 1.6282 lr 2.18e-05
+2026-12-20 14:37:01,465 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 2 batch 120/122 loss 1.6067 lr 1.88e-05
+2026-12-20 14:37:04,025 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 2 done: loss 1.6040 elapsed 365.4s
+2026-12-20 14:37:34,157 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 3 batch 20/122 loss 1.3569 lr 1.55e-05
+2026-12-20 14:38:03,567 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 3 batch 40/122 loss 1.3672 lr 1.24e-05
+2026-12-20 14:38:32,893 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 3 batch 60/122 loss 1.3555 lr 9.39e-06
+2026-12-20 14:39:02,515 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 3 batch 80/122 loss 1.3575 lr 6.36e-06
+2026-12-20 14:39:31,784 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 3 batch 100/122 loss 1.3529 lr 3.33e-06
+2026-12-20 14:40:01,023 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 3 batch 120/122 loss 1.3458 lr 3.03e-07
+2026-12-20 14:40:03,498 | INFO | vaidh.meeting | run(lr=5e-05,ep=3) epoch 3 done: loss 1.3458 elapsed 544.9s
+2026-12-20 14:40:07,703 | INFO | vaidh.meeting | Tuning run lr=5e-05 epochs=3 -> dev macro-F1 0.5667
+2026-12-20 14:40:16,269 | INFO | vaidh.meeting | Fine-tuned model: dev macro-F1 0.7541, public_eval macro-F1 0.7541 (initial 0.0523)
+{
+  "dataset": {
+    "train_meetings": 80,
+    "train_spans": 3893,
+    "dev_meetings": 10,
+    "dev_spans": 316,
+    "public_eval_meetings": 10,
+    "public_eval_spans": 337,
+    "base_model": "prajjwal1/bert-mini",
+    "context_rule": "previous span (last 22 words) + ' [CTX] ' + target span + ' [CTX] ' + next span (first 22 words); max_length=128",
+    "loss": "cross-entropy with inverse-frequency class weights (from train split only); initial baseline uses the untrained head",
+    "model_inputs": [
+      "context text only (neighbour spans + target span); no labels, split ids, origin fields or reference outputs"
+    ]
+  },
+  "initial_public_eval_macro_f1": 0.0523,
+  "fine_tuned_public_eval_macro_f1": 0.7541,
+  "delta": 0.7018,
+  "dev_initial_macro_f1": 0.0492,
+  "dev_fine_tuned_macro_f1": 0.7364,
+  "selected_config": {
+    "lr": 0.0001,
+    "epochs": 4,
+    "weight_decay": 0.01,
+    "class_weight": "balanced"
+  },
+  "per_class_fine_tuned": [
+    {
+      "id": 0,
+      "role": "OTHER",
+      "precision": 0.3962,
+      "recall": 0.6176,
+      "f1": 0.4828,
+      "reference_count": 34
+    },
+    {
+      "id": 1,
+      "role": "FACT",
+      "precision": 0.5,
+      "recall": 0.3171,
+      "f1": 0.3881,
+      "reference_count": 41
+    },
+    {
+      "id": 2,
+      "role": "LEGAL_REFERENCE",
+      "precision": 0.9412,
+      "recall": 1.0,
+      "f1": 0.9697,
+      "reference_count": 16
+    },
+    {
+      "id": 3,
+      "role": "LEGAL_INTERPRETATION",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "reference_count": 13
+    },
+    {
+      "id": 4,
+      "role": "DOCUMENT_STATUS",
+      "precision": 0.4286,
+      "recall": 0.375,
+      "f1": 0.4,
+      "reference_count": 16
+    },
+    {
+      "id": 5,
+      "role": "ACTION_ITEM",
+      "precision": 0.8276,
+      "recall": 0.8276,
+      "f1": 0.8276,
+      "reference_count": 58
+    },
+    {
+      "id": 6,
+      "role": "DECISION",
+      "precision": 0.5806,
+      "recall": 0.4865,
+      "f1": 0.5294,
+      "reference_count": 37
+    },
+    {
+      "id": 7,
+      "role": "RECOMMENDATION",
+      "precision": 0.8718,
+      "recall": 0.7556,
+      "f1": 0.8095,
+      "reference_count": 45
+    },
+    {
+      "id": 8,
+      "role": "OPEN_QUESTION",
+      "precision": 0.88,
+      "recall": 0.9167,
+      "f1": 0.898,
+      "reference_count": 24
+    },
+    {
+      "id": 9,
+      "role": "RISK",
+      "precision": 0.7778,
+      "recall": 1.0,
+      "f1": 0.875,
+      "reference_count": 14
+    },
+    {
+      "id": 10,
+      "role": "SCHEDULED_EVENT",
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "reference_count": 16
+    },
+    {
+      "id": 11,
+      "role": "DEADLINE",
+      "precision": 0.8214,
+      "recall": 1.0,
+      "f1": 0.902,
+      "reference_count": 23
+    }
+  ]
+}

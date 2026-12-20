@@ -1,0 +1,766 @@
+{
+  "method": "hybrid",
+  "fusion_rule": "RRF with base rank i -> 1/(60+i); graph passage -> 1/(60 + seed_rank + path_length), then sort and cut to top_k.",
+  "cases": {
+    "Q09": {
+      "question": "In the supplied Indian Contract Act extract, what compensation does Section 74 describe when a contract names a penalty or a sum payable on breach?",
+      "filters": {
+        "court": null,
+        "date_to": null,
+        "doc_type": "statutory_extract"
+      },
+      "graph_off": {
+        "passage_score": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333,
+          "matched_references": 1,
+          "total_references": 1,
+          "first_useful_rank": 3,
+          "per_rank": [
+            {
+              "rank": 1,
+              "chunk_id": "statute-contract-extract#c017",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "statute-contract-extract#c003",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "statute-contract-extract#c014",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [
+                0
+              ],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "statute-contract-extract#c013",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "statute-contract-extract#c015",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            }
+          ]
+        },
+        "document_score": {
+          "doc_recall_at_5": 1.0,
+          "doc_mrr_at_5": 1.0,
+          "first_document_id": "statute-contract-extract",
+          "distinct_documents_in_top_5": [
+            "statute-contract-extract"
+          ]
+        },
+        "top5": [
+          {
+            "rank": 1,
+            "chunk_id": "statute-contract-extract#c017",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 14881,
+            "offset_end": 15940
+          },
+          {
+            "rank": 2,
+            "chunk_id": "statute-contract-extract#c003",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 1927,
+            "offset_end": 3044
+          },
+          {
+            "rank": 3,
+            "chunk_id": "statute-contract-extract#c014",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 12109,
+            "offset_end": 13267
+          },
+          {
+            "rank": 4,
+            "chunk_id": "statute-contract-extract#c013",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 11176,
+            "offset_end": 12269
+          },
+          {
+            "rank": 5,
+            "chunk_id": "statute-contract-extract#c015",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 13107,
+            "offset_end": 14158
+          }
+        ]
+      },
+      "graph_on": {
+        "passage_score": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333,
+          "matched_references": 1,
+          "total_references": 1,
+          "first_useful_rank": 3,
+          "per_rank": [
+            {
+              "rank": 1,
+              "chunk_id": "statute-contract-extract#c017",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "statute-contract-extract#c003",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "statute-contract-extract#c014",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [
+                0
+              ],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "statute-contract-extract#c013",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "statute-contract-extract#c015",
+              "document_id": "statute-contract-extract",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            }
+          ]
+        },
+        "document_score": {
+          "doc_recall_at_5": 1.0,
+          "doc_mrr_at_5": 1.0,
+          "first_document_id": "statute-contract-extract",
+          "distinct_documents_in_top_5": [
+            "statute-contract-extract"
+          ]
+        },
+        "graph_passages_added": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "chunk_id": "statute-contract-extract#c017",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 14881,
+            "offset_end": 15940,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "statute-contract-extract#c003",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 1927,
+            "offset_end": 3044,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "statute-contract-extract#c014",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 12109,
+            "offset_end": 13267,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "statute-contract-extract#c013",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 11176,
+            "offset_end": 12269,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "statute-contract-extract#c015",
+            "document_id": "statute-contract-extract",
+            "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+            "offset_start": 13107,
+            "offset_end": 14158,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          }
+        ],
+        "examined_paths": [],
+        "blocked_links": []
+      }
+    },
+    "Q04": {
+      "question": "Does giving a no-dues certificate or accepting a final bill always prevent a contractor from raising a genuine further claim?",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": null,
+        "doc_type": null
+      },
+      "graph_off": {
+        "passage_score": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "matched_references": 1,
+          "total_references": 1,
+          "first_useful_rank": 1,
+          "per_rank": [
+            {
+              "rank": 1,
+              "chunk_id": "sc-efbf193a24e75f12#c019",
+              "document_id": "sc-efbf193a24e75f12",
+              "matched_reference_indices": [
+                0
+              ],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "sc-efbf193a24e75f12#c016",
+              "document_id": "sc-efbf193a24e75f12",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "sc-efbf193a24e75f12#c007",
+              "document_id": "sc-efbf193a24e75f12",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            }
+          ]
+        },
+        "document_score": {
+          "doc_recall_at_5": 1.0,
+          "doc_mrr_at_5": 1.0,
+          "first_document_id": "sc-efbf193a24e75f12",
+          "distinct_documents_in_top_5": [
+            "sc-efbf193a24e75f12",
+            "sc-ab2a746e4d3deaf9"
+          ]
+        },
+        "top5": [
+          {
+            "rank": 1,
+            "chunk_id": "sc-efbf193a24e75f12#c019",
+            "document_id": "sc-efbf193a24e75f12",
+            "title": "R.L. Kalathia & Co vs State Of Gujarat",
+            "offset_start": 14473,
+            "offset_end": 15600
+          },
+          {
+            "rank": 2,
+            "chunk_id": "sc-efbf193a24e75f12#c016",
+            "document_id": "sc-efbf193a24e75f12",
+            "title": "R.L. Kalathia & Co vs State Of Gujarat",
+            "offset_start": 12304,
+            "offset_end": 13129
+          },
+          {
+            "rank": 3,
+            "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+            "offset_start": 45287,
+            "offset_end": 46415
+          },
+          {
+            "rank": 4,
+            "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+            "offset_start": 48833,
+            "offset_end": 49890
+          },
+          {
+            "rank": 5,
+            "chunk_id": "sc-efbf193a24e75f12#c007",
+            "document_id": "sc-efbf193a24e75f12",
+            "title": "R.L. Kalathia & Co vs State Of Gujarat",
+            "offset_start": 4863,
+            "offset_end": 5863
+          }
+        ]
+      },
+      "graph_on": {
+        "passage_score": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "matched_references": 1,
+          "total_references": 1,
+          "first_useful_rank": 1,
+          "per_rank": [
+            {
+              "rank": 1,
+              "chunk_id": "sc-efbf193a24e75f12#c019",
+              "document_id": "sc-efbf193a24e75f12",
+              "matched_reference_indices": [
+                0
+              ],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "sc-efbf193a24e75f12#c016",
+              "document_id": "sc-efbf193a24e75f12",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "sc-efbf193a24e75f12#c007",
+              "document_id": "sc-efbf193a24e75f12",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            }
+          ]
+        },
+        "document_score": {
+          "doc_recall_at_5": 1.0,
+          "doc_mrr_at_5": 1.0,
+          "first_document_id": "sc-efbf193a24e75f12",
+          "distinct_documents_in_top_5": [
+            "sc-efbf193a24e75f12",
+            "sc-ab2a746e4d3deaf9"
+          ]
+        },
+        "graph_passages_added": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "chunk_id": "sc-efbf193a24e75f12#c019",
+            "document_id": "sc-efbf193a24e75f12",
+            "title": "R.L. Kalathia & Co vs State Of Gujarat",
+            "offset_start": 14473,
+            "offset_end": 15600,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "sc-efbf193a24e75f12#c016",
+            "document_id": "sc-efbf193a24e75f12",
+            "title": "R.L. Kalathia & Co vs State Of Gujarat",
+            "offset_start": 12304,
+            "offset_end": 13129,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+            "offset_start": 45287,
+            "offset_end": 46415,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+            "offset_start": 48833,
+            "offset_end": 49890,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "sc-efbf193a24e75f12#c007",
+            "document_id": "sc-efbf193a24e75f12",
+            "title": "R.L. Kalathia & Co vs State Of Gujarat",
+            "offset_start": 4863,
+            "offset_end": 5863,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          }
+        ],
+        "examined_paths": [],
+        "blocked_links": []
+      }
+    },
+    "Q10": {
+      "question": "From the uploaded petition, find relevant law about a disputed full-and-final settlement, including material supporting and limiting further claims.",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": null,
+        "doc_type": null
+      },
+      "graph_off": {
+        "passage_score": {
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0,
+          "matched_references": 0,
+          "total_references": 2,
+          "first_useful_rank": null,
+          "per_rank": [
+            {
+              "rank": 1,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "sc-abaf0e20b5b849c1#c063",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c061",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "sc-d49d61fc4803b680#c022",
+              "document_id": "sc-d49d61fc4803b680",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            }
+          ]
+        },
+        "document_score": {
+          "doc_recall_at_5": 0.5,
+          "doc_mrr_at_5": 1.0,
+          "first_document_id": "sc-ab2a746e4d3deaf9",
+          "distinct_documents_in_top_5": [
+            "sc-ab2a746e4d3deaf9",
+            "sc-abaf0e20b5b849c1",
+            "sc-d49d61fc4803b680"
+          ]
+        },
+        "top5": [
+          {
+            "rank": 1,
+            "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+            "offset_start": 60209,
+            "offset_end": 61344
+          },
+          {
+            "rank": 2,
+            "chunk_id": "sc-abaf0e20b5b849c1#c063",
+            "document_id": "sc-abaf0e20b5b849c1",
+            "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+            "offset_start": 53409,
+            "offset_end": 54460
+          },
+          {
+            "rank": 3,
+            "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+            "offset_start": 41644,
+            "offset_end": 42801
+          },
+          {
+            "rank": 4,
+            "chunk_id": "sc-ab2a746e4d3deaf9#c061",
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+            "offset_start": 50454,
+            "offset_end": 51556
+          },
+          {
+            "rank": 5,
+            "chunk_id": "sc-d49d61fc4803b680#c022",
+            "document_id": "sc-d49d61fc4803b680",
+            "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+            "offset_start": 19252,
+            "offset_end": 20330
+          }
+        ]
+      },
+      "graph_on": {
+        "passage_score": {
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0,
+          "matched_references": 0,
+          "total_references": 2,
+          "first_useful_rank": null,
+          "per_rank": [
+            {
+              "rank": 1,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "sc-abaf0e20b5b849c1#c063",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "sc-4c4284c9c3e39208#c004",
+              "document_id": "sc-4c4284c9c3e39208",
+              "matched_reference_indices": [],
+              "retrieval_source": "graph"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "sc-4c4284c9c3e39208#c009",
+              "document_id": "sc-4c4284c9c3e39208",
+              "matched_reference_indices": [],
+              "retrieval_source": "graph"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "matched_reference_indices": [],
+              "retrieval_source": "search"
+            }
+          ]
+        },
+        "document_score": {
+          "doc_recall_at_5": 0.5,
+          "doc_mrr_at_5": 1.0,
+          "first_document_id": "sc-ab2a746e4d3deaf9",
+          "distinct_documents_in_top_5": [
+            "sc-ab2a746e4d3deaf9",
+            "sc-abaf0e20b5b849c1",
+            "sc-4c4284c9c3e39208"
+          ]
+        },
+        "graph_passages_added": 2,
+        "top5": [
+          {
+            "rank": 1,
+            "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+            "offset_start": 60209,
+            "offset_end": 61344,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "sc-abaf0e20b5b849c1#c063",
+            "document_id": "sc-abaf0e20b5b849c1",
+            "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+            "offset_start": 53409,
+            "offset_end": 54460,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "sc-4c4284c9c3e39208#c004",
+            "document_id": "sc-4c4284c9c3e39208",
+            "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+            "offset_start": 2667,
+            "offset_end": 3553,
+            "retrieval_source": "graph",
+            "graph_seed": {
+              "document_id": "sc-abaf0e20b5b849c1",
+              "rank": 2
+            },
+            "graph_path": [
+              {
+                "edge_id": "e-sc-abaf0e20b5b849c1-cites-sc-4c4284c9c3e39208",
+                "source": "sc-abaf0e20b5b849c1",
+                "target": "sc-4c4284c9c3e39208",
+                "type": "mentions_case",
+                "evidence_document_id": "sc-abaf0e20b5b849c1",
+                "evidence_offset_start": 14400,
+                "evidence_offset_end": 14761,
+                "evidence_exact_text": "arbitrator cannot be confused with the period of limitation for making a claim. The decisions of this Court in Major (Retd.) [Inder Singh Rekhi v. DDA] [([1988) 2 SCC 338], Panchu Gopal Bose v. Board of Trustees] for [Port of Calcutta [(1993) 4 SCC 338] and Utkal Commercial Corpn. v. Central Coal Fields Ltd.] [(1999) 2 SCC 571] also make this position clear.”"
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "chunk_id": "sc-4c4284c9c3e39208#c009",
+            "document_id": "sc-4c4284c9c3e39208",
+            "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+            "offset_start": 7132,
+            "offset_end": 8161,
+            "retrieval_source": "graph",
+            "graph_seed": {
+              "document_id": "sc-abaf0e20b5b849c1",
+              "rank": 2
+            },
+            "graph_path": [
+              {
+                "edge_id": "e-sc-abaf0e20b5b849c1-cites-sc-4c4284c9c3e39208",
+                "source": "sc-abaf0e20b5b849c1",
+                "target": "sc-4c4284c9c3e39208",
+                "type": "mentions_case",
+                "evidence_document_id": "sc-abaf0e20b5b849c1",
+                "evidence_offset_start": 14400,
+                "evidence_offset_end": 14761,
+                "evidence_exact_text": "arbitrator cannot be confused with the period of limitation for making a claim. The decisions of this Court in Major (Retd.) [Inder Singh Rekhi v. DDA] [([1988) 2 SCC 338], Panchu Gopal Bose v. Board of Trustees] for [Port of Calcutta [(1993) 4 SCC 338] and Utkal Commercial Corpn. v. Central Coal Fields Ltd.] [(1999) 2 SCC 571] also make this position clear.”"
+              }
+            ]
+          },
+          {
+            "rank": 5,
+            "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+            "offset_start": 41644,
+            "offset_end": 42801,
+            "retrieval_source": "search",
+            "graph_seed": null,
+            "graph_path": null
+          }
+        ],
+        "examined_paths": [
+          {
+            "seed_document_id": "sc-abaf0e20b5b849c1",
+            "seed_rank": 2,
+            "path_nodes": [
+              "sc-abaf0e20b5b849c1",
+              "sc-4c4284c9c3e39208"
+            ],
+            "path_description": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. -> Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+            "edges": [
+              {
+                "edge_id": "e-sc-abaf0e20b5b849c1-cites-sc-4c4284c9c3e39208",
+                "type": "mentions_case",
+                "evidence_document_id": "sc-abaf0e20b5b849c1",
+                "evidence_offset_start": 14400,
+                "evidence_offset_end": 14761,
+                "evidence_exact_text": "arbitrator cannot be confused with the period of limitation for making a claim. The decisions of this Court in Major (Retd.) [Inder Singh Rekhi v. DDA] [([1988) 2 SCC 338], Panchu Gopal Bose v. Board of Trustees] for [Port of Calcutta [(1993) 4 SCC 338] and Utkal Commercial Corpn. v. Central Coal Fields Ltd.] [(1999) 2 SCC 571] also make this position clear.”"
+              }
+            ],
+            "retrieved_chunk_id": "sc-4c4284c9c3e39208#c004",
+            "retrieved_document_id": "sc-4c4284c9c3e39208",
+            "retrieved_pivot": 2667
+          },
+          {
+            "seed_document_id": "sc-abaf0e20b5b849c1",
+            "seed_rank": 2,
+            "path_nodes": [
+              "sc-abaf0e20b5b849c1",
+              "sc-4c4284c9c3e39208"
+            ],
+            "path_description": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd. -> Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+            "edges": [
+              {
+                "edge_id": "e-sc-abaf0e20b5b849c1-cites-sc-4c4284c9c3e39208",
+                "type": "mentions_case",
+                "evidence_document_id": "sc-abaf0e20b5b849c1",
+                "evidence_offset_start": 14400,
+                "evidence_offset_end": 14761,
+                "evidence_exact_text": "arbitrator cannot be confused with the period of limitation for making a claim. The decisions of this Court in Major (Retd.) [Inder Singh Rekhi v. DDA] [([1988) 2 SCC 338], Panchu Gopal Bose v. Board of Trustees] for [Port of Calcutta [(1993) 4 SCC 338] and Utkal Commercial Corpn. v. Central Coal Fields Ltd.] [(1999) 2 SCC 571] also make this position clear.”"
+              }
+            ],
+            "retrieved_chunk_id": "sc-4c4284c9c3e39208#c009",
+            "retrieved_document_id": "sc-4c4284c9c3e39208",
+            "retrieved_pivot": 7132
+          }
+        ],
+        "blocked_links": [
+          {
+            "seed_document_id": "sc-abaf0e20b5b849c1",
+            "seed_rank": 2,
+            "target_document_id": "statute-arbitration-extract",
+            "target_title": "Arbitration and Conciliation Act, 1996 - supplied pages 9-10",
+            "reason": "court metadata missing fails court filter=Supreme Court of India",
+            "path_edge_ids": [
+              "e-sc-abaf0e20b5b849c1-mentions-sec-arbitration-8",
+              "e-sec-arbitration-8-is-in-statute-arbitration-extract"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "cases": 3,
+    "graph_off_recall_at_5": 0.6667,
+    "graph_on_recall_at_5": 0.6667,
+    "graph_off_mrr_at_5": 0.4444,
+    "graph_on_mrr_at_5": 0.4444
+  }
+}

@@ -1,0 +1,54 @@
+Synthetic legal meeting: Transport permit
+FICTIONAL ASSESSMENT TRANSCRIPT — independently written synthetic dialogue; all names and events invented.
+Meeting date: 2026-07-29. Speakers: Meenakshi, Rafik, Naren.
+
+[M01] Meenakshi: The permit copy says ending 7194. The application says 7914.
+
+[M02] Rafik: The chassis number line is cropped on the scan.
+
+[M03] Naren: The records team has confirmed the inspection appointment for transport permit on 14 August 2026 at 4:15 p.m.
+
+[M04] Meenakshi: The cutoff for the internal issue note is 2 August 2026.
+
+[M05] Meenakshi: Could this be a replacement vehicle?
+
+[M06] Naren: The dispatch team mentioned a substitution but sent no revised application.
+
+[M07] Rafik: Dispatch could use a permit for the wrong vehicle.
+
+[M08] Meenakshi: Can we keep that uncertainty visible while we check the vehicle registration record?
+
+[M09] Rafik: Could we include the source of each entry in the identifier comparison?
+
+[M10] Meenakshi: Include the sources in the identifier comparison, please.
+
+[M11] Naren: I will handle the source list for transport permit.
+
+[M12] Rafik: Maybe we should correct the application number ourselves to match the permit.
+
+[M13] Meenakshi: Do not alter either document; verify the registered vehicle first.
+
+[M14] Naren: I'll request a readable permit copy, application history and registration certificate by 24 August 2026.
+
+[M15] Rafik: We need the full identifier, not only the last four digits.
+
+[M16] Naren: I'll ask for the complete registration and chassis details.
+
+[M17] Meenakshi: Rafik, prepare a comparison of the identifiers once that material arrives.
+
+[M18] Rafik: There is no specified date for the comparison.
+
+[M19] Rafik: The authority named in the brief is the Motor Vehicles Act, 1988. Is the record sufficient to reach a view?
+
+[M20] Meenakshi: A permit number matching one copy may not establish the registered vehicle's identity.
+
+[M21] Naren: The Bharatiya Sakshya Adhiniyam, 2023 is another item on the reading list for transport permit; its relevance is not settled.
+
+[M22] Naren: Should we tell dispatch that the replacement is approved?
+
+[M23] Meenakshi: No, the substitution is only a reported possibility.
+
+[M24] Rafik: The permit user has not confirmed that the vehicles are the same.
+
+[M25] Meenakshi: Leave the status unresolved.
+

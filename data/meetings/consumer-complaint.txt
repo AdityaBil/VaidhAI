@@ -1,0 +1,56 @@
+Synthetic meeting: preparing a consumer complaint
+SYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events; not a real client meeting.
+Meeting date: 8 June 2026. Speakers: Kiran (lawyer), Lata (researcher), Manu (client representative).
+
+[M01] Kiran: We are preparing a consumer complaint. The documents before us are a purchase receipt and the supplier's service report. The question for preparation is whether the reported fault existed before the repair visit. Today's purpose is to organise evidence and work, not to decide which person is right or make a finding about liability.
+
+[M02] Manu: I can explain how the file is arranged, but I have not personally checked every source. Please keep each document's account separate. If a date, owner or attachment is absent, the meeting record should say so instead of supplying a convenient assumption.
+
+[M03] Manu: Can I have a meeting date for reviewing reported fault?
+
+[M04] Lata: The records team confirmed the internal review for 24 June 2026 at 2 p.m.
+
+[M05] Kiran: Finish the issue list for consumer complaint by 12 June 2026.
+
+[M06] Lata: The notice in this complaint fixes a hearing at the Consumer Commission on 28 June 2026 at 3 p.m.
+
+[M07] Lata: The case diary records a deadline of 14 June 2026 for filing the supporting papers.
+
+[M08] Lata: I will assemble the supporting papers for consumer complaint and arrange submission.
+
+[M09] Manu: What if we meet with the client on 6 July 2026 at 11 a.m.?
+
+[M10] Kiran: Leave the date for the external consumer complaint discussion open.
+
+[M11] Manu: I will collect the repair photographs and service messages and send the material to Kiran by 11 June 2026. We need it because the receipt establishes a purchase record but does not by itself establish the cause of the fault. If I cannot find an item, I will report the gap rather than replace it with something I remember.
+
+[M12] Kiran: Please record another agreed action: request the missing warranty page. We have not assigned a person and no deadline was agreed. Leave those fields empty. The person who raises a missing document is not automatically responsible for obtaining it.
+
+[M13] Kiran: Our agreed decision is to examine which dates and fault descriptions appear in both sources and which conflict, including anything that limits the client's preferred account. Lata, please prepare that short note by 12 June 2026. Use actual passages rather than assuming that the document titles establish the answer.
+
+[M14] Lata: I accept the note assignment and its date. I will identify the sources used and state any unresolved question. My note will describe this supplied file; I will not present it as a complete investigation or a check of every later legal development.
+
+[M15] Kiran: Before anyone acts on the reported fault, bear this in mind: A repair visit could alter the physical condition before the alleged fault is recorded.
+
+[M16] Lata: I will include that possible consequence in the consumer complaint note.
+
+[M17] Kiran: For consumer complaint, I would distinguish the terms of the relevant purchase or service arrangement from the customer-service summary when assessing legal effect.
+
+[M18] Manu: If the warranty page cannot be produced, we might have to proceed without a reliable basis for the reported fault.
+
+[M19] Lata: My suggestion is to record the customer's account and the service report separately without deciding fault. I am proposing a working method, not saying that the file has already been verified. We should retain enough detail for someone reviewing an earlier note to see which document was used.
+
+[M20] Kiran: Agreed: record the customer's account and the service report separately without deciding fault. That is our working decision for this review. It does not turn an allegation into a finding. When we describe whether the reported fault existed before the repair visit, we must show who made the statement and what source is actually available.
+
+[M21] Manu: I noted Section 73 of the Indian Contract Act, 1872 in the authorities list.
+
+[M22] Kiran: That may be relevant, but my reading for now is narrower: the warranty wording may distinguish a reported defect from damage arising after the purchase.
+
+[M23] Lata: The Indian Contract Act, 1872 is another item on the reading list for consumer complaint; its relevance is not settled.
+
+[M24] Manu: Could we publish a statement accusing the supplier of fraud? I am raising this for discussion, not promising to do it. I have not verified all the supporting material, and I do not want a tentative suggestion to appear in the record as an agreed instruction.
+
+[M25] Kiran: We are not approving that suggested step. Our decision is to keep it pending until the evidence has been reviewed. No one is authorised by this meeting to act on it. The minutes should distinguish this decision from the suggestion so they do not create an invented commitment.
+
+[M26] Lata: I will update the event table after the service messages arrive. This action depends on that material arriving; we have not set a calendar deadline for it. I will leave unanswered fields visible and keep the source of each earlier statement available for inspection.
+

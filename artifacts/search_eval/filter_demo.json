@@ -1,0 +1,96 @@
+{
+  "query_id": "Q01",
+  "without_date_filter_top5": [
+    {
+      "document_id": "sc-26aa2adfaf277f30",
+      "decision_date": "1969-08-19",
+      "title": "Maula Bux vs Union Of India (Uoi)"
+    },
+    {
+      "document_id": "sc-a2ed0c333c005b26",
+      "decision_date": "2015-01-09",
+      "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr"
+    },
+    {
+      "document_id": "sc-a2ed0c333c005b26",
+      "decision_date": "2015-01-09",
+      "title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr"
+    },
+    {
+      "document_id": "sc-2438a5933b0f5db1",
+      "decision_date": "2003-04-17",
+      "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+    },
+    {
+      "document_id": "sc-796c056cd27c4167",
+      "decision_date": "1963-01-15",
+      "title": "Fateh Chand vs Balkishan Das"
+    }
+  ],
+  "with_date_filter_top5": [
+    {
+      "document_id": "sc-26aa2adfaf277f30",
+      "decision_date": "1969-08-19",
+      "title": "Maula Bux vs Union Of India (Uoi)"
+    },
+    {
+      "document_id": "sc-2438a5933b0f5db1",
+      "decision_date": "2003-04-17",
+      "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+    },
+    {
+      "document_id": "sc-796c056cd27c4167",
+      "decision_date": "1963-01-15",
+      "title": "Fateh Chand vs Balkishan Das"
+    },
+    {
+      "document_id": "sc-7e4e483983b04ca5",
+      "decision_date": "1969-08-19",
+      "title": "Maula Bux vs Union Of India"
+    },
+    {
+      "document_id": "sc-2438a5933b0f5db1",
+      "decision_date": "2003-04-17",
+      "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+    }
+  ],
+  "filter_notes": {
+    "court": "Supreme Court of India",
+    "date_to": "2005-12-31",
+    "document_type": null,
+    "missing_metadata_excluded": {
+      "court_unknown_excluded_by_court_filter": 31,
+      "date_unknown_excluded_by_date_filter": 31
+    },
+    "matching_chunks": 3688,
+    "excluded_chunks": 3176
+  },
+  "explanation": "Q01 sets court=Supreme Court of India and decision_date_to=2005-12-31. Passages from later judgments are removed before ranking. Statutory extracts have null court/date metadata, so they are excluded by an explicit court/date filter and included only when that filter is null (for example Q09).",
+  "sparse_word_match_example": {
+    "query_id": "Q06",
+    "top3": [
+      {
+        "rank": 1,
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "score": 40.023,
+        "snippet": "been legislatively overruled and hence would not apply even post omission of sub-section (6-A) to Section 11 of the Arbitration Act. Mayavati Trading (P) Ltd. has elaborated upon t"
+      },
+      {
+        "rank": 2,
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "score": 39.221,
+        "snippet": "fest” that the claims are ex facie time barred and dead, or there is no subsisting dispute. Paragraph 148 of the judgment reads as follows: 19 (2021) 2 SCC 1.\n\n“148. Section 43(1) "
+      },
+      {
+        "rank": 3,
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "score": 29.96,
+        "snippet": "htest doubt, the rule is to refer the disputes to arbitration, otherwise it would encroach upon what is essentially a matter to be determined by the tribunal.\n\n38. Applying the law"
+      }
+    ],
+    "note": "Sparse matches query words such as 'arbitration' and 'limitation' and can rank a passage that mentions the words without answering the question. Reranking with the checked model or reading the passage is needed."
+  }
+}

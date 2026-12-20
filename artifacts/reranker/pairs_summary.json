@@ -1,0 +1,34 @@
+{
+  "rows": 80,
+  "distinct_questions": 20,
+  "train_rows": 64,
+  "train_questions": 16,
+  "train_families": 8,
+  "validation_rows": 16,
+  "validation_questions": 4,
+  "validation_families": 2,
+  "families": [
+    "family-1949ab53000a610b",
+    "family-1af65b5a2ce293cd",
+    "family-3fb66a970bd0bedb",
+    "family-4c1f0b0c3734ecf5",
+    "family-4e655fc38bcb1296",
+    "family-6c659fa7c98f60d1",
+    "family-775b0a0316124d07",
+    "family-8d7e404719b57e7b",
+    "family-c61c9a2c08d2f9fe",
+    "family-cbd21ae74d7a7188"
+  ],
+  "hard_negative_rows": 20,
+  "label_counts": {
+    "relevant": 38,
+    "irrelevant": 42
+  },
+  "checking_method": "Each passage was read in its source document context and labelled 1 (answers/addresses the question) or 0 (different issue, narrative-only, or misleading word match). Labels and reasons are stored per row.",
+  "exclusions": [
+    "public_eval and shared_public_reference documents and all supplied reference passages are excluded from questions and passages",
+    "family-a330c08ff684ecce is excluded because its train record shares 12-gram text with supplied reference passages",
+    "validation families family-aftaruddin-under-raiyat and family-anup-roy-pay-upgradation are held out from training completely"
+  ],
+  "path": "annotations/checked_pairs.jsonl"
+}

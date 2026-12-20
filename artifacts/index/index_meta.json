@@ -1,0 +1,35 @@
+{
+  "records": 244,
+  "words": 1000000,
+  "chunks": 6864,
+  "chunk_ids": 6864,
+  "sparse": {
+    "method": "BM25 over word tokens, k1=1.5, b=0.75",
+    "indexed_records": 244,
+    "indexed_words": 1000000,
+    "indexed_chunks": 6864,
+    "vocabulary": 24008,
+    "avg_chunk_tokens": 176.1,
+    "build_seconds": 1.43,
+    "index_file": "artifacts/index/bm25.pkl"
+  },
+  "dense": {
+    "backend": "sentence-transformers/all-MiniLM-L6-v2 (frozen, mean pooled)",
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "is_fallback": false,
+    "dimension": 384,
+    "indexed_records": 244,
+    "indexed_words": 1000000,
+    "indexed_chunks": 6864,
+    "build_seconds": 514.0,
+    "index_file": "artifacts/index/dense_embeddings.npy",
+    "embedding_rule": "mean pooled token states, L2 normalised; chunk max_length=192 tokens"
+  },
+  "hybrid": {
+    "method": "Reciprocal Rank Fusion (RRF), k=60, over sparse top-60 and dense top-60 filtered candidates",
+    "reuses_indexes": [
+      "artifacts/index/bm25.pkl",
+      "artifacts/index/dense_embeddings.npy"
+    ]
+  }
+}

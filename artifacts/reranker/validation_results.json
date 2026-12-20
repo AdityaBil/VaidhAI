@@ -1,0 +1,1136 @@
+{
+  "question_count": 4,
+  "family_count": 2,
+  "selection_metric": "MRR@5 averaged across held-out validation questions",
+  "configs": {
+    "full_with_hard_negatives": {
+      "description": "All training rows, including hard negatives.",
+      "train_rows": 64,
+      "train_questions": 16,
+      "removed_rows": 0,
+      "grid_results": [
+        {
+          "C": 0.1,
+          "mean_validation_mrr_at_5": 0.875,
+          "per_question": {
+            "VAL01": {
+              "mrr_at_5": 0.5,
+              "ranking": [
+                {
+                  "row_id": "R067",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 0,
+                  "score": 0.858168,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R066",
+                  "passage_id": "sc-b8b6ca73bc64df23#c004",
+                  "label": 1,
+                  "score": 0.798361,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R065",
+                  "passage_id": "sc-b8b6ca73bc64df23#c005",
+                  "label": 1,
+                  "score": 0.766522,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R068",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 0,
+                  "score": 0.313814,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL02": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R069",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 1,
+                  "score": 0.690462,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R070",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 1,
+                  "score": 0.539891,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R071",
+                  "passage_id": "sc-b8b6ca73bc64df23#c006",
+                  "label": 0,
+                  "score": 0.073954,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R072",
+                  "passage_id": "sc-b8b6ca73bc64df23#c002",
+                  "label": 0,
+                  "score": 0.071239,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL03": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R073",
+                  "passage_id": "sc-63668197c74aa708#c005",
+                  "label": 1,
+                  "score": 0.844318,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R075",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.728231,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R076",
+                  "passage_id": "sc-63668197c74aa708#c006",
+                  "label": 0,
+                  "score": 0.699462,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R074",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.382602,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL04": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R077",
+                  "passage_id": "sc-63668197c74aa708#c003",
+                  "label": 1,
+                  "score": 0.539006,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R078",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.447115,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R079",
+                  "passage_id": "sc-63668197c74aa708#c004",
+                  "label": 0,
+                  "score": 0.269938,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R080",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.139883,
+                  "rank": 4
+                }
+              ]
+            }
+          },
+          "train_rows": 64
+        },
+        {
+          "C": 1.0,
+          "mean_validation_mrr_at_5": 0.875,
+          "per_question": {
+            "VAL01": {
+              "mrr_at_5": 0.5,
+              "ranking": [
+                {
+                  "row_id": "R067",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 0,
+                  "score": 0.927952,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R066",
+                  "passage_id": "sc-b8b6ca73bc64df23#c004",
+                  "label": 1,
+                  "score": 0.886942,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R065",
+                  "passage_id": "sc-b8b6ca73bc64df23#c005",
+                  "label": 1,
+                  "score": 0.851996,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R068",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 0,
+                  "score": 0.210778,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL02": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R069",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 1,
+                  "score": 0.79695,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R070",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 1,
+                  "score": 0.567674,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R072",
+                  "passage_id": "sc-b8b6ca73bc64df23#c002",
+                  "label": 0,
+                  "score": 0.013182,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R071",
+                  "passage_id": "sc-b8b6ca73bc64df23#c006",
+                  "label": 0,
+                  "score": 0.012896,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL03": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R073",
+                  "passage_id": "sc-63668197c74aa708#c005",
+                  "label": 1,
+                  "score": 0.933205,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R075",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.825228,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R076",
+                  "passage_id": "sc-63668197c74aa708#c006",
+                  "label": 0,
+                  "score": 0.758485,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R074",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.317694,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL04": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R077",
+                  "passage_id": "sc-63668197c74aa708#c003",
+                  "label": 1,
+                  "score": 0.608228,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R078",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.403574,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R079",
+                  "passage_id": "sc-63668197c74aa708#c004",
+                  "label": 0,
+                  "score": 0.169214,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R080",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.05386,
+                  "rank": 4
+                }
+              ]
+            }
+          },
+          "train_rows": 64
+        },
+        {
+          "C": 10.0,
+          "mean_validation_mrr_at_5": 0.875,
+          "per_question": {
+            "VAL01": {
+              "mrr_at_5": 0.5,
+              "ranking": [
+                {
+                  "row_id": "R067",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 0,
+                  "score": 0.939107,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R066",
+                  "passage_id": "sc-b8b6ca73bc64df23#c004",
+                  "label": 1,
+                  "score": 0.904789,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R065",
+                  "passage_id": "sc-b8b6ca73bc64df23#c005",
+                  "label": 1,
+                  "score": 0.873262,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R068",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 0,
+                  "score": 0.183969,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL02": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R069",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 1,
+                  "score": 0.835562,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R070",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 1,
+                  "score": 0.582968,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R072",
+                  "passage_id": "sc-b8b6ca73bc64df23#c002",
+                  "label": 0,
+                  "score": 0.007142,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R071",
+                  "passage_id": "sc-b8b6ca73bc64df23#c006",
+                  "label": 0,
+                  "score": 0.006744,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL03": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R073",
+                  "passage_id": "sc-63668197c74aa708#c005",
+                  "label": 1,
+                  "score": 0.950055,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R075",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.852231,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R076",
+                  "passage_id": "sc-63668197c74aa708#c006",
+                  "label": 0,
+                  "score": 0.766547,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R074",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.301302,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL04": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R077",
+                  "passage_id": "sc-63668197c74aa708#c003",
+                  "label": 1,
+                  "score": 0.642332,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R078",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.387856,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R079",
+                  "passage_id": "sc-63668197c74aa708#c004",
+                  "label": 0,
+                  "score": 0.142987,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R080",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.038918,
+                  "rank": 4
+                }
+              ]
+            }
+          },
+          "train_rows": 64
+        }
+      ],
+      "selected_C": 0.1,
+      "selected_validation_mrr_at_5": 0.875,
+      "selected_per_question": {
+        "VAL01": {
+          "mrr_at_5": 0.5,
+          "ranking": [
+            {
+              "row_id": "R067",
+              "passage_id": "sc-b8b6ca73bc64df23#c003",
+              "label": 0,
+              "score": 0.858168,
+              "rank": 1
+            },
+            {
+              "row_id": "R066",
+              "passage_id": "sc-b8b6ca73bc64df23#c004",
+              "label": 1,
+              "score": 0.798361,
+              "rank": 2
+            },
+            {
+              "row_id": "R065",
+              "passage_id": "sc-b8b6ca73bc64df23#c005",
+              "label": 1,
+              "score": 0.766522,
+              "rank": 3
+            },
+            {
+              "row_id": "R068",
+              "passage_id": "sc-b8b6ca73bc64df23#c008",
+              "label": 0,
+              "score": 0.313814,
+              "rank": 4
+            }
+          ]
+        },
+        "VAL02": {
+          "mrr_at_5": 1.0,
+          "ranking": [
+            {
+              "row_id": "R069",
+              "passage_id": "sc-b8b6ca73bc64df23#c008",
+              "label": 1,
+              "score": 0.690462,
+              "rank": 1
+            },
+            {
+              "row_id": "R070",
+              "passage_id": "sc-b8b6ca73bc64df23#c003",
+              "label": 1,
+              "score": 0.539891,
+              "rank": 2
+            },
+            {
+              "row_id": "R071",
+              "passage_id": "sc-b8b6ca73bc64df23#c006",
+              "label": 0,
+              "score": 0.073954,
+              "rank": 3
+            },
+            {
+              "row_id": "R072",
+              "passage_id": "sc-b8b6ca73bc64df23#c002",
+              "label": 0,
+              "score": 0.071239,
+              "rank": 4
+            }
+          ]
+        },
+        "VAL03": {
+          "mrr_at_5": 1.0,
+          "ranking": [
+            {
+              "row_id": "R073",
+              "passage_id": "sc-63668197c74aa708#c005",
+              "label": 1,
+              "score": 0.844318,
+              "rank": 1
+            },
+            {
+              "row_id": "R075",
+              "passage_id": "sc-63668197c74aa708#c002",
+              "label": 0,
+              "score": 0.728231,
+              "rank": 2
+            },
+            {
+              "row_id": "R076",
+              "passage_id": "sc-63668197c74aa708#c006",
+              "label": 0,
+              "score": 0.699462,
+              "rank": 3
+            },
+            {
+              "row_id": "R074",
+              "passage_id": "sc-63668197c74aa708#c008",
+              "label": 1,
+              "score": 0.382602,
+              "rank": 4
+            }
+          ]
+        },
+        "VAL04": {
+          "mrr_at_5": 1.0,
+          "ranking": [
+            {
+              "row_id": "R077",
+              "passage_id": "sc-63668197c74aa708#c003",
+              "label": 1,
+              "score": 0.539006,
+              "rank": 1
+            },
+            {
+              "row_id": "R078",
+              "passage_id": "sc-63668197c74aa708#c008",
+              "label": 1,
+              "score": 0.447115,
+              "rank": 2
+            },
+            {
+              "row_id": "R079",
+              "passage_id": "sc-63668197c74aa708#c004",
+              "label": 0,
+              "score": 0.269938,
+              "rank": 3
+            },
+            {
+              "row_id": "R080",
+              "passage_id": "sc-63668197c74aa708#c002",
+              "label": 0,
+              "score": 0.139883,
+              "rank": 4
+            }
+          ]
+        }
+      }
+    },
+    "no_hard_negatives": {
+      "description": "Single change: remove hard-negative rows (label 0 with hard_negative=true) from training.",
+      "train_rows": 48,
+      "train_questions": 16,
+      "removed_rows": 16,
+      "grid_results": [
+        {
+          "C": 0.1,
+          "mean_validation_mrr_at_5": 0.875,
+          "per_question": {
+            "VAL01": {
+              "mrr_at_5": 0.5,
+              "ranking": [
+                {
+                  "row_id": "R067",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 0,
+                  "score": 0.889819,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R066",
+                  "passage_id": "sc-b8b6ca73bc64df23#c004",
+                  "label": 1,
+                  "score": 0.846396,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R065",
+                  "passage_id": "sc-b8b6ca73bc64df23#c005",
+                  "label": 1,
+                  "score": 0.781842,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R068",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 0,
+                  "score": 0.27329,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL02": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R069",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 1,
+                  "score": 0.668029,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R070",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 1,
+                  "score": 0.529815,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R072",
+                  "passage_id": "sc-b8b6ca73bc64df23#c002",
+                  "label": 0,
+                  "score": 0.048279,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R071",
+                  "passage_id": "sc-b8b6ca73bc64df23#c006",
+                  "label": 0,
+                  "score": 0.047352,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL03": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R073",
+                  "passage_id": "sc-63668197c74aa708#c005",
+                  "label": 1,
+                  "score": 0.8801,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R075",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.755805,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R076",
+                  "passage_id": "sc-63668197c74aa708#c006",
+                  "label": 0,
+                  "score": 0.752413,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R074",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.362672,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL04": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R077",
+                  "passage_id": "sc-63668197c74aa708#c003",
+                  "label": 1,
+                  "score": 0.576253,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R078",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.460579,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R079",
+                  "passage_id": "sc-63668197c74aa708#c004",
+                  "label": 0,
+                  "score": 0.265543,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R080",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.121976,
+                  "rank": 4
+                }
+              ]
+            }
+          },
+          "train_rows": 48
+        },
+        {
+          "C": 1.0,
+          "mean_validation_mrr_at_5": 0.875,
+          "per_question": {
+            "VAL01": {
+              "mrr_at_5": 0.5,
+              "ranking": [
+                {
+                  "row_id": "R067",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 0,
+                  "score": 0.965124,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R066",
+                  "passage_id": "sc-b8b6ca73bc64df23#c004",
+                  "label": 1,
+                  "score": 0.9609,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R065",
+                  "passage_id": "sc-b8b6ca73bc64df23#c005",
+                  "label": 1,
+                  "score": 0.898779,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R068",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 0,
+                  "score": 0.107193,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL02": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R069",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 1,
+                  "score": 0.725502,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R070",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 1,
+                  "score": 0.40589,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R072",
+                  "passage_id": "sc-b8b6ca73bc64df23#c002",
+                  "label": 0,
+                  "score": 0.002022,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R071",
+                  "passage_id": "sc-b8b6ca73bc64df23#c006",
+                  "label": 0,
+                  "score": 0.001427,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL03": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R073",
+                  "passage_id": "sc-63668197c74aa708#c005",
+                  "label": 1,
+                  "score": 0.97551,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R076",
+                  "passage_id": "sc-63668197c74aa708#c006",
+                  "label": 0,
+                  "score": 0.88599,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R075",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.880501,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R074",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.230842,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL04": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R077",
+                  "passage_id": "sc-63668197c74aa708#c003",
+                  "label": 1,
+                  "score": 0.754079,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R078",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.465329,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R079",
+                  "passage_id": "sc-63668197c74aa708#c004",
+                  "label": 0,
+                  "score": 0.141855,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R080",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.023954,
+                  "rank": 4
+                }
+              ]
+            }
+          },
+          "train_rows": 48
+        },
+        {
+          "C": 10.0,
+          "mean_validation_mrr_at_5": 1.0,
+          "per_question": {
+            "VAL01": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R066",
+                  "passage_id": "sc-b8b6ca73bc64df23#c004",
+                  "label": 1,
+                  "score": 0.983937,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R067",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 0,
+                  "score": 0.977958,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R065",
+                  "passage_id": "sc-b8b6ca73bc64df23#c005",
+                  "label": 1,
+                  "score": 0.93896,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R068",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 0,
+                  "score": 0.056262,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL02": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R069",
+                  "passage_id": "sc-b8b6ca73bc64df23#c008",
+                  "label": 1,
+                  "score": 0.74164,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R070",
+                  "passage_id": "sc-b8b6ca73bc64df23#c003",
+                  "label": 1,
+                  "score": 0.273341,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R072",
+                  "passage_id": "sc-b8b6ca73bc64df23#c002",
+                  "label": 0,
+                  "score": 0.000254,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R071",
+                  "passage_id": "sc-b8b6ca73bc64df23#c006",
+                  "label": 0,
+                  "score": 0.000128,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL03": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R073",
+                  "passage_id": "sc-63668197c74aa708#c005",
+                  "label": 1,
+                  "score": 0.990833,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R076",
+                  "passage_id": "sc-63668197c74aa708#c006",
+                  "label": 0,
+                  "score": 0.933404,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R075",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.923666,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R074",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.170457,
+                  "rank": 4
+                }
+              ]
+            },
+            "VAL04": {
+              "mrr_at_5": 1.0,
+              "ranking": [
+                {
+                  "row_id": "R077",
+                  "passage_id": "sc-63668197c74aa708#c003",
+                  "label": 1,
+                  "score": 0.869811,
+                  "rank": 1
+                },
+                {
+                  "row_id": "R078",
+                  "passage_id": "sc-63668197c74aa708#c008",
+                  "label": 1,
+                  "score": 0.508268,
+                  "rank": 2
+                },
+                {
+                  "row_id": "R079",
+                  "passage_id": "sc-63668197c74aa708#c004",
+                  "label": 0,
+                  "score": 0.103739,
+                  "rank": 3
+                },
+                {
+                  "row_id": "R080",
+                  "passage_id": "sc-63668197c74aa708#c002",
+                  "label": 0,
+                  "score": 0.00911,
+                  "rank": 4
+                }
+              ]
+            }
+          },
+          "train_rows": 48
+        }
+      ],
+      "selected_C": 10.0,
+      "selected_validation_mrr_at_5": 1.0,
+      "selected_per_question": {
+        "VAL01": {
+          "mrr_at_5": 1.0,
+          "ranking": [
+            {
+              "row_id": "R066",
+              "passage_id": "sc-b8b6ca73bc64df23#c004",
+              "label": 1,
+              "score": 0.983937,
+              "rank": 1
+            },
+            {
+              "row_id": "R067",
+              "passage_id": "sc-b8b6ca73bc64df23#c003",
+              "label": 0,
+              "score": 0.977958,
+              "rank": 2
+            },
+            {
+              "row_id": "R065",
+              "passage_id": "sc-b8b6ca73bc64df23#c005",
+              "label": 1,
+              "score": 0.93896,
+              "rank": 3
+            },
+            {
+              "row_id": "R068",
+              "passage_id": "sc-b8b6ca73bc64df23#c008",
+              "label": 0,
+              "score": 0.056262,
+              "rank": 4
+            }
+          ]
+        },
+        "VAL02": {
+          "mrr_at_5": 1.0,
+          "ranking": [
+            {
+              "row_id": "R069",
+              "passage_id": "sc-b8b6ca73bc64df23#c008",
+              "label": 1,
+              "score": 0.74164,
+              "rank": 1
+            },
+            {
+              "row_id": "R070",
+              "passage_id": "sc-b8b6ca73bc64df23#c003",
+              "label": 1,
+              "score": 0.273341,
+              "rank": 2
+            },
+            {
+              "row_id": "R072",
+              "passage_id": "sc-b8b6ca73bc64df23#c002",
+              "label": 0,
+              "score": 0.000254,
+              "rank": 3
+            },
+            {
+              "row_id": "R071",
+              "passage_id": "sc-b8b6ca73bc64df23#c006",
+              "label": 0,
+              "score": 0.000128,
+              "rank": 4
+            }
+          ]
+        },
+        "VAL03": {
+          "mrr_at_5": 1.0,
+          "ranking": [
+            {
+              "row_id": "R073",
+              "passage_id": "sc-63668197c74aa708#c005",
+              "label": 1,
+              "score": 0.990833,
+              "rank": 1
+            },
+            {
+              "row_id": "R076",
+              "passage_id": "sc-63668197c74aa708#c006",
+              "label": 0,
+              "score": 0.933404,
+              "rank": 2
+            },
+            {
+              "row_id": "R075",
+              "passage_id": "sc-63668197c74aa708#c002",
+              "label": 0,
+              "score": 0.923666,
+              "rank": 3
+            },
+            {
+              "row_id": "R074",
+              "passage_id": "sc-63668197c74aa708#c008",
+              "label": 1,
+              "score": 0.170457,
+              "rank": 4
+            }
+          ]
+        },
+        "VAL04": {
+          "mrr_at_5": 1.0,
+          "ranking": [
+            {
+              "row_id": "R077",
+              "passage_id": "sc-63668197c74aa708#c003",
+              "label": 1,
+              "score": 0.869811,
+              "rank": 1
+            },
+            {
+              "row_id": "R078",
+              "passage_id": "sc-63668197c74aa708#c008",
+              "label": 1,
+              "score": 0.508268,
+              "rank": 2
+            },
+            {
+              "row_id": "R079",
+              "passage_id": "sc-63668197c74aa708#c004",
+              "label": 0,
+              "score": 0.103739,
+              "rank": 3
+            },
+            {
+              "row_id": "R080",
+              "passage_id": "sc-63668197c74aa708#c002",
+              "label": 0,
+              "score": 0.00911,
+              "rank": 4
+            }
+          ]
+        }
+      }
+    }
+  },
+  "grid": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "preferred_config_selected_on_validation": "no_hard_negatives",
+  "preferred_reason": "Validation MRR@5: full_with_hard_negatives=0.875, no_hard_negatives=1.0. Higher validation MRR@5 wins; ties go to the full configuration."
+}

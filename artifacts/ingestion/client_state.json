@@ -1,0 +1,27 @@
+{
+  "matters": {
+    "matter-a": {
+      "active_versions": {
+        "matter-a-petition": "v1",
+        "matter-a-response": "v1"
+      }
+    },
+    "matter-b": {
+      "active_versions": {
+        "matter-b-note": "v1",
+        "matter-b-response": "v1"
+      }
+    }
+  },
+  "aliases": {
+    "statute-contract-source-hi": [
+      "statute_contract_source_hi_duplicate.pdf",
+      "statute_contract_source_hi_duplicate.pdf",
+      "statute_contract_source_hi_duplicate.pdf",
+      "statute_contract_source_hi_duplicate.pdf",
+      "statute_contract_source_hi_duplicate.pdf",
+      "statute_contract_source_hi_duplicate.pdf",
+      "statute_contract_source_hi_duplicate.pdf"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+Synthetic legal meeting: Export documentation
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 25 July 2026. Speakers: Adil (lawyer), Rohan (associate), Shreya (client representative), Devika (paralegal).
+
+[M01] Adil: The client called about export documentation yesterday. A packing list and certificate use inconsistent product descriptions.
+
+[M02] Rohan: The index for export documentation covers only part of the file. No one has shown me the original export documents yet.
+
+[M03] Shreya: That is also my understanding, although I may be remembering an earlier copy.
+
+[M04] Devika: I have the Customs Act, 1962 listed in our research note for export documentation. Which wording governs the issue in export documentation?
+
+[M05] Adil: A product description in one export record may not establish how the other certificate identifies the goods.
+
+[M06] Rohan: Which provision, if any, would make the Customs Act, 1962 material to this issue?
+
+[M07] Adil: Shreya, please obtain the original export documents and provide it by 27 July 2026.
+
+[M08] Shreya: I will take that responsibility; the current summary is not enough.
+
+[M09] Devika: I have noted that as an evidence request, not a finding.
+
+[M10] Rohan: We need to be careful not to mistake an email description for the underlying record.
+
+[M11] Devika: The concern on export documentation is practical: the discrepancy could be carried into the next shipment declaration.
+
+[M12] Rohan: Who can confirm the underlying original export documents?
+
+[M13] Rohan: We have not agreed a date for any external correspondence about export documentation.
+
+[M14] Adil: For export documentation, I would distinguish the operative requirement and the relevant record from the status recorded in an internal report when assessing legal effect.
+
+[M15] Rohan: If the original export documents cannot be produced, we might have to proceed without a reliable basis for the description comparison.
+
+[M16] Shreya: Maybe the description comparison would be better than trying to settle the disputed point now.
+
+[M17] Devika: Will the description comparison identify the original source as well as the later copy?
+
+[M18] Adil: Yes. Rohan, prepare the description comparison by 29 July 2026. Flag the unresolved entries in the description comparison explicitly.
+
+[M19] Rohan: Understood. I will put the source reference next to each entry in the description comparison.
+
+[M20] Devika: I will check the file index for duplicate copies and note any missing pages.
+
+[M21] Adil: That task is yours, but let us leave the date open.
+
+[M22] Rohan: We could retain the earlier copy alongside the description comparison, recording where it came from.
+
+[M23] Rohan: Maybe we could confirm the provisional export documentation figure to the client today.
+
+[M24] Devika: Could we mark the original export documents as unavailable permanently?
+
+[M25] Shreya: The custodian of the original export documents is away, but could still supply it.
+
+[M26] Adil: Use “not yet received” for the original export documents; do not mark it permanently unavailable.
+
+[M27] Devika: Without the original export documents, I cannot confirm the disputed point.
+
+[M28] Adil: I am not approving external circulation of the export documentation note. The export documentation draft remains under internal review.
+
+[M29] Devika: Could we meet to review the description comparison before we speak to the client?
+
+[M30] Adil: The records team has confirmed the inspection appointment for export documentation on 12 August 2026 at 4:15 p.m.
+
+[M31] Rohan: I will limit my brief to the agreed issues in export documentation by 28 July 2026.
+
+[M32] Devika: I will record the agreed export documentation tasks separately from suggestions.
+

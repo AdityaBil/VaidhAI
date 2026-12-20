@@ -1,0 +1,131 @@
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+2026-12-20 13:52:07,823 | INFO | vaidh.graph | Graph built: 12 records, 34 nodes, 17 edges ({'mentions_case': 6, 'mentions_law_section': 7, 'section_in_extract': 4})
+{
+  "coverage": {
+    "records": 244,
+    "words": 1000000,
+    "chunks": 6864,
+    "words_rule": "len(record['text'].split()) over all 244 supplied records",
+    "sparse": {
+      "method": "BM25 over word tokens, k1=1.5, b=0.75",
+      "indexed_records": 244,
+      "indexed_words": 1000000,
+      "indexed_chunks": 6864,
+      "vocabulary": 24008,
+      "avg_chunk_tokens": 176.1,
+      "build_seconds": 1.43,
+      "index_file": "artifacts/index/bm25.pkl"
+    },
+    "dense": {
+      "backend": "sentence-transformers/all-MiniLM-L6-v2 (frozen, mean pooled)",
+      "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+      "is_fallback": false,
+      "dimension": 384,
+      "indexed_records": 244,
+      "indexed_words": 1000000,
+      "indexed_chunks": 6864,
+      "build_seconds": 514.0,
+      "index_file": "artifacts/index/dense_embeddings.npy",
+      "embedding_rule": "mean pooled token states, L2 normalised; chunk max_length=192 tokens"
+    },
+    "hybrid": {
+      "method": "Reciprocal Rank Fusion (RRF), k=60, over sparse top-60 and dense top-60 filtered candidates",
+      "reuses_indexes": [
+        "artifacts/index/bm25.pkl",
+        "artifacts/index/dense_embeddings.npy"
+      ]
+    },
+    "chunks_by_type": {
+      "judgment": 6833,
+      "statutory_extract": 31
+    }
+  },
+  "search_metrics": {
+    "sparse": {
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.5833,
+      "document_recall_at_5": 0.95,
+      "document_mrr_at_5": 0.95,
+      "mean_query_seconds": 0.001
+    },
+    "dense": {
+      "recall_at_5": 0.7,
+      "mrr_at_5": 0.4283,
+      "document_recall_at_5": 1.0,
+      "document_mrr_at_5": 0.8167,
+      "mean_query_seconds": 0.5552
+    },
+    "hybrid": {
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.475,
+      "document_recall_at_5": 0.95,
+      "document_mrr_at_5": 0.8667,
+      "mean_query_seconds": 0.0029
+    }
+  },
+  "first_documents": {
+    "sparse": {
+      "Q01": "sc-796c056cd27c4167",
+      "Q02": "sc-2438a5933b0f5db1",
+      "Q03": "sc-2438a5933b0f5db1",
+      "Q04": "sc-efbf193a24e75f12",
+      "Q05": "sc-4c4284c9c3e39208",
+      "Q06": "sc-abaf0e20b5b849c1",
+      "Q07": "sc-8fcec41b4f558d04",
+      "Q08": "sc-cda23a965265eca6",
+      "Q09": "statute-contract-extract",
+      "Q10": "sc-ab2a746e4d3deaf9"
+    },
+    "dense": {
+      "Q01": "sc-26aa2adfaf277f30",
+      "Q02": "sc-2438a5933b0f5db1",
+      "Q03": "sc-2438a5933b0f5db1",
+      "Q04": "sc-efbf193a24e75f12",
+      "Q05": "sc-4c4284c9c3e39208",
+      "Q06": "sc-abaf0e20b5b849c1",
+      "Q07": "sc-8fcec41b4f558d04",
+      "Q08": "sc-cda23a965265eca6",
+      "Q09": "statute-contract-extract",
+      "Q10": "sc-abaf0e20b5b849c1"
+    },
+    "hybrid": {
+      "Q01": "sc-26aa2adfaf277f30",
+      "Q02": "sc-2438a5933b0f5db1",
+      "Q03": "sc-2438a5933b0f5db1",
+      "Q04": "sc-efbf193a24e75f12",
+      "Q05": "sc-4c4284c9c3e39208",
+      "Q06": "sc-abaf0e20b5b849c1",
+      "Q07": "sc-8fcec41b4f558d04",
+      "Q08": "sc-cda23a965265eca6",
+      "Q09": "statute-contract-extract",
+      "Q10": "sc-ab2a746e4d3deaf9"
+    }
+  },
+  "graph": {
+    "records": 12,
+    "nodes": 34,
+    "edges": 17,
+    "edge_counts": {
+      "mentions_case": 6,
+      "mentions_law_section": 7,
+      "section_in_extract": 4
+    },
+    "evaluation": {
+      "cases": 3,
+      "graph_off_recall_at_5": 0.6667,
+      "graph_on_recall_at_5": 0.6667,
+      "graph_off_mrr_at_5": 0.4444,
+      "graph_on_mrr_at_5": 0.4444
+    },
+    "chosen_cases": [
+      "Q09",
+      "Q04",
+      "Q10"
+    ]
+  }
+}

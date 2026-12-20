@@ -1,0 +1,97 @@
+{
+  "dataset_version": "applied-ai-assessment-five-days-v13",
+  "corpus_words": 1000000,
+  "word_count_rule": "len(document['text'].split()); metadata, raw PDFs and matter/reference files excluded",
+  "corpus_records": 244,
+  "corpus_types": {
+    "judgment": 241,
+    "statutory_extract": 3
+  },
+  "words_by_type": {
+    "statutory_extract": 4935,
+    "judgment": 995065
+  },
+  "corpus_splits": {
+    "train": 201,
+    "dev": 30,
+    "public_eval": 10,
+    "shared_public_reference": 3
+  },
+  "raw_public_pdf_files": 7,
+  "private_matter_pdf_files": 5,
+  "retrieval_queries": 10,
+  "controlled_ocr_references": 2,
+  "claim_checks": 9,
+  "training_relevance_examples_supplied": 0,
+  "required_training_examples": 60,
+  "meeting_transcripts": 100,
+  "meeting_words": 666,
+  "meeting_total_words": 59570,
+  "meeting_words_note": "meeting_words counts only the unchanged Client A transcript; meeting_total_words counts all 100 transcripts.",
+  "meeting_splits": {
+    "train": 80,
+    "dev": 10,
+    "public_eval": 10
+  },
+  "meeting_label_rows": 4546,
+  "meeting_label_splits": {
+    "train": 3893,
+    "dev": 316,
+    "public_eval": 337
+  },
+  "note": "Task 2 builds Sparse word search, Dense embedding search and Hybrid search combining their results. Sparse and Dense must each index all 244 records; Hybrid reuses both full indexes. Task 3 trains a reranker and compares Hybrid with Hybrid + reranker. Create at least 60 checked relevance pairs using at least 10 distinct questions drawn from at least five train case families; more checked pairs are optional. Select by held-out-question MRR@5 and freeze both ablation configurations before public evaluation. Keep public legal-query cases/references out of reranker training. Meeting fine-tuning uses 100 synthetic legal meetings with single-label semantic spans and whole-meeting 80/10/10 splits; select on dev and report macro-F1 plus per-class results on public_eval. Final review uses private cases. No starter code, embeddings or model is included.",
+  "development_relevance_examples_supplied": 0,
+  "required_training_questions": 10,
+  "required_training_case_families": 5,
+  "meeting_semantic_roles": 12,
+  "meeting_role_counts": {
+    "train": {
+      "OTHER": 650,
+      "DOCUMENT_STATUS": 324,
+      "OPEN_QUESTION": 264,
+      "RECOMMENDATION": 519,
+      "LEGAL_REFERENCE": 121,
+      "LEGAL_INTERPRETATION": 129,
+      "DECISION": 414,
+      "ACTION_ITEM": 727,
+      "DEADLINE": 282,
+      "FACT": 212,
+      "RISK": 129,
+      "SCHEDULED_EVENT": 122
+    },
+    "dev": {
+      "FACT": 33,
+      "DOCUMENT_STATUS": 16,
+      "SCHEDULED_EVENT": 17,
+      "ACTION_ITEM": 44,
+      "DEADLINE": 24,
+      "RECOMMENDATION": 36,
+      "DECISION": 35,
+      "OPEN_QUESTION": 35,
+      "RISK": 21,
+      "OTHER": 21,
+      "LEGAL_INTERPRETATION": 17,
+      "LEGAL_REFERENCE": 17
+    },
+    "public_eval": {
+      "OTHER": 34,
+      "FACT": 41,
+      "DOCUMENT_STATUS": 16,
+      "RECOMMENDATION": 45,
+      "DECISION": 37,
+      "ACTION_ITEM": 58,
+      "DEADLINE": 23,
+      "SCHEDULED_EVENT": 16,
+      "OPEN_QUESTION": 24,
+      "RISK": 14,
+      "LEGAL_INTERPRETATION": 13,
+      "LEGAL_REFERENCE": 16
+    }
+  },
+  "meeting_label_corrections": 12,
+  "meeting_source_archive_sha256": "0ce2724e499e24ee9c684d429ce3abdc3ba543a6ec91a764296854ad29cb7967",
+  "required_validation_questions": 3,
+  "required_validation_case_families": 2,
+  "validation_pairs_may_be_in_total": true,
+  "meeting_full_transcripts_embedded_in_annotations": 0
+}

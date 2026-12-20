@@ -1,0 +1,301 @@
+{
+  "dataset_version": "applied-ai-assessment-five-days-v13",
+  "all_paths_relative_to": "Applied_AI_Student_Pack",
+  "corpus": {
+    "path": "data/clean_corpus/documents.jsonl",
+    "required_records": 244,
+    "required_words": 1000000,
+    "use": "Task 2: Sparse word search and Dense meaning search using embeddings must each index every record. Hybrid combines their result lists and reuses both full indexes; choose the combination/order method. Task 3 adds the trained reranker to Hybrid results. Report coverage. Do not reclean or OCR this text."
+  },
+  "pdf_processing_samples": [
+    {
+      "path": "data/raw_pdfs/statute-contract_source_en.pdf",
+      "pages": [
+        31
+      ],
+      "mode": "native_text_or_ocr",
+      "language": "en"
+    },
+    {
+      "path": "data/raw_pdfs/statute_contract_source_hi.pdf",
+      "pages": [
+        2
+      ],
+      "mode": "native_text_or_ocr",
+      "language": "hi"
+    },
+    {
+      "path": "data/raw_pdfs/controlled_ocr_en_scan.pdf",
+      "pages": [
+        1
+      ],
+      "mode": "ocr",
+      "language": "en",
+      "synthetic": true
+    },
+    {
+      "path": "data/raw_pdfs/controlled_ocr_hi_scan.pdf",
+      "pages": [
+        1
+      ],
+      "mode": "ocr",
+      "language": "hi",
+      "synthetic": true
+    }
+  ],
+  "page_numbering": "Use the PDF viewer's page count starting at 1, not printed page labels. English page 31 means ONLY that single page, not pages 1-31; Hindi page 2 means ONLY that single page. Each synthetic scan uses ONLY page 1. These are four public sample pages; also process all five one-page client PDFs.",
+  "pdf_processing_policy": "Native extraction copies selectable PDF text; OCR reads page images. Check output against the visible page and switch methods if corrupted/unreadable. The two synthetic image-only pages require OCR; their checked reference text does not describe the original statute pages. Preserve amounts, dates and words such as not. Count pages from 1 in the PDF viewer. Evaluate OCR against the synthetic scan references, or create a small checked entity-label sample; report sample size, score and an error or limitation.",
+  "model_training": {
+    "legal_relevance_ranker": "Task 3, in order: (1) Create at least 60 checked question-passage pairs using at least 10 distinct questions drawn from at least five train case families. Each question needs relevant (1) and irrelevant (0) passages, including hard negatives. One pair is one question, one passage and a label, not a judgment or a distinct question. Twenty questions with three passages each make 60 rows; this is an optional illustration. More rows are optional; duplicates do not count and quantity alone earns no extra credit. Save question_id, question, exact passage, document_id, offsets or source-linked passage ID, label and reason. Report row/question counts, the questions' originating case families and checking method. (2) Before training, hold out whole case families with at least three distinct validation questions from at least two families. Each validation question needs relevant and irrelevant passages. These validation rows can be a subset of the 60 total checked pairs, so no extra annotation is required. Hold out the families with their questions and passages. Alternatively create optional separate legal dev labels; none are supplied and dev examples must never fit weights. Keep public questions, reference passages and cases out of training, including reference text quoted elsewhere. (3) Train a lightweight model or fine-tune a pretrained one, choose the training objective; pretrained embeddings may stay fixed. Train only on the training portion. Rank each held-out question's labelled passages and choose settings using MRR@5 averaged across held-out questions; classification accuracy alone is insufficient. (4) Change one training/data choice for the ablation, keeping all others fixed. Choose the preferred configuration on validation. Train both configurations again on all training pairs with chosen settings, freeze both models before public evaluation, and report both public results without choosing by public scores. (5) Load the preferred trained model to score Hybrid candidates against the question and sort highest first. Show numeric scores and the order as Hybrid + reranker; binary classifications alone are insufficient. (6) Calculate both Recall@5 and MRR@5 for Hybrid and both frozen configurations on Task 2's ten supplied cases and references. Keep questions, candidates, filters and graph setting fixed. Save per-question scores and ten-question averages separately for each metric and method. For each question, retrieve up to 20 candidate passages using Hybrid; use all available if fewer than 20. Give the same pool to both frozen reranker configurations. Compare the first five from Hybrid's original order and both reranked orders. Never add known-positive reference passages to the pool. Declare and fix the matching rule before comparison: document scoring matches document_id and deduplicates before taking the top five; passage scoring requires the same source document/text version and a stated source-span overlap rule, counting each reference once. Exact chunk boundaries are unnecessary; tiny overlap alone is insufficient. Display result orders, both configurations' metric table and the validation-selected model. Include checked pairs, settings, logs, predictions and checkpoints or reproduction code. Page 6 gives two fictional teaching examples, not training rows. Sixty rows do not guarantee improvement.",
+    "meeting_classifier": "Fine-tune one compact pretrained contextual semantic role classifier on 80 train meetings, updating pretrained weights or an adapter. Use supplied semantic span boundaries; load full meeting context from each annotation row's source_file relative to the pack root. There is no embedded full-transcript field. Predict exactly one of the 12 roles in data/meetings/label_schema.json. Tune only on 10 dev meetings and compare initial/fine-tuned predictions on the same 10 public_eval meetings using macro-F1 and per-class precision/recall/F1 with reference counts. Explain how the initial baseline predicts the 12 custom roles; an initialised 12-label classification head is acceptable. Use the same architecture, label mapping, spans and context rules for initial/fine-tuned models, and save logs/predictions. Load the trained model and generate source-linked Client A minutes from predicted roles, preserving missing assignees/deadlines and changed/cancelled decisions/actions. No extra meeting model, segmentation training, audio transcription, calendar integration or separate summarisation-model training is required.",
+    "other_components": "Pretrained embeddings and existing OCR, NER, claim-checking or summarisation models/rules allowed. No embedding-model training, separate summariser training or CPT required."
+  },
+  "reranker_validation": {
+    "minimum_distinct_questions": 3,
+    "minimum_case_families": 2,
+    "relevant_and_irrelevant_passages_per_question": true,
+    "may_use_subset_of_60_total_pairs": true,
+    "hold_out_complete_families_before_training": true
+  },
+  "comparison": {
+    "dynamic_extraction_required": true,
+    "reference_files_for_checking_only": true
+  },
+  "client_isolation": {
+    "private_meeting_information_included": true,
+    "applies_to": [
+      "documents",
+      "meeting transcripts",
+      "generated minutes",
+      "cached model outputs"
+    ],
+    "evaluation_split_does_not_grant_other_client_access": true
+  },
+  "reranker_evaluation": {
+    "max_candidate_passages": 20,
+    "metric_cutoff": 5,
+    "same_pool_for_both_configurations": true,
+    "baseline": "Hybrid's original order within the same pool",
+    "fewer_candidates": "Use all available if fewer than 20.",
+    "reference_policy": "References score results only; never insert missing positive passages into the retrieved pool."
+  },
+  "duplicate_check": {
+    "original": "data/raw_pdfs/statute_contract_source_hi.pdf",
+    "alias": "data/raw_pdfs/statute_contract_source_hi_duplicate.pdf",
+    "use": "Compare original bytes/content identity; do not extract all pages again."
+  },
+  "source_references": [
+    {
+      "path": "data/raw_pdfs/statute-contract_source_en.pdf",
+      "clean_extract_pages": [
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "path": "data/raw_pdfs/statute-arbitration_source_en.pdf",
+      "clean_extract_pages": [
+        9,
+        10
+      ]
+    },
+    {
+      "path": "data/raw_pdfs/statute-limitation_source_en.pdf",
+      "clean_extract_pages": [
+        10
+      ]
+    }
+  ],
+  "source_reference_use": "Keep full originals available to open clean-extract source pages. Additional full-document extraction/OCR is not required.",
+  "client_files": {
+    "client_a": [
+      "data/matters/matter-a/petition.pdf",
+      "data/matters/matter-a/response_v1.pdf",
+      "data/matters/matter-a/response_v2.pdf"
+    ],
+    "client_b": [
+      "data/matters/matter-b/private_note.pdf",
+      "data/matters/matter-b/response.pdf"
+    ],
+    "use": "Process these short PDFs and dynamically extract comparison values from their actual text. Never hardcode supplied values or populate displayed answers from reference files; references check extracted values only. Use actual text for question identification, comparison, update and client-separation checks. Start with response_v1; later select response_v2 as client A's current reply. Compare stated payment status, amount and actual payment date, not invoice/due dates; the petition's receipt date stays missing. Old citations still open their original copy. Public-law research searches the shared library only; client-document questions may use the selected client's private files and public law, never another client's private text or saved answers."
+  },
+  "meeting": {
+    "path": "data/meetings/client_a_meeting.txt",
+    "manifest": "data/meetings/meeting_manifest.jsonl",
+    "role_labels": {
+      "train": "data/meetings/train.jsonl",
+      "dev": "data/meetings/dev.jsonl",
+      "public_eval": "data/meetings/public_eval.jsonl"
+    },
+    "schema": "data/meetings/label_schema.json",
+    "annotation_guide": "data/meetings/ANNOTATION_GUIDE.md",
+    "transcripts": [
+      "data/meetings/lease-review.txt",
+      "data/meetings/employment-settlement.txt",
+      "data/meetings/hearing-preparation.txt",
+      "data/meetings/transaction-review.txt",
+      "data/meetings/consumer-complaint.txt",
+      "data/meetings/insurance-file.txt",
+      "data/meetings/legal-012.txt",
+      "data/meetings/legal-013.txt",
+      "data/meetings/legal-014.txt",
+      "data/meetings/legal-015.txt",
+      "data/meetings/legal-017.txt",
+      "data/meetings/legal-018.txt",
+      "data/meetings/legal-019.txt",
+      "data/meetings/legal-021.txt",
+      "data/meetings/legal-022.txt",
+      "data/meetings/legal-024.txt",
+      "data/meetings/legal-025.txt",
+      "data/meetings/legal-026.txt",
+      "data/meetings/legal-027.txt",
+      "data/meetings/legal-028.txt",
+      "data/meetings/legal-030.txt",
+      "data/meetings/legal-031.txt",
+      "data/meetings/legal-032.txt",
+      "data/meetings/legal-033.txt",
+      "data/meetings/legal-034.txt",
+      "data/meetings/legal-036.txt",
+      "data/meetings/legal-037.txt",
+      "data/meetings/legal-038.txt",
+      "data/meetings/legal-040.txt",
+      "data/meetings/legal-041.txt",
+      "data/meetings/legal-042.txt",
+      "data/meetings/legal-043.txt",
+      "data/meetings/legal-044.txt",
+      "data/meetings/legal-045.txt",
+      "data/meetings/legal-046.txt",
+      "data/meetings/legal-047.txt",
+      "data/meetings/legal-048.txt",
+      "data/meetings/legal-050.txt",
+      "data/meetings/legal-051.txt",
+      "data/meetings/legal-052.txt",
+      "data/meetings/legal-053.txt",
+      "data/meetings/legal-055.txt",
+      "data/meetings/legal-056.txt",
+      "data/meetings/legal-057.txt",
+      "data/meetings/legal-058.txt",
+      "data/meetings/legal-059.txt",
+      "data/meetings/legal-060.txt",
+      "data/meetings/legal-061.txt",
+      "data/meetings/legal-063.txt",
+      "data/meetings/legal-064.txt",
+      "data/meetings/legal-065.txt",
+      "data/meetings/legal-066.txt",
+      "data/meetings/legal-067.txt",
+      "data/meetings/legal-068.txt",
+      "data/meetings/legal-069.txt",
+      "data/meetings/legal-070.txt",
+      "data/meetings/legal-072.txt",
+      "data/meetings/legal-073.txt",
+      "data/meetings/legal-074.txt",
+      "data/meetings/legal-075.txt",
+      "data/meetings/legal-077.txt",
+      "data/meetings/legal-079.txt",
+      "data/meetings/legal-080.txt",
+      "data/meetings/legal-081.txt",
+      "data/meetings/legal-082.txt",
+      "data/meetings/legal-083.txt",
+      "data/meetings/legal-084.txt",
+      "data/meetings/legal-085.txt",
+      "data/meetings/legal-086.txt",
+      "data/meetings/legal-087.txt",
+      "data/meetings/legal-088.txt",
+      "data/meetings/legal-089.txt",
+      "data/meetings/legal-090.txt",
+      "data/meetings/legal-091.txt",
+      "data/meetings/legal-092.txt",
+      "data/meetings/legal-094.txt",
+      "data/meetings/legal-095.txt",
+      "data/meetings/legal-097.txt",
+      "data/meetings/legal-098.txt",
+      "data/meetings/legal-099.txt",
+      "data/meetings/property-records.txt",
+      "data/meetings/supply-dispute.txt",
+      "data/meetings/legal-016.txt",
+      "data/meetings/legal-023.txt",
+      "data/meetings/legal-035.txt",
+      "data/meetings/legal-054.txt",
+      "data/meetings/legal-062.txt",
+      "data/meetings/legal-071.txt",
+      "data/meetings/legal-076.txt",
+      "data/meetings/legal-096.txt",
+      "data/meetings/client_a_meeting.txt",
+      "data/meetings/filing-checklist.txt",
+      "data/meetings/legal-011.txt",
+      "data/meetings/legal-020.txt",
+      "data/meetings/legal-029.txt",
+      "data/meetings/legal-039.txt",
+      "data/meetings/legal-049.txt",
+      "data/meetings/legal-078.txt",
+      "data/meetings/legal-093.txt",
+      "data/meetings/legal-100.txt"
+    ],
+    "split_counts": {
+      "train": 80,
+      "dev": 10,
+      "public_eval": 10
+    },
+    "semantic_roles": 12,
+    "supplied_span_boundaries_allowed": true,
+    "initial_baseline": {
+      "initialised_12_label_head_acceptable": true,
+      "fixed_before_after": [
+        "architecture",
+        "label mapping",
+        "spans",
+        "context rules"
+      ]
+    },
+    "use": "Fine-tune one compact pretrained contextual span classifier on the 80 train meetings; update pretrained weights or an adapter. Tune only on 10 dev meetings. Use supplied span boundaries and load each row's source_file relative to the student-pack root for full transcript/context; full transcripts are stored only in .txt sources, not embedded again in the JSONL. Predict exactly one of the 12 schema roles per span. Never feed labels, origin, split or reference outputs to the model. Compare initial/fine-tuned predictions on identical spans from the same 10 public_eval meetings using macro-F1 averaged equally across the fixed 12 classes; report per-class precision/recall/F1 and reference counts. Use zero for undefined F1. Explain how the initial baseline predicts the 12 custom roles; an initialised 12-label classification head is acceptable. Keep architecture, label mapping, spans and context rules identical before/after fine-tuning. Save logs/predictions and explain errors/limits. Load the trained model and use its predicted roles to generate Client A minutes beside its documents, including relevant statements, decisions, required documents, actions, risks and dates where present. Cite supporting passages; link assignees/deadlines only when stated, preserving unknowns, revised decisions and cancellations. Client A stays byte-identical and is public_eval; it remains private Client A evidence. Apply client isolation to transcripts, generated minutes and cached model outputs; Client B must not access A's meeting information. Other meetings need assigned training/evaluation outputs, not 100 UI screens/summaries. Existing models/rules may handle downstream extraction and summarisation. No audio transcription, calendar integration, segmentation-model training, separate summariser training or second meeting ablation is required."
+  },
+  "evaluation": {
+    "questions": "data/evaluation/retrieval_queries.jsonl",
+    "known_positive_passages": "data/evaluation/retrieval_reference_passages.jsonl",
+    "ocr_references": "data/references/ocr_ground_truth.jsonl",
+    "comparison_example": "data/references/review_example.json",
+    "claim_checks": "data/references/claim_checks.jsonl",
+    "use": "Normal UI: accept a typed question or derive one from the selected petition, retrieve ranked public-law passages and automatically produce a cited answer from them, using an existing model or suitable source sentences. Use 3-5 sentences when evidence allows; say when sources cannot answer. Search evaluation: run nine supplied questions (Q01-Q09) and the petition-derived question (Q10) through Sparse, Dense and Hybrid. Apply each query's court/date/type settings; null means no filter. Score the returned passages using Recall@5 or MRR@5. Task 3 must calculate both Recall@5 and MRR@5 for Hybrid and both frozen reranker configurations on these same ten cases; keep questions, candidates, filters and graph setting fixed. Select settings and the preferred ablation configuration on held-out-question MRR@5 before public evaluation; never select by public scores. Save per-question results and ten-question averages separately for each metric and method, and display the result orders and comparison table. Keep Q10's question fixed across methods. For claim verification, run all nine ready-made rows C01-C09 in data/references/claim_checks.jsonl. Each supplies a claim, cited_evidence and reference_status. Predict supported, unsupported or needs review from the claim and permitted evidence, with a reason; enforce matter_id permissions and reject C07 without exposing the other client's text. Use reference_status only for scoring after prediction, never as checker input. supported_as_party_assertion maps to supported, other reference statuses to unsupported, and needs-review predictions are undecided. Report accuracy or false acceptance rate and decision counts. These nine cases are separate from the ten search cases and candidate-created relevance training pairs. Evaluate OCR or checked entity extraction. Report an error or limitation. References are public evaluation checks, not relevance-model training data."
+  },
+  "graph": {
+    "record_count_min": 10,
+    "record_count_max": 15,
+    "choose_from": "data/clean_corpus/documents.jsonl",
+    "include": [
+      "judgments",
+      "at least one statutory extract"
+    ],
+    "questions": "Choose only three of the 10 supplied public search cases, including Q09; the graph does not need to cover all ten. Use known relevant document IDs in data/evaluation/retrieval_reference_passages.jsonl and your search results to choose 10-15 public corpus records. Reuse one graph for the three cases. Keep the same questions and search method/settings when measuring graph off versus on; record source IDs and supporting relationship evidence. Show the app's existing answer feature with graph disabled/enabled for a chosen graph-test question.",
+    "query_restrictions": "Both clients may use shared public judgments and statutes; Client A must not see Client B's private files or results, and vice versa. Build this small graph from public corpus records; private files need not be graphed. Returned passages and answer citations must obey applicable court, date and document-type filters. Explain missing metadata and ambiguous links.",
+    "use": "Follow source-backed graph links to retrieve passages and combine them with existing search results. A path is a sequence of links, such as judgment to law section to Act extract. Show an examined path, supporting link evidence and any passage it retrieved. Use useful graph evidence in the app's existing automatic-answer feature, with citations opening the supporting passages. Explain unsuccessful retrieval or unchanged/worse results. Choose entities, relationships, fusion and implementation independently. No full-corpus graph, new large benchmark or separately trained answer model is required."
+  },
+  "student_created": [
+    "application code and UI",
+    "Task 2 Sparse, Dense and Hybrid search",
+    "automatic cited answers from retrieved passages for typed and petition-derived questions; 3-5 sentences when evidence allows; use the same feature for graph evidence",
+    "at least 60 checked question-passage training examples using at least 10 distinct questions drawn from at least five train case families; more rows optional",
+    "Task 3 trained reranker: question and passage in, relevance score out; Hybrid + reranker comparison",
+    "fine-tuned contextual legal-meeting semantic role classifier and initial-versus-fine-tuned macro-F1, with per-class precision/recall/F1 and counts",
+    "one reranker-training ablation",
+    "before/after quality/time/RAM measurements for one changed step; time one search configuration on the ten public cases against the full corpus",
+    "one simulated failure and client/corrected-copy checks",
+    "technical report",
+    "3–4 minute demo video",
+    "one scanned PDF of all 10 handwritten answers on assignment page 12; two per task, each citing actual code and a source/row/log/prediction location; be ready to reproduce a result at interview"
+  ],
+  "submission": {
+    "deadline": "25 December 2026, 11:00 AM IST",
+    "deadline_iso": "2026-12-25T11:00:00+05:30",
+    "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSfzINWYnWdxJ_SdruZpHmeEdJdGP8km21KB4qbDC38IWuqFzQ/viewform",
+    "mandatory_academic_details": true,
+    "github_link_optional": true,
+    "items": [
+      "code ZIP containing the technical report and training artifacts",
+      "3–4 minute demo video",
+      "all ten handwritten answers in one scanned PDF"
+    ]
+  },
+  "not_student_distribution": "Private final-review prompts, references and unseen variations stay with the lab."
+}

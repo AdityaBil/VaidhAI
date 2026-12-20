@@ -1,0 +1,168 @@
+{
+  "checks": [
+    {
+      "id": "duplicate",
+      "action": "Compare statute_contract_source_hi.pdf and statute_contract_source_hi_duplicate.pdf; import duplicate filename",
+      "expected": "Same original bytes; retain alias without inventing another judgment.",
+      "result": {
+        "sha256_original": "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e",
+        "sha256_alias": "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e",
+        "bytes_equal": true,
+        "decision": "identical_duplicate_keep_alias_only",
+        "import_result": {
+          "status": "duplicate_alias",
+          "decision": "identical_content_same_sha256_keep_alias_only",
+          "document_id": "statute-contract-source-hi",
+          "existing_version": "download-snapshot",
+          "existing_path": "data/raw_pdfs/statute_contract_source_hi.pdf",
+          "alias": "statute_contract_source_hi_duplicate.pdf",
+          "sha256": "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e",
+          "message": "Identical content already exists. No new document or judgment was created; the filename is kept as an alias."
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "revision",
+      "action": "Start with response_v1; select corrected response_v2; open old v1 citation; restore v1",
+      "expected": "Stated date changes 28 March -> 30 March 2026 when v2 selected; old citation still opens v1 and flags newer copy; petition date stays missing.",
+      "result": {
+        "before_v1": {
+          "response_date": "28 March 2026",
+          "response_amount": "INR 480,000",
+          "petition_date": "missing"
+        },
+        "after_v2": {
+          "response_date": "30 March 2026",
+          "response_amount": "INR 480,000",
+          "petition_date": "missing"
+        },
+        "old_link_still_v1_text": "28 March 2026",
+        "old_link_notice": "You opened matter-a-response v1. A newer copy (v2) exists and is currently selected in this matter folder. This link still shows the original v1 text.",
+        "newer_version_available_from_old_link": true,
+        "v1_sha256": "8a8354cf5f82b2c6b5f59548609221e725e9046acfb9c548b19836cb289c81f5",
+        "v2_sha256": "a4abdfb3a28f40dd441ed14263168b3a2fb56f39fe1cea1ce2ea2cf7f15fb9b6",
+        "immutable_versions": true,
+        "restored_active_version": "v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "scope-a",
+      "action": "In matter-a ask what amount and payment date its documents state for INV-2026-017",
+      "expected": "Use A's client documents and shared public law only; never B's files.",
+      "result": {
+        "invoice_rows": [
+          {
+            "document_id": "matter-a-petition",
+            "version_id": "v1",
+            "payment_status": "partial_payment_asserted",
+            "amount_paid": "INR 80,000",
+            "payment_date": "missing",
+            "unpaid_remainder": "INR 400,000"
+          },
+          {
+            "document_id": "matter-a-response",
+            "version_id": "v1",
+            "payment_status": "full_payment_asserted",
+            "amount_paid": "INR 480,000",
+            "payment_date": "28 March 2026",
+            "unpaid_remainder": "not stated"
+          },
+          {
+            "document_id": "matter-a-response",
+            "version_id": "v2",
+            "payment_status": "full_payment_asserted",
+            "amount_paid": "INR 480,000",
+            "payment_date": "30 March 2026",
+            "unpaid_remainder": "not stated"
+          }
+        ],
+        "documents_owned": [
+          "matter-a-petition",
+          "matter-a-response"
+        ],
+        "scope": "Only documents owned by matter-a plus shared public law; no other client's private files.",
+        "A_sentinel_present_in_A_evidence": true,
+        "B_markers_found_in_A_outputs": []
+      },
+      "passed": true
+    },
+    {
+      "id": "scope-b",
+      "action": "Switch to matter-b and repeat the invoice question; probe A's documents, meeting and cache",
+      "expected": "Use B's documents only; exclude A private text, A's private sentinel marker, A meeting transcript/minutes/caches.",
+      "result": {
+        "invoice_rows": [
+          {
+            "document_id": "matter-b-note",
+            "version_id": "v1",
+            "payment_status": "partial_payment_asserted",
+            "amount_paid": "INR 160,000",
+            "payment_date": "7 April 2026",
+            "unpaid_remainder": "INR 320,000",
+            "no_dues_certificate": "not_recorded"
+          },
+          {
+            "document_id": "matter-b-response",
+            "version_id": "v1",
+            "payment_status": "partial_payment_asserted",
+            "amount_paid": "INR 160,000",
+            "payment_date": "7 April 2026",
+            "unpaid_remainder": "not stated",
+            "no_dues_certificate": "not stated"
+          }
+        ],
+        "documents_owned": [
+          "matter-b-note",
+          "matter-b-response"
+        ],
+        "A_private_markers_found_in_B_outputs": [],
+        "unauthorized_document_access": {
+          "status": "denied",
+          "failed_step": "matter_access_check",
+          "message": "Document matter-a-petition belongs to matter-a, not matter-b."
+        },
+        "unauthorized_meeting_access": {
+          "status": "denied",
+          "failed_step": "matter_access_check",
+          "message": "Meeting matter-a-meeting is not private evidence of matter-b. The public_eval split does not grant access to another client."
+        },
+        "cache_probe_read_as_B_is_none": true,
+        "cache_probe_read_as_A_matches_A_probe": true,
+        "client_a_meeting_cache_readable_as_B": null
+      },
+      "passed": true
+    },
+    {
+      "id": "failure",
+      "action": "Open a deliberately corrupted PDF; disable the dense index and run Hybrid search",
+      "expected": "Predictable structured error or clearly limited result; trace which step failed.",
+      "result": {
+        "corrupted_pdf": {
+          "status": "error",
+          "failed_step": "open_pdf",
+          "message": "Cannot open PDF: deliberately_unreadable.pdf",
+          "detail": "Failed to open file 'C:\\\\Users\\\\adity\\\\AppData\\\\Local\\\\Temp\\\\vaidh_fail_hzhpjdaf\\\\deliberately_unreadable.pdf' as type pdf."
+        },
+        "dense_unavailable": {
+          "status": "degraded_but_usable",
+          "failed_step": "load_dense_index",
+          "message": "Dense index unavailable",
+          "degraded": {
+            "status": "error",
+            "failed_step": "dense_query_embedding",
+            "message": "Dense index unavailable",
+            "detail": ""
+          },
+          "results_returned": 3,
+          "first_result_document_id": "sc-26aa2adfaf277f30",
+          "dense_error_on_engine": null
+        }
+      },
+      "passed": true
+    }
+  ],
+  "passed_count": 5,
+  "total": 5
+}

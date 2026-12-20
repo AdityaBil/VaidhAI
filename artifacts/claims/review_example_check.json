@@ -1,0 +1,55 @@
+{
+  "check_use": "Reference file used only to check dynamically extracted values and evidence offsets.",
+  "all_values_match": true,
+  "all_evidence_offsets_match": true,
+  "fields": [
+    {
+      "field": "payment_status",
+      "petition_extracted": "partial_payment_asserted",
+      "petition_expected": "partial_payment_asserted",
+      "petition_match": true,
+      "response_v1_extracted": "full_payment_asserted",
+      "response_v1_expected": "full_payment_asserted",
+      "response_v1_match": true,
+      "evidence_offsets_match": {
+        "petition": true,
+        "response_v1": true
+      },
+      "comparison_extracted": "conflicting_assertions_no_court_finding",
+      "comparison_expected": "conflicting_assertions_no_court_finding",
+      "comparison_match": true
+    },
+    {
+      "field": "amount_paid",
+      "petition_extracted": 80000,
+      "petition_expected": 80000,
+      "petition_match": true,
+      "response_v1_extracted": 480000,
+      "response_v1_expected": 480000,
+      "response_v1_match": true,
+      "evidence_offsets_match": {
+        "petition": true,
+        "response_v1": true
+      },
+      "comparison_extracted": "conflicting_assertions_no_court_finding",
+      "comparison_expected": "conflicting_assertions_no_court_finding",
+      "comparison_match": true
+    },
+    {
+      "field": "payment_date",
+      "petition_extracted": null,
+      "petition_expected": null,
+      "petition_match": true,
+      "response_v1_extracted": "2026-03-28",
+      "response_v1_expected": "2026-03-28",
+      "response_v1_match": true,
+      "evidence_offsets_match": {
+        "petition": true,
+        "response_v1": true
+      },
+      "comparison_extracted": "one_missing_one_asserted",
+      "comparison_expected": "one_missing_one_asserted",
+      "comparison_match": true
+    }
+  ]
+}

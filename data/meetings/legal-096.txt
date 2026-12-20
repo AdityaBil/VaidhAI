@@ -1,0 +1,66 @@
+Synthetic legal meeting: Food supplier inspection
+FICTIONAL ASSESSMENT TRANSCRIPT — independently written synthetic dialogue; all names and events invented.
+Meeting date: 2026-07-21. Speakers: Anagha, Murtaza, Piyush.
+
+[M01] Anagha: The inspection form names batch F482, but the delivery log says F428.
+
+[M02] Murtaza: One could be a typing mistake. We must not assume which.
+
+[M03] Piyush: The packaging photos have a lot code on the side.
+
+[M04] Anagha: Without reaching a conclusion on liability, my reading is this: a batch identifier in a summary may not establish which goods were examined.
+
+[M05] Murtaza: The citation on my reading sheet for food supplier inspection is Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal, (2020) 7 SCC 1.
+
+[M06] Piyush: The Bharatiya Sakshya Adhiniyam, 2023 is another item on the reading list for food supplier inspection; its relevance is not settled.
+
+[M07] Anagha: For food supplier inspection, I would distinguish the operative requirement and the relevant record from the status recorded in an internal report when assessing legal effect.
+
+[M08] Murtaza: If the batch traceability record cannot be produced, we might have to proceed without a reliable basis for the batch reconciliation.
+
+[M09] Murtaza: Is the Food Safety and Standards Act, 2006 actually applicable to the food supplier inspection issue?
+
+[M10] Anagha: Can we read it?
+
+[M11] Piyush: Not from the compressed image.
+
+[M12] Piyush: The concern on food supplier inspection is practical: a purchaser could receive a warning about the wrong batch.
+
+[M13] Murtaza: Who can confirm the underlying batch traceability record?
+
+[M14] Murtaza: Could we include the source of each entry in the batch reconciliation?
+
+[M15] Anagha: Yes, we will use that approach for food supplier inspection.
+
+[M16] Piyush: I will revise the batch reconciliation accordingly.
+
+[M17] Murtaza: Would it help to correct the delivery log to F482 before we ask the supplier?
+
+[M18] Anagha: No edits to either source; keep both identifiers in the exception list.
+
+[M19] Piyush: I'll request the original packaging photos and batch traceability record by 14 August 2026.
+
+[M20] Murtaza: The supplier's sheet may cover several lots on the same truck.
+
+[M21] Anagha: Murtaza, reconcile inspection and delivery entries against the records after they arrive.
+
+[M22] Murtaza: No fixed completion date for that.
+
+[M23] Murtaza: Can I have a meeting date for reviewing batch reconciliation?
+
+[M24] Piyush: The records team has confirmed the inspection appointment for food supplier inspection on 8 August 2026 at 2 p.m.
+
+[M25] Anagha: Please finish the food supplier inspection issue list by 28 July 2026.
+
+[M26] Piyush: The file custodian confirmed an internal document inspection for food supplier inspection on 10 August 2026 at 10 a.m.
+
+[M27] Murtaza: What if we meet with the client on 18 August 2026 at 11 a.m.?
+
+[M28] Anagha: The proposed client appointment for food supplier inspection has not been approved.
+
+[M29] Piyush: Could we notify the purchaser that F482 is the affected batch?
+
+[M30] Anagha: Not confirmed; do not send that notification.
+
+[M31] Murtaza: The exception remains open.
+

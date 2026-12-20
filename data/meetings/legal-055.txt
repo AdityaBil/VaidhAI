@@ -1,0 +1,76 @@
+Synthetic legal meeting: Incident review
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 30 April 2026. Speakers: Rhea (lawyer), Tanya (associate), Manav (client representative), Pallavi (paralegal).
+
+[M01] Rhea: Before we open the file, a quick background point. Discovery time and report time are not separately recorded. This is our incident review matter.
+
+[M02] Tanya: The index for incident review covers only part of the file. No one has shown me the notification log yet.
+
+[M03] Manav: That is also my understanding, although I may be remembering an earlier copy.
+
+[M04] Tanya: For the point on incident chronology, the research list includes Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal, (2020) 7 SCC 1.
+
+[M05] Rhea: My preliminary view is that the reporting significance of a timestamp may differ between discovery and notification. I suggest leaving the final opinion on incident review out of the note for now.
+
+[M06] Rhea: For incident review, I would distinguish the source and scope of the relevant approval requirement from an entry marked complete in a tracker when assessing legal effect.
+
+[M07] Tanya: If the notification log cannot be produced, we might have to proceed without a reliable basis for the incident chronology.
+
+[M08] Tanya: Could the Information Technology Act, 2000 be relevant to the question about incident review?
+
+[M09] Rhea: What record would tell us which account in incident review is correct?
+
+[M10] Tanya: I will revise the incident chronology after receipt of the notification log.
+
+[M11] Rhea: Good. We have not agreed a calendar date for that revision.
+
+[M12] Manav: We could retain the earlier copy alongside the incident chronology, recording where it came from.
+
+[M13] Pallavi: The concern on incident review is practical: an incident report could record discovery as actual submission.
+
+[M14] Tanya: Who can confirm the underlying notification log?
+
+[M15] Tanya: We have not agreed a date for any external correspondence about incident review.
+
+[M16] Manav: Could we share a final position on incident review with the other side this afternoon?
+
+[M17] Rhea: I do not agree to external circulation. The incident review draft remains under internal review.
+
+[M18] Rhea: Manav, please obtain the notification log and provide it by 3 May 2026.
+
+[M19] Manav: Yes, I will do it. If an original is unavailable, I will tell you.
+
+[M20] Pallavi: The original copy and the annotated copy are distinct records.
+
+[M21] Tanya: I suggest preparing the incident chronology; otherwise people may read the two accounts as one.
+
+[M22] Pallavi: We need enough context to see where each value came from.
+
+[M23] Rhea: What does the notification log establish about incident review?
+
+[M24] Manav: It will show what was recorded, but not necessarily whether the disputed account is true.
+
+[M25] Manav: I will confirm whether the custodian of the notification log has an original or a copy.
+
+[M26] Tanya: There is no agreed date for that confirmation.
+
+[M27] Rhea: Yes, proceed with the incident chronology; keep the underlying records separate.
+
+[M28] Tanya: I will have the incident chronology ready on 8 May 2026.
+
+[M29] Rhea: Would it help to speak to the custodian before the next review?
+
+[M30] Tanya: I have arranged an internal records meeting for 8 May 2026 at 11:30 a.m. I will check the agenda and send it by 7 May 2026.
+
+[M31] Pallavi: The file custodian confirmed an internal document inspection for incident review on 21 May 2026 at 10 a.m.
+
+[M32] Tanya: I suggest keeping 29 May 2026 as a possible date for an external meeting.
+
+[M33] Rhea: Leave the date for the external incident review discussion open.
+
+[M34] Rhea: Before we finish, are there any facts we have actually resolved today?
+
+[M35] Manav: I have no further records for incident review with me.
+
+[M36] Pallavi: I will prepare the incident review minutes with their source references.
+

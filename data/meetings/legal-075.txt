@@ -1,0 +1,60 @@
+Synthetic legal meeting: Acquisition diligence
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 9 June 2026. Speakers: Anil (lawyer), Rehan (associate), Pallavi (client representative), Zoya (paralegal).
+
+[M01] Pallavi: The client called about acquisition diligence yesterday. Disclosed contracts are missing from the data room.
+
+[M02] Rehan: I have the working contract exception list in front of me. That does not settle the discrepancy in the contract exception list.
+
+[M03] Pallavi: I cannot verify that personally. Please distinguish what I said from what the documents say.
+
+[M04] Rehan: My research note identifies Section 188 of the Companies Act, 2013.
+
+[M05] Pallavi: My preliminary view is that a disclosure list may identify a contract without establishing that its underlying terms were reviewed. I suggest leaving the final opinion on acquisition diligence out of the note for now.
+
+[M06] Zoya: The Indian Contract Act, 1872 is another item on the reading list for acquisition diligence; its relevance is not settled.
+
+[M07] Rehan: Could the Companies Act, 2013 be relevant to the question about acquisition diligence?
+
+[M08] Rehan: Would it be useful to prepare the contract exception list before we circulate a note?
+
+[M09] Anil: Let us do that first; no final position until we see the contract exception list.
+
+[M10] Rehan: I can take that on. I will finish the contract exception list by 16 June 2026.
+
+[M11] Zoya: The concern on acquisition diligence is practical: a missing contract could conceal a condition relevant to the proposed acquisition.
+
+[M12] Rehan: Who can confirm the underlying disclosure index?
+
+[M13] Pallavi: What if we issue the current contract exception list as a final document?
+
+[M14] Anil: Let us hold off. We have not approved an external final note on acquisition diligence.
+
+[M15] Pallavi: That makes sense. I will wait for the reviewed material.
+
+[M16] Anil: Record a separate task: verify that the source bundle has no missing pages. We have not allocated a person or a date.
+
+[M17] Zoya: I am keeping the owner and date empty.
+
+[M18] Pallavi: Some pages contain handwritten notes, so the typed date alone may not tell the full story.
+
+[M19] Anil: We need the disclosure index. Pallavi, put that on your list for 11 June 2026.
+
+[M20] Rehan: I will send a working contract exception list to the client tomorrow.
+
+[M21] Pallavi: Please wait. Our legal team has not seen the draft and wants to review it first.
+
+[M22] Anil: Cancel the proposed external dispatch of the contract exception list. The contract exception list should remain in the restricted review folder.
+
+[M23] Pallavi: Yes, I will do it. If an original is unavailable, I will tell you.
+
+[M24] Zoya: I can see why the missing document matters.
+
+[M25] Pallavi: I have no further records for acquisition diligence with me.
+
+[M26] Zoya: Our next internal acquisition diligence call is in the calendar for 22 June 2026 at 2 p.m.
+
+[M27] Pallavi: The cutoff for the internal issue note is 16 June 2026.
+
+[M28] Zoya: I will prepare the acquisition diligence minutes with their source references.
+

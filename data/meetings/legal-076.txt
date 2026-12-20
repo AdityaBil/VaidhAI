@@ -1,0 +1,56 @@
+Synthetic legal meeting: Related-party register
+FICTIONAL ASSESSMENT TRANSCRIPT — independently written synthetic dialogue; all names and events invented.
+Meeting date: 2026-06-11. Speakers: Rachna, Arif, Nivedita.
+
+[M01] Rachna: The related-party register lists Sunfield Supplies as not related.
+
+[M02] Arif: The vendor form was completed before the ownership change described in the email.
+
+[M03] Arif: The citation on my reading sheet for related-party register is Section 184 of the Companies Act, 2013. Is the record sufficient to reach a view?
+
+[M04] Rachna: The email about ownership may not establish the classification date for the vendor relationship.
+
+[M05] Nivedita: The Indian Contract Act, 1872 is another item on the reading list for related-party register; its relevance is not settled.
+
+[M06] Rachna: Was a fresh declaration filed?
+
+[M07] Nivedita: I only have the old form.
+
+[M08] Arif: The register could classify transactions under the wrong relationship status.
+
+[M09] Rachna: Can we keep that uncertainty visible while we check the ownership declaration?
+
+[M10] Arif: We have not agreed a date for any external correspondence about related-party register.
+
+[M11] Arif: Could we include the source of each entry in the relationship mapping?
+
+[M12] Rachna: Yes, we will use that approach for related-party register.
+
+[M13] Nivedita: I will revise the relationship mapping accordingly.
+
+[M14] Arif: Could we change the register to related-party status now?
+
+[M15] Rachna: Do not decide either way on the email alone; leave classification pending.
+
+[M16] Nivedita: I will ask the vendor for an updated signed ownership declaration by 1 July 2026.
+
+[M17] Arif: The finance system has transactions under two vendor IDs.
+
+[M18] Rachna: Arif, identify the invoice set attached to each ID by 3 July 2026.
+
+[M19] Arif: I'll keep the two ID lists separate until we can match the legal entity.
+
+[M20] Rachna: Our internal team diary shows a review of related-party register on 28 June 2026 at 10 a.m.
+
+[M21] Nivedita: I will send the preparation note for related-party register by 15 June 2026.
+
+[M22] Nivedita: The file custodian confirmed an internal document inspection for related-party register on 4 July 2026 at 10 a.m.
+
+[M23] Nivedita: Shall I combine the vendor IDs first?
+
+[M24] Rachna: No merger of records before verification.
+
+[M25] Arif: I can see why the duplicate names are not enough.
+
+[M26] Rachna: The draft register should state exactly what remains unknown.
+

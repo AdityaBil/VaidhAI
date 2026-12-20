@@ -1,0 +1,76 @@
+Synthetic legal meeting: Billing query
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 3 June 2026. Speakers: Aditi (lawyer), Nisha (associate), Kabir (client representative), Farah (paralegal).
+
+[M01] Aditi: We need to discuss billing query. A disputed service appears on the itemized invoice.
+
+[M02] Farah: I have the working charge reconciliation in front of me. That does not settle the discrepancy in the charge reconciliation.
+
+[M03] Kabir: That is also my understanding, although I may be remembering an earlier copy.
+
+[M04] Farah: The authority I have marked for review is Section 73 of the Indian Contract Act, 1872.
+
+[M05] Aditi: My preliminary view is that an itemized invoice may not establish the basis for charging a service the customer disputes. I suggest leaving the final opinion on billing query out of the note for now.
+
+[M06] Nisha: The Indian Contract Act, 1872 is another item on the reading list for billing query; its relevance is not settled.
+
+[M07] Aditi: For billing query, I would distinguish the terms of the relevant purchase or service arrangement from the customer-service summary when assessing legal effect.
+
+[M08] Farah: If the service record cannot be produced, we might have to proceed without a reliable basis for the charge reconciliation.
+
+[M09] Farah: Could the Consumer Protection Act, 2019 be relevant to the question about billing query?
+
+[M10] Kabir: I can ask our office for the service record. I will send the service record by 6 June 2026.
+
+[M11] Kabir: The office has just told me the service record is stored offsite. Change my delivery date to 10 June 2026, not 6 June 2026.
+
+[M12] Aditi: Updated: Kabir will provide the service record by 10 June 2026. Put the revised date in the billing query minutes.
+
+[M13] Farah: We need to be careful not to mistake an email description for the underlying record.
+
+[M14] Aditi: We also need a check of whether the source file is complete. That is an agreed task, but no owner or deadline yet.
+
+[M15] Nisha: One caveat: the person who supplied a document may not be its author.
+
+[M16] Nisha: Maybe the charge reconciliation would be better than trying to settle the disputed point now.
+
+[M17] Aditi: Agreed. The charge reconciliation will be our working document.
+
+[M18] Nisha: I can take that on. I will finish the charge reconciliation by 9 June 2026.
+
+[M19] Kabir: We should keep the earlier copy in the billing query file for comparison.
+
+[M20] Farah: The contested entry could be carried into a subsequent statement.
+
+[M21] Aditi: Can we keep that uncertainty visible while we check the service record?
+
+[M22] Farah: We have not agreed a date for any external correspondence about billing query.
+
+[M23] Nisha: Maybe we could confirm the provisional billing query figure to the client today.
+
+[M24] Nisha: Could the problem be caused by a transcription error?
+
+[M25] Kabir: Possibly. The current record says: A disputed service appears on the itemized invoice. There is no confirmation of the cause.
+
+[M26] Farah: If a copy of the service record arrives, it should not be confused with the original.
+
+[M27] Aditi: Keep the version and format of the service record explicit in the review.
+
+[M28] Farah: The difference in the charge reconciliation has not been reconciled. We have not got the full source set for billing query.
+
+[M29] Aditi: I am not approving external circulation of the billing query note. The billing query draft remains under internal review.
+
+[M30] Kabir: That makes sense. I will wait for the reviewed material.
+
+[M31] Farah: Can I have a meeting date for reviewing charge reconciliation?
+
+[M32] Nisha: The Commission registry has listed the consumer matter for a preliminary hearing on 18 June 2026 at 2 p.m.
+
+[M33] Nisha: Our registry message gives 9 June 2026 as the deadline for lodging the supporting bundle.
+
+[M34] Nisha: I will verify the index for the billing query file before submitting the bundle.
+
+[M35] Aditi: Finish the issue list for billing query by 7 June 2026.
+
+[M36] Farah: I will circulate the internal minutes on billing query without recording unverified conclusions as findings.
+

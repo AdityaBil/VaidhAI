@@ -1,0 +1,74 @@
+Synthetic legal meeting: Code ownership
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 6 May 2026. Speakers: Ishaan (lawyer), Ravi (associate), Zoya (client representative), Sanya (paralegal).
+
+[M01] Zoya: Contractor commits span dates before and after assignment. This is our code ownership matter.
+
+[M02] Sanya: I have the working contribution chronology in front of me. That does not settle the discrepancy in the contribution chronology.
+
+[M03] Zoya: That is also my understanding, although I may be remembering an earlier copy.
+
+[M04] Zoya: On the legal issue, a code contribution may fall outside the assignment wording if its timing is material.
+
+[M05] Sanya: For the point on contribution chronology, the research list includes Section 19 of the Copyright Act, 1957. I will add the authority review to the code ownership note.
+
+[M06] Ravi: Would it be useful to prepare the contribution chronology before we circulate a note?
+
+[M07] Sanya: Could we make the unresolved entries apparent at a glance?
+
+[M08] Ishaan: Yes, proceed with the contribution chronology; keep the underlying records separate.
+
+[M09] Ravi: I will have the contribution chronology ready on 15 May 2026.
+
+[M10] Ishaan: Zoya, please obtain the commit history and agreement and provide it by 10 May 2026.
+
+[M11] Zoya: I will take that responsibility; the current summary is not enough.
+
+[M12] Sanya: The folder does not yet contain that evidence.
+
+[M13] Ravi: Once the commit history and agreement arrives, I will update our contribution chronology.
+
+[M14] Ravi: The contribution chronology should distinguish the two records. Are the source dates both known?
+
+[M15] Zoya: Not from this folder; one date has only been mentioned in correspondence.
+
+[M16] Sanya: If a copy of the commit history and agreement arrives, it should not be confused with the original.
+
+[M17] Ishaan: Keep the version and format of the commit history and agreement explicit in the review.
+
+[M18] Ishaan: Keep the trigger as receipt of the evidence, not a fixed deadline.
+
+[M19] Zoya: If we do not find anything else, we should say so in the next note.
+
+[M20] Ravi: The concern on code ownership is practical: the company could describe pre-assignment material as covered without checking its source.
+
+[M21] Sanya: Who can confirm the underlying commit history and agreement?
+
+[M22] Zoya: For code ownership, I would distinguish the actual scope and terms of any grant of rights from an informal description of permission when assessing legal effect.
+
+[M23] Sanya: If the commit history and agreement cannot be produced, we might have to proceed without a reliable basis for the contribution chronology.
+
+[M24] Zoya: Maybe we could confirm the provisional code ownership figure to the client today.
+
+[M25] Sanya: The contribution chronology is still incomplete.
+
+[M26] Ishaan: No, the code ownership note stays internal until we review the missing evidence.
+
+[M27] Zoya: Understood; the uncertainty stays in the note.
+
+[M28] Zoya: Thanks.
+
+[M29] Sanya: Can I have a meeting date for reviewing contribution chronology?
+
+[M30] Ravi: The records team confirmed the internal review for 20 May 2026 at 11:30 a.m.
+
+[M31] Zoya: Finish the issue list for code ownership by 10 May 2026.
+
+[M32] Ravi: The internal team calendar now includes a second review of contribution chronology on 30 May 2026 at 3 p.m.
+
+[M33] Sanya: I suggest keeping 4 June 2026 as a possible date for an external meeting.
+
+[M34] Zoya: We have not approved a client appointment for code ownership; confirm it before adding it to the diary.
+
+[M35] Sanya: I will prepare the code ownership minutes with their source references.
+

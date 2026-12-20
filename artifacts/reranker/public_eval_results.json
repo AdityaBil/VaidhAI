@@ -1,0 +1,4456 @@
+{
+  "matching_rule": "Same document_id and text_sha256 version; overlap >= max(100 chars, 50% of shorter span); each reference counted once; first five results scored.",
+  "preferred_configuration": "no_hard_negatives",
+  "preferred_selected_by": "held-out validation MRR@5 only; frozen before public evaluation",
+  "max_pool_size": 20,
+  "metrics": {
+    "hybrid_baseline": {
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.475,
+      "per_query": {
+        "Q01": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q02": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.25
+        },
+        "Q03": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q04": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q05": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q06": {
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0
+        },
+        "Q07": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5
+        },
+        "Q08": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q09": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q10": {
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0
+        }
+      }
+    },
+    "full_with_hard_negatives": {
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.5333,
+      "per_query": {
+        "Q01": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q02": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q03": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q04": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q05": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q06": {
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0
+        },
+        "Q07": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q08": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q09": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q10": {
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0
+        }
+      }
+    },
+    "no_hard_negatives": {
+      "recall_at_5": 0.7,
+      "mrr_at_5": 0.45,
+      "per_query": {
+        "Q01": {
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0
+        },
+        "Q02": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q03": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q04": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q05": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0
+        },
+        "Q06": {
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0
+        },
+        "Q07": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q08": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333
+        },
+        "Q09": {
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5
+        },
+        "Q10": {
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0
+        }
+      }
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "Q01",
+      "question": "What limit does Section 74 place on compensation for a contractual penalty?",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": "2005-12-31",
+        "doc_type": null
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "sc-26aa2adfaf277f30#c010",
+        "sc-2438a5933b0f5db1#c093",
+        "sc-796c056cd27c4167#c026",
+        "sc-7e4e483983b04ca5#c014",
+        "sc-2438a5933b0f5db1#c070",
+        "sc-26aa2adfaf277f30#c011",
+        "sc-2438a5933b0f5db1#c071",
+        "sc-796c056cd27c4167#c033",
+        "sc-2438a5933b0f5db1#c067",
+        "sc-796c056cd27c4167#c031",
+        "sc-796c056cd27c4167#c028",
+        "sc-796c056cd27c4167#c027",
+        "sc-7e4e483983b04ca5#c015",
+        "sc-7e4e483983b04ca5#c009",
+        "sc-796c056cd27c4167#c001",
+        "sc-796c056cd27c4167#c003",
+        "sc-796c056cd27c4167#c029",
+        "sc-7e4e483983b04ca5#c017",
+        "sc-26aa2adfaf277f30#c005",
+        "sc-796c056cd27c4167#c004"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-26aa2adfaf277f30#c010",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 7620,
+              "offset_end": 8669,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.032266458495966696
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-2438a5933b0f5db1#c093",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 80459,
+              "offset_end": 81560,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03125763125763126
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-796c056cd27c4167#c026",
+              "document_id": "sc-796c056cd27c4167",
+              "title": "Fateh Chand vs Balkishan Das",
+              "offset_start": 22927,
+              "offset_end": 23841,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.030679156908665108
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-7e4e483983b04ca5#c014",
+              "document_id": "sc-7e4e483983b04ca5",
+              "title": "Maula Bux vs Union Of India",
+              "offset_start": 11179,
+              "offset_end": 12307,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.030330882352941176
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-2438a5933b0f5db1#c070",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 59965,
+              "offset_end": 60987,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03021353930031804
+            }
+          ],
+          "all_pool_order": [
+            "sc-26aa2adfaf277f30#c010",
+            "sc-2438a5933b0f5db1#c093",
+            "sc-796c056cd27c4167#c026",
+            "sc-7e4e483983b04ca5#c014",
+            "sc-2438a5933b0f5db1#c070",
+            "sc-26aa2adfaf277f30#c011",
+            "sc-2438a5933b0f5db1#c071",
+            "sc-796c056cd27c4167#c033",
+            "sc-2438a5933b0f5db1#c067",
+            "sc-796c056cd27c4167#c031",
+            "sc-796c056cd27c4167#c028",
+            "sc-796c056cd27c4167#c027",
+            "sc-7e4e483983b04ca5#c015",
+            "sc-7e4e483983b04ca5#c009",
+            "sc-796c056cd27c4167#c001",
+            "sc-796c056cd27c4167#c003",
+            "sc-796c056cd27c4167#c029",
+            "sc-7e4e483983b04ca5#c017",
+            "sc-26aa2adfaf277f30#c005",
+            "sc-796c056cd27c4167#c004"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-26aa2adfaf277f30#c010",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-2438a5933b0f5db1#c093",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-796c056cd27c4167#c026",
+                "document_id": "sc-796c056cd27c4167",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-7e4e483983b04ca5#c014",
+                "document_id": "sc-7e4e483983b04ca5",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-2438a5933b0f5db1#c070",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-26aa2adfaf277f30#c010",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 7620,
+              "offset_end": 8669,
+              "page": null,
+              "reranker_score": 0.637363,
+              "hybrid_rrf_score": 0.032266458495966696
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-2438a5933b0f5db1#c070",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 59965,
+              "offset_end": 60987,
+              "page": null,
+              "reranker_score": 0.635201,
+              "hybrid_rrf_score": 0.03021353930031804
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-796c056cd27c4167#c026",
+              "document_id": "sc-796c056cd27c4167",
+              "title": "Fateh Chand vs Balkishan Das",
+              "offset_start": 22927,
+              "offset_end": 23841,
+              "page": null,
+              "reranker_score": 0.632362,
+              "hybrid_rrf_score": 0.030679156908665108
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 6,
+              "chunk_id": "sc-26aa2adfaf277f30#c011",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 8509,
+              "offset_end": 9580,
+              "page": null,
+              "reranker_score": 0.58367,
+              "hybrid_rrf_score": 0.029827662395050816
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-2438a5933b0f5db1#c093",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 80459,
+              "offset_end": 81560,
+              "page": null,
+              "reranker_score": 0.581655,
+              "hybrid_rrf_score": 0.03125763125763126
+            }
+          ],
+          "all_pool_order": [
+            "sc-26aa2adfaf277f30#c010",
+            "sc-2438a5933b0f5db1#c070",
+            "sc-796c056cd27c4167#c026",
+            "sc-26aa2adfaf277f30#c011",
+            "sc-2438a5933b0f5db1#c093",
+            "sc-7e4e483983b04ca5#c014",
+            "sc-796c056cd27c4167#c033",
+            "sc-796c056cd27c4167#c031",
+            "sc-2438a5933b0f5db1#c071",
+            "sc-796c056cd27c4167#c027",
+            "sc-7e4e483983b04ca5#c015",
+            "sc-796c056cd27c4167#c001",
+            "sc-2438a5933b0f5db1#c067",
+            "sc-796c056cd27c4167#c029",
+            "sc-796c056cd27c4167#c028",
+            "sc-26aa2adfaf277f30#c005",
+            "sc-796c056cd27c4167#c004",
+            "sc-796c056cd27c4167#c003",
+            "sc-7e4e483983b04ca5#c009",
+            "sc-7e4e483983b04ca5#c017"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-26aa2adfaf277f30#c010",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-2438a5933b0f5db1#c070",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-796c056cd27c4167#c026",
+                "document_id": "sc-796c056cd27c4167",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-26aa2adfaf277f30#c011",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-2438a5933b0f5db1#c093",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-26aa2adfaf277f30#c010",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 7620,
+              "offset_end": 8669,
+              "page": null,
+              "reranker_score": 0.950316,
+              "hybrid_rrf_score": 0.032266458495966696
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 6,
+              "chunk_id": "sc-26aa2adfaf277f30#c011",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 8509,
+              "offset_end": 9580,
+              "page": null,
+              "reranker_score": 0.912594,
+              "hybrid_rrf_score": 0.029827662395050816
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-2438a5933b0f5db1#c093",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 80459,
+              "offset_end": 81560,
+              "page": null,
+              "reranker_score": 0.893032,
+              "hybrid_rrf_score": 0.03125763125763126
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-2438a5933b0f5db1#c070",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 59965,
+              "offset_end": 60987,
+              "page": null,
+              "reranker_score": 0.878908,
+              "hybrid_rrf_score": 0.03021353930031804
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-7e4e483983b04ca5#c014",
+              "document_id": "sc-7e4e483983b04ca5",
+              "title": "Maula Bux vs Union Of India",
+              "offset_start": 11179,
+              "offset_end": 12307,
+              "page": null,
+              "reranker_score": 0.87415,
+              "hybrid_rrf_score": 0.030330882352941176
+            }
+          ],
+          "all_pool_order": [
+            "sc-26aa2adfaf277f30#c010",
+            "sc-26aa2adfaf277f30#c011",
+            "sc-2438a5933b0f5db1#c093",
+            "sc-2438a5933b0f5db1#c070",
+            "sc-7e4e483983b04ca5#c014",
+            "sc-796c056cd27c4167#c026",
+            "sc-7e4e483983b04ca5#c015",
+            "sc-796c056cd27c4167#c001",
+            "sc-796c056cd27c4167#c033",
+            "sc-2438a5933b0f5db1#c071",
+            "sc-796c056cd27c4167#c031",
+            "sc-2438a5933b0f5db1#c067",
+            "sc-796c056cd27c4167#c029",
+            "sc-796c056cd27c4167#c028",
+            "sc-796c056cd27c4167#c027",
+            "sc-796c056cd27c4167#c004",
+            "sc-796c056cd27c4167#c003",
+            "sc-7e4e483983b04ca5#c009",
+            "sc-7e4e483983b04ca5#c017",
+            "sc-26aa2adfaf277f30#c005"
+          ],
+          "passage_score": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0,
+            "matched_references": 0,
+            "total_references": 1,
+            "first_useful_rank": null,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-26aa2adfaf277f30#c010",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-26aa2adfaf277f30#c011",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-2438a5933b0f5db1#c093",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-2438a5933b0f5db1#c070",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-7e4e483983b04ca5#c014",
+                "document_id": "sc-7e4e483983b04ca5",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q02",
+      "question": "When loss from a broken supply contract can be calculated, what evidence must the party claiming compensation provide?",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": "2005-12-31",
+        "doc_type": null
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "sc-2438a5933b0f5db1#c093",
+        "sc-26aa2adfaf277f30#c014",
+        "sc-7e4e483983b04ca5#c018",
+        "sc-7e4e483983b04ca5#c019",
+        "sc-2438a5933b0f5db1#c067",
+        "sc-2438a5933b0f5db1#c073",
+        "sc-2438a5933b0f5db1#c100",
+        "sc-26aa2adfaf277f30#c015",
+        "sc-2438a5933b0f5db1#c071",
+        "sc-2438a5933b0f5db1#c066",
+        "sc-796c056cd27c4167#c027",
+        "sc-2438a5933b0f5db1#c094",
+        "sc-2438a5933b0f5db1#c068",
+        "sc-2438a5933b0f5db1#c097",
+        "sc-2438a5933b0f5db1#c092",
+        "sc-26aa2adfaf277f30#c013",
+        "sc-2438a5933b0f5db1#c090",
+        "sc-2438a5933b0f5db1#c070",
+        "sc-796c056cd27c4167#c028",
+        "sc-26aa2adfaf277f30#c008"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-2438a5933b0f5db1#c093",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 80459,
+              "offset_end": 81560,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03200204813108039
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-26aa2adfaf277f30#c014",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 10976,
+              "offset_end": 12134,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.031054405392392875
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-7e4e483983b04ca5#c018",
+              "document_id": "sc-7e4e483983b04ca5",
+              "title": "Maula Bux vs Union Of India",
+              "offset_start": 14973,
+              "offset_end": 15969,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.031009615384615385
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-7e4e483983b04ca5#c019",
+              "document_id": "sc-7e4e483983b04ca5",
+              "title": "Maula Bux vs Union Of India",
+              "offset_start": 15810,
+              "offset_end": 16859,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.031009615384615385
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-2438a5933b0f5db1#c067",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 57204,
+              "offset_end": 58260,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.029906956136464335
+            }
+          ],
+          "all_pool_order": [
+            "sc-2438a5933b0f5db1#c093",
+            "sc-26aa2adfaf277f30#c014",
+            "sc-7e4e483983b04ca5#c018",
+            "sc-7e4e483983b04ca5#c019",
+            "sc-2438a5933b0f5db1#c067",
+            "sc-2438a5933b0f5db1#c073",
+            "sc-2438a5933b0f5db1#c100",
+            "sc-26aa2adfaf277f30#c015",
+            "sc-2438a5933b0f5db1#c071",
+            "sc-2438a5933b0f5db1#c066",
+            "sc-796c056cd27c4167#c027",
+            "sc-2438a5933b0f5db1#c094",
+            "sc-2438a5933b0f5db1#c068",
+            "sc-2438a5933b0f5db1#c097",
+            "sc-2438a5933b0f5db1#c092",
+            "sc-26aa2adfaf277f30#c013",
+            "sc-2438a5933b0f5db1#c090",
+            "sc-2438a5933b0f5db1#c070",
+            "sc-796c056cd27c4167#c028",
+            "sc-26aa2adfaf277f30#c008"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.25,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 4,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-2438a5933b0f5db1#c093",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-26aa2adfaf277f30#c014",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-7e4e483983b04ca5#c018",
+                "document_id": "sc-7e4e483983b04ca5",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-7e4e483983b04ca5#c019",
+                "document_id": "sc-7e4e483983b04ca5",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-2438a5933b0f5db1#c067",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-26aa2adfaf277f30#c014",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 10976,
+              "offset_end": 12134,
+              "page": null,
+              "reranker_score": 0.671066,
+              "hybrid_rrf_score": 0.031054405392392875
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-7e4e483983b04ca5#c018",
+              "document_id": "sc-7e4e483983b04ca5",
+              "title": "Maula Bux vs Union Of India",
+              "offset_start": 14973,
+              "offset_end": 15969,
+              "page": null,
+              "reranker_score": 0.63809,
+              "hybrid_rrf_score": 0.031009615384615385
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-7e4e483983b04ca5#c019",
+              "document_id": "sc-7e4e483983b04ca5",
+              "title": "Maula Bux vs Union Of India",
+              "offset_start": 15810,
+              "offset_end": 16859,
+              "page": null,
+              "reranker_score": 0.636457,
+              "hybrid_rrf_score": 0.031009615384615385
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 17,
+              "chunk_id": "sc-2438a5933b0f5db1#c090",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 77799,
+              "offset_end": 78838,
+              "page": null,
+              "reranker_score": 0.612531,
+              "hybrid_rrf_score": 0.025396825396825397
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-2438a5933b0f5db1#c093",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 80459,
+              "offset_end": 81560,
+              "page": null,
+              "reranker_score": 0.596649,
+              "hybrid_rrf_score": 0.03200204813108039
+            }
+          ],
+          "all_pool_order": [
+            "sc-26aa2adfaf277f30#c014",
+            "sc-7e4e483983b04ca5#c018",
+            "sc-7e4e483983b04ca5#c019",
+            "sc-2438a5933b0f5db1#c090",
+            "sc-2438a5933b0f5db1#c093",
+            "sc-2438a5933b0f5db1#c067",
+            "sc-2438a5933b0f5db1#c092",
+            "sc-2438a5933b0f5db1#c073",
+            "sc-2438a5933b0f5db1#c100",
+            "sc-2438a5933b0f5db1#c071",
+            "sc-2438a5933b0f5db1#c068",
+            "sc-2438a5933b0f5db1#c094",
+            "sc-796c056cd27c4167#c027",
+            "sc-26aa2adfaf277f30#c015",
+            "sc-2438a5933b0f5db1#c066",
+            "sc-2438a5933b0f5db1#c070",
+            "sc-26aa2adfaf277f30#c013",
+            "sc-26aa2adfaf277f30#c008",
+            "sc-2438a5933b0f5db1#c097",
+            "sc-796c056cd27c4167#c028"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-26aa2adfaf277f30#c014",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-7e4e483983b04ca5#c018",
+                "document_id": "sc-7e4e483983b04ca5",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-7e4e483983b04ca5#c019",
+                "document_id": "sc-7e4e483983b04ca5",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-2438a5933b0f5db1#c090",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-2438a5933b0f5db1#c093",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-26aa2adfaf277f30#c014",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 10976,
+              "offset_end": 12134,
+              "page": null,
+              "reranker_score": 0.930561,
+              "hybrid_rrf_score": 0.031054405392392875
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-7e4e483983b04ca5#c018",
+              "document_id": "sc-7e4e483983b04ca5",
+              "title": "Maula Bux vs Union Of India",
+              "offset_start": 14973,
+              "offset_end": 15969,
+              "page": null,
+              "reranker_score": 0.824733,
+              "hybrid_rrf_score": 0.031009615384615385
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-7e4e483983b04ca5#c019",
+              "document_id": "sc-7e4e483983b04ca5",
+              "title": "Maula Bux vs Union Of India",
+              "offset_start": 15810,
+              "offset_end": 16859,
+              "page": null,
+              "reranker_score": 0.813016,
+              "hybrid_rrf_score": 0.031009615384615385
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-2438a5933b0f5db1#c093",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 80459,
+              "offset_end": 81560,
+              "page": null,
+              "reranker_score": 0.758024,
+              "hybrid_rrf_score": 0.03200204813108039
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 12,
+              "chunk_id": "sc-2438a5933b0f5db1#c094",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 81400,
+              "offset_end": 82559,
+              "page": null,
+              "reranker_score": 0.726816,
+              "hybrid_rrf_score": 0.027212143650499815
+            }
+          ],
+          "all_pool_order": [
+            "sc-26aa2adfaf277f30#c014",
+            "sc-7e4e483983b04ca5#c018",
+            "sc-7e4e483983b04ca5#c019",
+            "sc-2438a5933b0f5db1#c093",
+            "sc-2438a5933b0f5db1#c094",
+            "sc-2438a5933b0f5db1#c097",
+            "sc-2438a5933b0f5db1#c068",
+            "sc-2438a5933b0f5db1#c090",
+            "sc-2438a5933b0f5db1#c100",
+            "sc-2438a5933b0f5db1#c071",
+            "sc-2438a5933b0f5db1#c067",
+            "sc-2438a5933b0f5db1#c073",
+            "sc-2438a5933b0f5db1#c092",
+            "sc-26aa2adfaf277f30#c015",
+            "sc-2438a5933b0f5db1#c070",
+            "sc-796c056cd27c4167#c027",
+            "sc-26aa2adfaf277f30#c013",
+            "sc-26aa2adfaf277f30#c008",
+            "sc-2438a5933b0f5db1#c066",
+            "sc-796c056cd27c4167#c028"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-26aa2adfaf277f30#c014",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-7e4e483983b04ca5#c018",
+                "document_id": "sc-7e4e483983b04ca5",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-7e4e483983b04ca5#c019",
+                "document_id": "sc-7e4e483983b04ca5",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-2438a5933b0f5db1#c093",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-2438a5933b0f5db1#c094",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q03",
+      "question": "Can agreed damages be recovered where it is difficult to prove exact loss and the amount is a genuine pre-estimate?",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": "2005-12-31",
+        "doc_type": null
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "sc-2438a5933b0f5db1#c099",
+        "sc-26aa2adfaf277f30#c014",
+        "sc-2438a5933b0f5db1#c100",
+        "sc-2438a5933b0f5db1#c068",
+        "sc-2438a5933b0f5db1#c064",
+        "sc-2438a5933b0f5db1#c103",
+        "sc-2438a5933b0f5db1#c063",
+        "sc-26aa2adfaf277f30#c015",
+        "sc-2438a5933b0f5db1#c101",
+        "sc-2438a5933b0f5db1#c073",
+        "sc-2438a5933b0f5db1#c098",
+        "sc-2438a5933b0f5db1#c109",
+        "sc-7e4e483983b04ca5#c019",
+        "sc-2438a5933b0f5db1#c097",
+        "sc-796c056cd27c4167#c036",
+        "sc-26aa2adfaf277f30#c013",
+        "sc-2438a5933b0f5db1#c065",
+        "sc-2438a5933b0f5db1#c092",
+        "sc-2438a5933b0f5db1#c108",
+        "sc-2438a5933b0f5db1#c071"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-2438a5933b0f5db1#c099",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 85969,
+              "offset_end": 87065,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03252247488101534
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-26aa2adfaf277f30#c014",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 10976,
+              "offset_end": 12134,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03055037313432836
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-2438a5933b0f5db1#c100",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 86905,
+              "offset_end": 87829,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.030158730158730156
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-2438a5933b0f5db1#c068",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 58100,
+              "offset_end": 59177,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.030090497737556562
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-2438a5933b0f5db1#c064",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 54707,
+              "offset_end": 55798,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.029957522915269395
+            }
+          ],
+          "all_pool_order": [
+            "sc-2438a5933b0f5db1#c099",
+            "sc-26aa2adfaf277f30#c014",
+            "sc-2438a5933b0f5db1#c100",
+            "sc-2438a5933b0f5db1#c068",
+            "sc-2438a5933b0f5db1#c064",
+            "sc-2438a5933b0f5db1#c103",
+            "sc-2438a5933b0f5db1#c063",
+            "sc-26aa2adfaf277f30#c015",
+            "sc-2438a5933b0f5db1#c101",
+            "sc-2438a5933b0f5db1#c073",
+            "sc-2438a5933b0f5db1#c098",
+            "sc-2438a5933b0f5db1#c109",
+            "sc-7e4e483983b04ca5#c019",
+            "sc-2438a5933b0f5db1#c097",
+            "sc-796c056cd27c4167#c036",
+            "sc-26aa2adfaf277f30#c013",
+            "sc-2438a5933b0f5db1#c065",
+            "sc-2438a5933b0f5db1#c092",
+            "sc-2438a5933b0f5db1#c108",
+            "sc-2438a5933b0f5db1#c071"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-2438a5933b0f5db1#c099",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-26aa2adfaf277f30#c014",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-2438a5933b0f5db1#c100",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-2438a5933b0f5db1#c068",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-2438a5933b0f5db1#c064",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 11,
+              "chunk_id": "sc-2438a5933b0f5db1#c098",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 84988,
+              "offset_end": 86129,
+              "page": null,
+              "reranker_score": 0.701034,
+              "hybrid_rrf_score": 0.027146130794993832
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-2438a5933b0f5db1#c099",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 85969,
+              "offset_end": 87065,
+              "page": null,
+              "reranker_score": 0.666567,
+              "hybrid_rrf_score": 0.03252247488101534
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-2438a5933b0f5db1#c064",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 54707,
+              "offset_end": 55798,
+              "page": null,
+              "reranker_score": 0.586777,
+              "hybrid_rrf_score": 0.029957522915269395
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 6,
+              "chunk_id": "sc-2438a5933b0f5db1#c103",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 89559,
+              "offset_end": 90633,
+              "page": null,
+              "reranker_score": 0.580936,
+              "hybrid_rrf_score": 0.02964426877470356
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-26aa2adfaf277f30#c014",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 10976,
+              "offset_end": 12134,
+              "page": null,
+              "reranker_score": 0.574061,
+              "hybrid_rrf_score": 0.03055037313432836
+            }
+          ],
+          "all_pool_order": [
+            "sc-2438a5933b0f5db1#c098",
+            "sc-2438a5933b0f5db1#c099",
+            "sc-2438a5933b0f5db1#c064",
+            "sc-2438a5933b0f5db1#c103",
+            "sc-26aa2adfaf277f30#c014",
+            "sc-2438a5933b0f5db1#c063",
+            "sc-2438a5933b0f5db1#c068",
+            "sc-2438a5933b0f5db1#c108",
+            "sc-26aa2adfaf277f30#c015",
+            "sc-2438a5933b0f5db1#c100",
+            "sc-796c056cd27c4167#c036",
+            "sc-2438a5933b0f5db1#c101",
+            "sc-2438a5933b0f5db1#c109",
+            "sc-2438a5933b0f5db1#c097",
+            "sc-2438a5933b0f5db1#c092",
+            "sc-2438a5933b0f5db1#c065",
+            "sc-26aa2adfaf277f30#c013",
+            "sc-7e4e483983b04ca5#c019",
+            "sc-2438a5933b0f5db1#c073",
+            "sc-2438a5933b0f5db1#c071"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-2438a5933b0f5db1#c098",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-2438a5933b0f5db1#c099",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-2438a5933b0f5db1#c064",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-2438a5933b0f5db1#c103",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-26aa2adfaf277f30#c014",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-2438a5933b0f5db1#c099",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 85969,
+              "offset_end": 87065,
+              "page": null,
+              "reranker_score": 0.876725,
+              "hybrid_rrf_score": 0.03252247488101534
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 6,
+              "chunk_id": "sc-2438a5933b0f5db1#c103",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 89559,
+              "offset_end": 90633,
+              "page": null,
+              "reranker_score": 0.848426,
+              "hybrid_rrf_score": 0.02964426877470356
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-26aa2adfaf277f30#c014",
+              "document_id": "sc-26aa2adfaf277f30",
+              "title": "Maula Bux vs Union Of India (Uoi)",
+              "offset_start": 10976,
+              "offset_end": 12134,
+              "page": null,
+              "reranker_score": 0.843634,
+              "hybrid_rrf_score": 0.03055037313432836
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-2438a5933b0f5db1#c068",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 58100,
+              "offset_end": 59177,
+              "page": null,
+              "reranker_score": 0.700111,
+              "hybrid_rrf_score": 0.030090497737556562
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 7,
+              "chunk_id": "sc-2438a5933b0f5db1#c063",
+              "document_id": "sc-2438a5933b0f5db1",
+              "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+              "offset_start": 53828,
+              "offset_end": 54866,
+              "page": null,
+              "reranker_score": 0.695332,
+              "hybrid_rrf_score": 0.029437229437229435
+            }
+          ],
+          "all_pool_order": [
+            "sc-2438a5933b0f5db1#c099",
+            "sc-2438a5933b0f5db1#c103",
+            "sc-26aa2adfaf277f30#c014",
+            "sc-2438a5933b0f5db1#c068",
+            "sc-2438a5933b0f5db1#c063",
+            "sc-2438a5933b0f5db1#c098",
+            "sc-2438a5933b0f5db1#c100",
+            "sc-2438a5933b0f5db1#c101",
+            "sc-2438a5933b0f5db1#c064",
+            "sc-796c056cd27c4167#c036",
+            "sc-2438a5933b0f5db1#c109",
+            "sc-2438a5933b0f5db1#c097",
+            "sc-2438a5933b0f5db1#c092",
+            "sc-2438a5933b0f5db1#c065",
+            "sc-2438a5933b0f5db1#c108",
+            "sc-26aa2adfaf277f30#c015",
+            "sc-26aa2adfaf277f30#c013",
+            "sc-7e4e483983b04ca5#c019",
+            "sc-2438a5933b0f5db1#c071",
+            "sc-2438a5933b0f5db1#c073"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-2438a5933b0f5db1#c099",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-2438a5933b0f5db1#c103",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-26aa2adfaf277f30#c014",
+                "document_id": "sc-26aa2adfaf277f30",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-2438a5933b0f5db1#c068",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-2438a5933b0f5db1#c063",
+                "document_id": "sc-2438a5933b0f5db1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q04",
+      "question": "Does giving a no-dues certificate or accepting a final bill always prevent a contractor from raising a genuine further claim?",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": null,
+        "doc_type": null
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "sc-efbf193a24e75f12#c019",
+        "sc-efbf193a24e75f12#c016",
+        "sc-ab2a746e4d3deaf9#c055",
+        "sc-ab2a746e4d3deaf9#c059",
+        "sc-efbf193a24e75f12#c007",
+        "sc-ab2a746e4d3deaf9#c054",
+        "sc-efbf193a24e75f12#c014",
+        "sc-efbf193a24e75f12#c017",
+        "sc-efbf193a24e75f12#c009",
+        "sc-efbf193a24e75f12#c015",
+        "sc-ab2a746e4d3deaf9#c073",
+        "sc-efbf193a24e75f12#c010",
+        "sc-efbf193a24e75f12#c018",
+        "sc-efbf193a24e75f12#c012",
+        "sc-ab2a746e4d3deaf9#c058",
+        "sc-efbf193a24e75f12#c013",
+        "sc-ab2a746e4d3deaf9#c056",
+        "sc-d49d61fc4803b680#c002",
+        "sc-efbf193a24e75f12#c008",
+        "sc-d49d61fc4803b680#c018"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-efbf193a24e75f12#c019",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 14473,
+              "offset_end": 15600,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-efbf193a24e75f12#c016",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 12304,
+              "offset_end": 13129,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.0315136476426799
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 45287,
+              "offset_end": 46415,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03125
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 48833,
+              "offset_end": 49890,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.031054405392392875
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-efbf193a24e75f12#c007",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 4863,
+              "offset_end": 5863,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.02964426877470356
+            }
+          ],
+          "all_pool_order": [
+            "sc-efbf193a24e75f12#c019",
+            "sc-efbf193a24e75f12#c016",
+            "sc-ab2a746e4d3deaf9#c055",
+            "sc-ab2a746e4d3deaf9#c059",
+            "sc-efbf193a24e75f12#c007",
+            "sc-ab2a746e4d3deaf9#c054",
+            "sc-efbf193a24e75f12#c014",
+            "sc-efbf193a24e75f12#c017",
+            "sc-efbf193a24e75f12#c009",
+            "sc-efbf193a24e75f12#c015",
+            "sc-ab2a746e4d3deaf9#c073",
+            "sc-efbf193a24e75f12#c010",
+            "sc-efbf193a24e75f12#c018",
+            "sc-efbf193a24e75f12#c012",
+            "sc-ab2a746e4d3deaf9#c058",
+            "sc-efbf193a24e75f12#c013",
+            "sc-ab2a746e4d3deaf9#c056",
+            "sc-d49d61fc4803b680#c002",
+            "sc-efbf193a24e75f12#c008",
+            "sc-d49d61fc4803b680#c018"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-efbf193a24e75f12#c019",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-efbf193a24e75f12#c016",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-efbf193a24e75f12#c007",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-efbf193a24e75f12#c019",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 14473,
+              "offset_end": 15600,
+              "page": null,
+              "reranker_score": 0.807059,
+              "hybrid_rrf_score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 45287,
+              "offset_end": 46415,
+              "page": null,
+              "reranker_score": 0.583523,
+              "hybrid_rrf_score": 0.03125
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-efbf193a24e75f12#c016",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 12304,
+              "offset_end": 13129,
+              "page": null,
+              "reranker_score": 0.572443,
+              "hybrid_rrf_score": 0.0315136476426799
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 48833,
+              "offset_end": 49890,
+              "page": null,
+              "reranker_score": 0.540956,
+              "hybrid_rrf_score": 0.031054405392392875
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 8,
+              "chunk_id": "sc-efbf193a24e75f12#c017",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 12969,
+              "offset_end": 13934,
+              "page": null,
+              "reranker_score": 0.52823,
+              "hybrid_rrf_score": 0.028531243721117136
+            }
+          ],
+          "all_pool_order": [
+            "sc-efbf193a24e75f12#c019",
+            "sc-ab2a746e4d3deaf9#c055",
+            "sc-efbf193a24e75f12#c016",
+            "sc-ab2a746e4d3deaf9#c059",
+            "sc-efbf193a24e75f12#c017",
+            "sc-ab2a746e4d3deaf9#c054",
+            "sc-efbf193a24e75f12#c018",
+            "sc-efbf193a24e75f12#c009",
+            "sc-efbf193a24e75f12#c007",
+            "sc-efbf193a24e75f12#c010",
+            "sc-efbf193a24e75f12#c014",
+            "sc-ab2a746e4d3deaf9#c058",
+            "sc-ab2a746e4d3deaf9#c073",
+            "sc-efbf193a24e75f12#c013",
+            "sc-d49d61fc4803b680#c002",
+            "sc-efbf193a24e75f12#c012",
+            "sc-efbf193a24e75f12#c008",
+            "sc-d49d61fc4803b680#c018",
+            "sc-efbf193a24e75f12#c015",
+            "sc-ab2a746e4d3deaf9#c056"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-efbf193a24e75f12#c019",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-efbf193a24e75f12#c016",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-efbf193a24e75f12#c017",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-efbf193a24e75f12#c019",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 14473,
+              "offset_end": 15600,
+              "page": null,
+              "reranker_score": 0.992597,
+              "hybrid_rrf_score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 45287,
+              "offset_end": 46415,
+              "page": null,
+              "reranker_score": 0.788088,
+              "hybrid_rrf_score": 0.03125
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-efbf193a24e75f12#c016",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 12304,
+              "offset_end": 13129,
+              "page": null,
+              "reranker_score": 0.627073,
+              "hybrid_rrf_score": 0.0315136476426799
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 13,
+              "chunk_id": "sc-efbf193a24e75f12#c018",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 13774,
+              "offset_end": 14633,
+              "page": null,
+              "reranker_score": 0.511267,
+              "hybrid_rrf_score": 0.02736726874657909
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 6,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c054",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 44356,
+              "offset_end": 45447,
+              "page": null,
+              "reranker_score": 0.50475,
+              "hybrid_rrf_score": 0.02919863597612958
+            }
+          ],
+          "all_pool_order": [
+            "sc-efbf193a24e75f12#c019",
+            "sc-ab2a746e4d3deaf9#c055",
+            "sc-efbf193a24e75f12#c016",
+            "sc-efbf193a24e75f12#c018",
+            "sc-ab2a746e4d3deaf9#c054",
+            "sc-ab2a746e4d3deaf9#c059",
+            "sc-efbf193a24e75f12#c014",
+            "sc-efbf193a24e75f12#c007",
+            "sc-ab2a746e4d3deaf9#c073",
+            "sc-efbf193a24e75f12#c017",
+            "sc-efbf193a24e75f12#c013",
+            "sc-ab2a746e4d3deaf9#c058",
+            "sc-efbf193a24e75f12#c009",
+            "sc-efbf193a24e75f12#c008",
+            "sc-d49d61fc4803b680#c018",
+            "sc-efbf193a24e75f12#c012",
+            "sc-efbf193a24e75f12#c015",
+            "sc-efbf193a24e75f12#c010",
+            "sc-ab2a746e4d3deaf9#c056",
+            "sc-d49d61fc4803b680#c002"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-efbf193a24e75f12#c019",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-efbf193a24e75f12#c016",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-efbf193a24e75f12#c018",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c054",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q05",
+      "question": "When does a dispute arise for arbitration after a payment claim, and is mere failure to pay enough?",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": "2005-12-31",
+        "doc_type": null
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "sc-4c4284c9c3e39208#c010",
+        "sc-d49d61fc4803b680#c021",
+        "sc-d49d61fc4803b680#c019",
+        "sc-f779aac6b4d00d4a#c015",
+        "sc-d49d61fc4803b680#c013",
+        "sc-4c4284c9c3e39208#c009",
+        "sc-4c4284c9c3e39208#c008",
+        "sc-cda23a965265eca6#c028",
+        "sc-d49d61fc4803b680#c018",
+        "sc-71a194b827fe7b96#c033",
+        "sc-f779aac6b4d00d4a#c023",
+        "sc-4c4284c9c3e39208#c003",
+        "sc-d49d61fc4803b680#c016",
+        "sc-f779aac6b4d00d4a#c011",
+        "sc-4c4284c9c3e39208#c004",
+        "sc-f779aac6b4d00d4a#c016",
+        "sc-f779aac6b4d00d4a#c018",
+        "sc-f779aac6b4d00d4a#c022",
+        "sc-8dc1834aef48911f#c032",
+        "sc-2438a5933b0f5db1#c104"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-4c4284c9c3e39208#c010",
+              "document_id": "sc-4c4284c9c3e39208",
+              "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+              "offset_start": 8001,
+              "offset_end": 9161,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-d49d61fc4803b680#c021",
+              "document_id": "sc-d49d61fc4803b680",
+              "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+              "offset_start": 18300,
+              "offset_end": 19412,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.031024531024531024
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-d49d61fc4803b680#c019",
+              "document_id": "sc-d49d61fc4803b680",
+              "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+              "offset_start": 16415,
+              "offset_end": 17484,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.029116045245077504
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-f779aac6b4d00d4a#c015",
+              "document_id": "sc-f779aac6b4d00d4a",
+              "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+              "offset_start": 12778,
+              "offset_end": 13849,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.028371628371628373
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-d49d61fc4803b680#c013",
+              "document_id": "sc-d49d61fc4803b680",
+              "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+              "offset_start": 11004,
+              "offset_end": 12164,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.027893738140417457
+            }
+          ],
+          "all_pool_order": [
+            "sc-4c4284c9c3e39208#c010",
+            "sc-d49d61fc4803b680#c021",
+            "sc-d49d61fc4803b680#c019",
+            "sc-f779aac6b4d00d4a#c015",
+            "sc-d49d61fc4803b680#c013",
+            "sc-4c4284c9c3e39208#c009",
+            "sc-4c4284c9c3e39208#c008",
+            "sc-cda23a965265eca6#c028",
+            "sc-d49d61fc4803b680#c018",
+            "sc-71a194b827fe7b96#c033",
+            "sc-f779aac6b4d00d4a#c023",
+            "sc-4c4284c9c3e39208#c003",
+            "sc-d49d61fc4803b680#c016",
+            "sc-f779aac6b4d00d4a#c011",
+            "sc-4c4284c9c3e39208#c004",
+            "sc-f779aac6b4d00d4a#c016",
+            "sc-f779aac6b4d00d4a#c018",
+            "sc-f779aac6b4d00d4a#c022",
+            "sc-8dc1834aef48911f#c032",
+            "sc-2438a5933b0f5db1#c104"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-4c4284c9c3e39208#c010",
+                "document_id": "sc-4c4284c9c3e39208",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-d49d61fc4803b680#c021",
+                "document_id": "sc-d49d61fc4803b680",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-d49d61fc4803b680#c019",
+                "document_id": "sc-d49d61fc4803b680",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-f779aac6b4d00d4a#c015",
+                "document_id": "sc-f779aac6b4d00d4a",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-d49d61fc4803b680#c013",
+                "document_id": "sc-d49d61fc4803b680",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-4c4284c9c3e39208#c010",
+              "document_id": "sc-4c4284c9c3e39208",
+              "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+              "offset_start": 8001,
+              "offset_end": 9161,
+              "page": null,
+              "reranker_score": 0.717445,
+              "hybrid_rrf_score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-d49d61fc4803b680#c021",
+              "document_id": "sc-d49d61fc4803b680",
+              "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+              "offset_start": 18300,
+              "offset_end": 19412,
+              "page": null,
+              "reranker_score": 0.585969,
+              "hybrid_rrf_score": 0.031024531024531024
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 8,
+              "chunk_id": "sc-cda23a965265eca6#c028",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 23507,
+              "offset_end": 24612,
+              "page": null,
+              "reranker_score": 0.577309,
+              "hybrid_rrf_score": 0.02662057044079516
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-d49d61fc4803b680#c019",
+              "document_id": "sc-d49d61fc4803b680",
+              "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+              "offset_start": 16415,
+              "offset_end": 17484,
+              "page": null,
+              "reranker_score": 0.541759,
+              "hybrid_rrf_score": 0.029116045245077504
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 6,
+              "chunk_id": "sc-4c4284c9c3e39208#c009",
+              "document_id": "sc-4c4284c9c3e39208",
+              "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+              "offset_start": 7132,
+              "offset_end": 8161,
+              "page": null,
+              "reranker_score": 0.522424,
+              "hybrid_rrf_score": 0.026988636363636364
+            }
+          ],
+          "all_pool_order": [
+            "sc-4c4284c9c3e39208#c010",
+            "sc-d49d61fc4803b680#c021",
+            "sc-cda23a965265eca6#c028",
+            "sc-d49d61fc4803b680#c019",
+            "sc-4c4284c9c3e39208#c009",
+            "sc-4c4284c9c3e39208#c008",
+            "sc-d49d61fc4803b680#c018",
+            "sc-4c4284c9c3e39208#c003",
+            "sc-d49d61fc4803b680#c013",
+            "sc-f779aac6b4d00d4a#c015",
+            "sc-4c4284c9c3e39208#c004",
+            "sc-d49d61fc4803b680#c016",
+            "sc-f779aac6b4d00d4a#c023",
+            "sc-f779aac6b4d00d4a#c011",
+            "sc-f779aac6b4d00d4a#c018",
+            "sc-71a194b827fe7b96#c033",
+            "sc-f779aac6b4d00d4a#c022",
+            "sc-2438a5933b0f5db1#c104",
+            "sc-f779aac6b4d00d4a#c016",
+            "sc-8dc1834aef48911f#c032"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-4c4284c9c3e39208#c010",
+                "document_id": "sc-4c4284c9c3e39208",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-d49d61fc4803b680#c021",
+                "document_id": "sc-d49d61fc4803b680",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-cda23a965265eca6#c028",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-d49d61fc4803b680#c019",
+                "document_id": "sc-d49d61fc4803b680",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-4c4284c9c3e39208#c009",
+                "document_id": "sc-4c4284c9c3e39208",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-4c4284c9c3e39208#c010",
+              "document_id": "sc-4c4284c9c3e39208",
+              "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+              "offset_start": 8001,
+              "offset_end": 9161,
+              "page": null,
+              "reranker_score": 0.984657,
+              "hybrid_rrf_score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-d49d61fc4803b680#c021",
+              "document_id": "sc-d49d61fc4803b680",
+              "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+              "offset_start": 18300,
+              "offset_end": 19412,
+              "page": null,
+              "reranker_score": 0.903105,
+              "hybrid_rrf_score": 0.031024531024531024
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 8,
+              "chunk_id": "sc-cda23a965265eca6#c028",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 23507,
+              "offset_end": 24612,
+              "page": null,
+              "reranker_score": 0.789159,
+              "hybrid_rrf_score": 0.02662057044079516
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 9,
+              "chunk_id": "sc-d49d61fc4803b680#c018",
+              "document_id": "sc-d49d61fc4803b680",
+              "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+              "offset_start": 15511,
+              "offset_end": 16575,
+              "page": null,
+              "reranker_score": 0.690701,
+              "hybrid_rrf_score": 0.025987006496751626
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-d49d61fc4803b680#c019",
+              "document_id": "sc-d49d61fc4803b680",
+              "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+              "offset_start": 16415,
+              "offset_end": 17484,
+              "page": null,
+              "reranker_score": 0.685611,
+              "hybrid_rrf_score": 0.029116045245077504
+            }
+          ],
+          "all_pool_order": [
+            "sc-4c4284c9c3e39208#c010",
+            "sc-d49d61fc4803b680#c021",
+            "sc-cda23a965265eca6#c028",
+            "sc-d49d61fc4803b680#c018",
+            "sc-d49d61fc4803b680#c019",
+            "sc-d49d61fc4803b680#c013",
+            "sc-d49d61fc4803b680#c016",
+            "sc-f779aac6b4d00d4a#c015",
+            "sc-4c4284c9c3e39208#c009",
+            "sc-4c4284c9c3e39208#c008",
+            "sc-4c4284c9c3e39208#c003",
+            "sc-f779aac6b4d00d4a#c023",
+            "sc-4c4284c9c3e39208#c004",
+            "sc-f779aac6b4d00d4a#c018",
+            "sc-f779aac6b4d00d4a#c011",
+            "sc-f779aac6b4d00d4a#c022",
+            "sc-2438a5933b0f5db1#c104",
+            "sc-8dc1834aef48911f#c032",
+            "sc-f779aac6b4d00d4a#c016",
+            "sc-71a194b827fe7b96#c033"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-4c4284c9c3e39208#c010",
+                "document_id": "sc-4c4284c9c3e39208",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-d49d61fc4803b680#c021",
+                "document_id": "sc-d49d61fc4803b680",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-cda23a965265eca6#c028",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-d49d61fc4803b680#c018",
+                "document_id": "sc-d49d61fc4803b680",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-d49d61fc4803b680#c019",
+                "document_id": "sc-d49d61fc4803b680",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q06",
+      "question": "How does the judgment discuss refusing arbitration referral where the claims are ex facie time-barred?",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": null,
+        "doc_type": null
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "sc-abaf0e20b5b849c1#c057",
+        "sc-abaf0e20b5b849c1#c061",
+        "sc-abaf0e20b5b849c1#c005",
+        "sc-abaf0e20b5b849c1#c006",
+        "sc-abaf0e20b5b849c1#c063",
+        "sc-abaf0e20b5b849c1#c022",
+        "sc-abaf0e20b5b849c1#c043",
+        "sc-abaf0e20b5b849c1#c028",
+        "sc-2a0201a6338e4e2f#c012",
+        "sc-ab2a746e4d3deaf9#c072",
+        "sc-abaf0e20b5b849c1#c015",
+        "sc-abaf0e20b5b849c1#c017",
+        "sc-f779aac6b4d00d4a#c009",
+        "sc-abaf0e20b5b849c1#c062",
+        "sc-abaf0e20b5b849c1#c049",
+        "sc-ab2a746e4d3deaf9#c027",
+        "sc-abaf0e20b5b849c1#c056",
+        "sc-2a0201a6338e4e2f#c031",
+        "sc-2438a5933b0f5db1#c046",
+        "sc-abaf0e20b5b849c1#c008"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-abaf0e20b5b849c1#c057",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 48299,
+              "offset_end": 49381,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03252247488101534
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-abaf0e20b5b849c1#c061",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 51800,
+              "offset_end": 52777,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.030798389007344232
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-abaf0e20b5b849c1#c005",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 3549,
+              "offset_end": 4602,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.030621785881252923
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-abaf0e20b5b849c1#c006",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 4442,
+              "offset_end": 5601,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.02797339593114241
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-abaf0e20b5b849c1#c063",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 53409,
+              "offset_end": 54460,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.027972027972027972
+            }
+          ],
+          "all_pool_order": [
+            "sc-abaf0e20b5b849c1#c057",
+            "sc-abaf0e20b5b849c1#c061",
+            "sc-abaf0e20b5b849c1#c005",
+            "sc-abaf0e20b5b849c1#c006",
+            "sc-abaf0e20b5b849c1#c063",
+            "sc-abaf0e20b5b849c1#c022",
+            "sc-abaf0e20b5b849c1#c043",
+            "sc-abaf0e20b5b849c1#c028",
+            "sc-2a0201a6338e4e2f#c012",
+            "sc-ab2a746e4d3deaf9#c072",
+            "sc-abaf0e20b5b849c1#c015",
+            "sc-abaf0e20b5b849c1#c017",
+            "sc-f779aac6b4d00d4a#c009",
+            "sc-abaf0e20b5b849c1#c062",
+            "sc-abaf0e20b5b849c1#c049",
+            "sc-ab2a746e4d3deaf9#c027",
+            "sc-abaf0e20b5b849c1#c056",
+            "sc-2a0201a6338e4e2f#c031",
+            "sc-2438a5933b0f5db1#c046",
+            "sc-abaf0e20b5b849c1#c008"
+          ],
+          "passage_score": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0,
+            "matched_references": 0,
+            "total_references": 1,
+            "first_useful_rank": null,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-abaf0e20b5b849c1#c057",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-abaf0e20b5b849c1#c061",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-abaf0e20b5b849c1#c005",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-abaf0e20b5b849c1#c006",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-abaf0e20b5b849c1#c063",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-abaf0e20b5b849c1#c057",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 48299,
+              "offset_end": 49381,
+              "page": null,
+              "reranker_score": 0.862363,
+              "hybrid_rrf_score": 0.03252247488101534
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 17,
+              "chunk_id": "sc-abaf0e20b5b849c1#c056",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 47442,
+              "offset_end": 48459,
+              "page": null,
+              "reranker_score": 0.677399,
+              "hybrid_rrf_score": 0.01639344262295082
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-abaf0e20b5b849c1#c061",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 51800,
+              "offset_end": 52777,
+              "page": null,
+              "reranker_score": 0.669203,
+              "hybrid_rrf_score": 0.030798389007344232
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 8,
+              "chunk_id": "sc-abaf0e20b5b849c1#c028",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 22825,
+              "offset_end": 23810,
+              "page": null,
+              "reranker_score": 0.64842,
+              "hybrid_rrf_score": 0.024172008547008548
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-abaf0e20b5b849c1#c005",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 3549,
+              "offset_end": 4602,
+              "page": null,
+              "reranker_score": 0.606382,
+              "hybrid_rrf_score": 0.030621785881252923
+            }
+          ],
+          "all_pool_order": [
+            "sc-abaf0e20b5b849c1#c057",
+            "sc-abaf0e20b5b849c1#c056",
+            "sc-abaf0e20b5b849c1#c061",
+            "sc-abaf0e20b5b849c1#c028",
+            "sc-abaf0e20b5b849c1#c005",
+            "sc-abaf0e20b5b849c1#c006",
+            "sc-abaf0e20b5b849c1#c022",
+            "sc-abaf0e20b5b849c1#c063",
+            "sc-abaf0e20b5b849c1#c015",
+            "sc-2438a5933b0f5db1#c046",
+            "sc-abaf0e20b5b849c1#c017",
+            "sc-2a0201a6338e4e2f#c031",
+            "sc-abaf0e20b5b849c1#c062",
+            "sc-ab2a746e4d3deaf9#c027",
+            "sc-ab2a746e4d3deaf9#c072",
+            "sc-abaf0e20b5b849c1#c049",
+            "sc-abaf0e20b5b849c1#c043",
+            "sc-2a0201a6338e4e2f#c012",
+            "sc-f779aac6b4d00d4a#c009",
+            "sc-abaf0e20b5b849c1#c008"
+          ],
+          "passage_score": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0,
+            "matched_references": 0,
+            "total_references": 1,
+            "first_useful_rank": null,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-abaf0e20b5b849c1#c057",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-abaf0e20b5b849c1#c056",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-abaf0e20b5b849c1#c061",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-abaf0e20b5b849c1#c028",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-abaf0e20b5b849c1#c005",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-abaf0e20b5b849c1#c057",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 48299,
+              "offset_end": 49381,
+              "page": null,
+              "reranker_score": 0.998519,
+              "hybrid_rrf_score": 0.03252247488101534
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-abaf0e20b5b849c1#c005",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 3549,
+              "offset_end": 4602,
+              "page": null,
+              "reranker_score": 0.944176,
+              "hybrid_rrf_score": 0.030621785881252923
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-abaf0e20b5b849c1#c061",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 51800,
+              "offset_end": 52777,
+              "page": null,
+              "reranker_score": 0.933879,
+              "hybrid_rrf_score": 0.030798389007344232
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 8,
+              "chunk_id": "sc-abaf0e20b5b849c1#c028",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 22825,
+              "offset_end": 23810,
+              "page": null,
+              "reranker_score": 0.825399,
+              "hybrid_rrf_score": 0.024172008547008548
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-abaf0e20b5b849c1#c006",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 4442,
+              "offset_end": 5601,
+              "page": null,
+              "reranker_score": 0.813514,
+              "hybrid_rrf_score": 0.02797339593114241
+            }
+          ],
+          "all_pool_order": [
+            "sc-abaf0e20b5b849c1#c057",
+            "sc-abaf0e20b5b849c1#c005",
+            "sc-abaf0e20b5b849c1#c061",
+            "sc-abaf0e20b5b849c1#c028",
+            "sc-abaf0e20b5b849c1#c006",
+            "sc-2438a5933b0f5db1#c046",
+            "sc-2a0201a6338e4e2f#c031",
+            "sc-abaf0e20b5b849c1#c063",
+            "sc-abaf0e20b5b849c1#c022",
+            "sc-ab2a746e4d3deaf9#c072",
+            "sc-abaf0e20b5b849c1#c056",
+            "sc-abaf0e20b5b849c1#c015",
+            "sc-abaf0e20b5b849c1#c008",
+            "sc-abaf0e20b5b849c1#c062",
+            "sc-abaf0e20b5b849c1#c017",
+            "sc-ab2a746e4d3deaf9#c027",
+            "sc-abaf0e20b5b849c1#c043",
+            "sc-abaf0e20b5b849c1#c049",
+            "sc-f779aac6b4d00d4a#c009",
+            "sc-2a0201a6338e4e2f#c012"
+          ],
+          "passage_score": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0,
+            "matched_references": 0,
+            "total_references": 1,
+            "first_useful_rank": null,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-abaf0e20b5b849c1#c057",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-abaf0e20b5b849c1#c005",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-abaf0e20b5b849c1#c061",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-abaf0e20b5b849c1#c028",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-abaf0e20b5b849c1#c006",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q07",
+      "question": "Does impossibility under Section 56 mean only physical or literal impossibility?",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": "2005-12-31",
+        "doc_type": null
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "sc-8fcec41b4f558d04#c032",
+        "sc-8fcec41b4f558d04#c020",
+        "sc-8fcec41b4f558d04#c019",
+        "sc-8fcec41b4f558d04#c002",
+        "sc-03d72be4fab2889e#c057",
+        "sc-8fcec41b4f558d04#c021",
+        "sc-8fcec41b4f558d04#c018",
+        "sc-c99fe723734e332b#c027",
+        "sc-eca0bff456758075#c048",
+        "sc-8fcec41b4f558d04#c023",
+        "sc-8fcec41b4f558d04#c001",
+        "sc-bec88fc1a11ac879#c025",
+        "sc-03d72be4fab2889e#c068",
+        "sc-7d10951f74793108#c009",
+        "sc-eca0bff456758075#c004",
+        "sc-8fcec41b4f558d04#c031",
+        "sc-dbf4fc5fb3102d53#c091",
+        "sc-03d72be4fab2889e#c071",
+        "sc-eca0bff456758075#c060",
+        "sc-03d72be4fab2889e#c077"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-8fcec41b4f558d04#c032",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 27530,
+              "offset_end": 28674,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.032018442622950824
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-8fcec41b4f558d04#c020",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 17146,
+              "offset_end": 18076,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03200204813108039
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-8fcec41b4f558d04#c019",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 16165,
+              "offset_end": 17306,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.031009615384615385
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-8fcec41b4f558d04#c002",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 963,
+              "offset_end": 2114,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.029211087420042643
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-03d72be4fab2889e#c057",
+              "document_id": "sc-03d72be4fab2889e",
+              "title": "Anz Grindlays Bank Limited & Ors., Etc vs Directorate Of Enforcement & Ors., Etc",
+              "offset_start": 49256,
+              "offset_end": 50210,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.026984126984126985
+            }
+          ],
+          "all_pool_order": [
+            "sc-8fcec41b4f558d04#c032",
+            "sc-8fcec41b4f558d04#c020",
+            "sc-8fcec41b4f558d04#c019",
+            "sc-8fcec41b4f558d04#c002",
+            "sc-03d72be4fab2889e#c057",
+            "sc-8fcec41b4f558d04#c021",
+            "sc-8fcec41b4f558d04#c018",
+            "sc-c99fe723734e332b#c027",
+            "sc-eca0bff456758075#c048",
+            "sc-8fcec41b4f558d04#c023",
+            "sc-8fcec41b4f558d04#c001",
+            "sc-bec88fc1a11ac879#c025",
+            "sc-03d72be4fab2889e#c068",
+            "sc-7d10951f74793108#c009",
+            "sc-eca0bff456758075#c004",
+            "sc-8fcec41b4f558d04#c031",
+            "sc-dbf4fc5fb3102d53#c091",
+            "sc-03d72be4fab2889e#c071",
+            "sc-eca0bff456758075#c060",
+            "sc-03d72be4fab2889e#c077"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.5,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 2,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-8fcec41b4f558d04#c032",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-8fcec41b4f558d04#c020",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-8fcec41b4f558d04#c019",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-8fcec41b4f558d04#c002",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-03d72be4fab2889e#c057",
+                "document_id": "sc-03d72be4fab2889e",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-8fcec41b4f558d04#c032",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 27530,
+              "offset_end": 28674,
+              "page": null,
+              "reranker_score": 0.623253,
+              "hybrid_rrf_score": 0.032018442622950824
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-8fcec41b4f558d04#c019",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 16165,
+              "offset_end": 17306,
+              "page": null,
+              "reranker_score": 0.546155,
+              "hybrid_rrf_score": 0.031009615384615385
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-8fcec41b4f558d04#c020",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 17146,
+              "offset_end": 18076,
+              "page": null,
+              "reranker_score": 0.452836,
+              "hybrid_rrf_score": 0.03200204813108039
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-8fcec41b4f558d04#c002",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 963,
+              "offset_end": 2114,
+              "page": null,
+              "reranker_score": 0.390187,
+              "hybrid_rrf_score": 0.029211087420042643
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 10,
+              "chunk_id": "sc-8fcec41b4f558d04#c023",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 19430,
+              "offset_end": 20416,
+              "page": null,
+              "reranker_score": 0.360748,
+              "hybrid_rrf_score": 0.01639344262295082
+            }
+          ],
+          "all_pool_order": [
+            "sc-8fcec41b4f558d04#c032",
+            "sc-8fcec41b4f558d04#c019",
+            "sc-8fcec41b4f558d04#c020",
+            "sc-8fcec41b4f558d04#c002",
+            "sc-8fcec41b4f558d04#c023",
+            "sc-8fcec41b4f558d04#c031",
+            "sc-8fcec41b4f558d04#c001",
+            "sc-03d72be4fab2889e#c077",
+            "sc-03d72be4fab2889e#c068",
+            "sc-8fcec41b4f558d04#c018",
+            "sc-c99fe723734e332b#c027",
+            "sc-03d72be4fab2889e#c057",
+            "sc-eca0bff456758075#c048",
+            "sc-7d10951f74793108#c009",
+            "sc-8fcec41b4f558d04#c021",
+            "sc-03d72be4fab2889e#c071",
+            "sc-bec88fc1a11ac879#c025",
+            "sc-eca0bff456758075#c004",
+            "sc-dbf4fc5fb3102d53#c091",
+            "sc-eca0bff456758075#c060"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-8fcec41b4f558d04#c032",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-8fcec41b4f558d04#c019",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-8fcec41b4f558d04#c020",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-8fcec41b4f558d04#c002",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-8fcec41b4f558d04#c023",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-8fcec41b4f558d04#c032",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 27530,
+              "offset_end": 28674,
+              "page": null,
+              "reranker_score": 0.909768,
+              "hybrid_rrf_score": 0.032018442622950824
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-8fcec41b4f558d04#c019",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 16165,
+              "offset_end": 17306,
+              "page": null,
+              "reranker_score": 0.667793,
+              "hybrid_rrf_score": 0.031009615384615385
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-8fcec41b4f558d04#c020",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 17146,
+              "offset_end": 18076,
+              "page": null,
+              "reranker_score": 0.300204,
+              "hybrid_rrf_score": 0.03200204813108039
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-8fcec41b4f558d04#c002",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 963,
+              "offset_end": 2114,
+              "page": null,
+              "reranker_score": 0.180008,
+              "hybrid_rrf_score": 0.029211087420042643
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 7,
+              "chunk_id": "sc-8fcec41b4f558d04#c018",
+              "document_id": "sc-8fcec41b4f558d04",
+              "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+              "offset_start": 15347,
+              "offset_end": 16325,
+              "page": null,
+              "reranker_score": 0.047312,
+              "hybrid_rrf_score": 0.024266201685556526
+            }
+          ],
+          "all_pool_order": [
+            "sc-8fcec41b4f558d04#c032",
+            "sc-8fcec41b4f558d04#c019",
+            "sc-8fcec41b4f558d04#c020",
+            "sc-8fcec41b4f558d04#c002",
+            "sc-8fcec41b4f558d04#c018",
+            "sc-c99fe723734e332b#c027",
+            "sc-7d10951f74793108#c009",
+            "sc-8fcec41b4f558d04#c031",
+            "sc-03d72be4fab2889e#c057",
+            "sc-03d72be4fab2889e#c077",
+            "sc-8fcec41b4f558d04#c023",
+            "sc-eca0bff456758075#c004",
+            "sc-eca0bff456758075#c048",
+            "sc-bec88fc1a11ac879#c025",
+            "sc-8fcec41b4f558d04#c021",
+            "sc-8fcec41b4f558d04#c001",
+            "sc-eca0bff456758075#c060",
+            "sc-dbf4fc5fb3102d53#c091",
+            "sc-03d72be4fab2889e#c068",
+            "sc-03d72be4fab2889e#c071"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-8fcec41b4f558d04#c032",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-8fcec41b4f558d04#c019",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-8fcec41b4f558d04#c020",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-8fcec41b4f558d04#c002",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-8fcec41b4f558d04#c018",
+                "document_id": "sc-8fcec41b4f558d04",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q08",
+      "question": "What features distinguish an arbitration agreement from a different form of expert decision?",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": "2005-12-31",
+        "doc_type": null
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "sc-cda23a965265eca6#c018",
+        "sc-cda23a965265eca6#c020",
+        "sc-cda23a965265eca6#c016",
+        "sc-cda23a965265eca6#c035",
+        "sc-cda23a965265eca6#c017",
+        "sc-cda23a965265eca6#c019",
+        "sc-cda23a965265eca6#c026",
+        "sc-cda23a965265eca6#c022",
+        "sc-cda23a965265eca6#c050",
+        "sc-2438a5933b0f5db1#c004",
+        "sc-cda23a965265eca6#c021",
+        "sc-2438a5933b0f5db1#c010",
+        "sc-f779aac6b4d00d4a#c022",
+        "sc-cda23a965265eca6#c036",
+        "sc-f779aac6b4d00d4a#c023",
+        "sc-cda23a965265eca6#c024",
+        "sc-d49d61fc4803b680#c027",
+        "sc-cda23a965265eca6#c049",
+        "sc-f779aac6b4d00d4a#c024",
+        "sc-cda23a965265eca6#c014"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-cda23a965265eca6#c018",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 15228,
+              "offset_end": 16215,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-cda23a965265eca6#c020",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 16870,
+              "offset_end": 17893,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03225806451612903
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-cda23a965265eca6#c016",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 13354,
+              "offset_end": 14443,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03149801587301587
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-cda23a965265eca6#c035",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 29812,
+              "offset_end": 30842,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03036576949620428
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-cda23a965265eca6#c017",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 14283,
+              "offset_end": 15388,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.030117753623188408
+            }
+          ],
+          "all_pool_order": [
+            "sc-cda23a965265eca6#c018",
+            "sc-cda23a965265eca6#c020",
+            "sc-cda23a965265eca6#c016",
+            "sc-cda23a965265eca6#c035",
+            "sc-cda23a965265eca6#c017",
+            "sc-cda23a965265eca6#c019",
+            "sc-cda23a965265eca6#c026",
+            "sc-cda23a965265eca6#c022",
+            "sc-cda23a965265eca6#c050",
+            "sc-2438a5933b0f5db1#c004",
+            "sc-cda23a965265eca6#c021",
+            "sc-2438a5933b0f5db1#c010",
+            "sc-f779aac6b4d00d4a#c022",
+            "sc-cda23a965265eca6#c036",
+            "sc-f779aac6b4d00d4a#c023",
+            "sc-cda23a965265eca6#c024",
+            "sc-d49d61fc4803b680#c027",
+            "sc-cda23a965265eca6#c049",
+            "sc-f779aac6b4d00d4a#c024",
+            "sc-cda23a965265eca6#c014"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-cda23a965265eca6#c018",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-cda23a965265eca6#c020",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-cda23a965265eca6#c016",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-cda23a965265eca6#c035",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-cda23a965265eca6#c017",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-cda23a965265eca6#c018",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 15228,
+              "offset_end": 16215,
+              "page": null,
+              "reranker_score": 0.713221,
+              "hybrid_rrf_score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-cda23a965265eca6#c020",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 16870,
+              "offset_end": 17893,
+              "page": null,
+              "reranker_score": 0.599669,
+              "hybrid_rrf_score": 0.03225806451612903
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-cda23a965265eca6#c016",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 13354,
+              "offset_end": 14443,
+              "page": null,
+              "reranker_score": 0.492533,
+              "hybrid_rrf_score": 0.03149801587301587
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-cda23a965265eca6#c035",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 29812,
+              "offset_end": 30842,
+              "page": null,
+              "reranker_score": 0.470602,
+              "hybrid_rrf_score": 0.03036576949620428
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-cda23a965265eca6#c017",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 14283,
+              "offset_end": 15388,
+              "page": null,
+              "reranker_score": 0.46704,
+              "hybrid_rrf_score": 0.030117753623188408
+            }
+          ],
+          "all_pool_order": [
+            "sc-cda23a965265eca6#c018",
+            "sc-cda23a965265eca6#c020",
+            "sc-cda23a965265eca6#c016",
+            "sc-cda23a965265eca6#c035",
+            "sc-cda23a965265eca6#c017",
+            "sc-cda23a965265eca6#c019",
+            "sc-cda23a965265eca6#c026",
+            "sc-cda23a965265eca6#c050",
+            "sc-cda23a965265eca6#c022",
+            "sc-f779aac6b4d00d4a#c024",
+            "sc-f779aac6b4d00d4a#c022",
+            "sc-2438a5933b0f5db1#c004",
+            "sc-2438a5933b0f5db1#c010",
+            "sc-cda23a965265eca6#c021",
+            "sc-cda23a965265eca6#c036",
+            "sc-cda23a965265eca6#c024",
+            "sc-cda23a965265eca6#c049",
+            "sc-cda23a965265eca6#c014",
+            "sc-f779aac6b4d00d4a#c023",
+            "sc-d49d61fc4803b680#c027"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-cda23a965265eca6#c018",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-cda23a965265eca6#c020",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-cda23a965265eca6#c016",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-cda23a965265eca6#c035",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-cda23a965265eca6#c017",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-cda23a965265eca6#c018",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 15228,
+              "offset_end": 16215,
+              "page": null,
+              "reranker_score": 0.976952,
+              "hybrid_rrf_score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-cda23a965265eca6#c020",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 16870,
+              "offset_end": 17893,
+              "page": null,
+              "reranker_score": 0.949205,
+              "hybrid_rrf_score": 0.03225806451612903
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-cda23a965265eca6#c016",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 13354,
+              "offset_end": 14443,
+              "page": null,
+              "reranker_score": 0.83881,
+              "hybrid_rrf_score": 0.03149801587301587
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-cda23a965265eca6#c017",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 14283,
+              "offset_end": 15388,
+              "page": null,
+              "reranker_score": 0.790087,
+              "hybrid_rrf_score": 0.030117753623188408
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 6,
+              "chunk_id": "sc-cda23a965265eca6#c019",
+              "document_id": "sc-cda23a965265eca6",
+              "title": "K.K. Modi vs K.N. Modi & Ors",
+              "offset_start": 16055,
+              "offset_end": 17030,
+              "page": null,
+              "reranker_score": 0.617984,
+              "hybrid_rrf_score": 0.029083245521601686
+            }
+          ],
+          "all_pool_order": [
+            "sc-cda23a965265eca6#c018",
+            "sc-cda23a965265eca6#c020",
+            "sc-cda23a965265eca6#c016",
+            "sc-cda23a965265eca6#c017",
+            "sc-cda23a965265eca6#c019",
+            "sc-cda23a965265eca6#c035",
+            "sc-2438a5933b0f5db1#c004",
+            "sc-f779aac6b4d00d4a#c024",
+            "sc-cda23a965265eca6#c026",
+            "sc-f779aac6b4d00d4a#c022",
+            "sc-cda23a965265eca6#c050",
+            "sc-cda23a965265eca6#c036",
+            "sc-cda23a965265eca6#c022",
+            "sc-cda23a965265eca6#c049",
+            "sc-cda23a965265eca6#c021",
+            "sc-2438a5933b0f5db1#c010",
+            "sc-cda23a965265eca6#c024",
+            "sc-f779aac6b4d00d4a#c023",
+            "sc-cda23a965265eca6#c014",
+            "sc-d49d61fc4803b680#c027"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-cda23a965265eca6#c018",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-cda23a965265eca6#c020",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-cda23a965265eca6#c016",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-cda23a965265eca6#c017",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-cda23a965265eca6#c019",
+                "document_id": "sc-cda23a965265eca6",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q09",
+      "question": "In the supplied Indian Contract Act extract, what compensation does Section 74 describe when a contract names a penalty or a sum payable on breach?",
+      "filters": {
+        "court": null,
+        "date_to": null,
+        "doc_type": "statutory_extract"
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "statute-contract-extract#c017",
+        "statute-contract-extract#c003",
+        "statute-contract-extract#c014",
+        "statute-contract-extract#c013",
+        "statute-contract-extract#c015",
+        "statute-contract-extract#c009",
+        "statute-contract-extract#c016",
+        "statute-contract-extract#c018",
+        "statute-contract-extract#c006",
+        "statute-contract-extract#c010",
+        "statute-contract-extract#c011",
+        "statute-contract-extract#c002",
+        "statute-contract-extract#c004",
+        "statute-contract-extract#c001",
+        "statute-contract-extract#c005",
+        "statute-arbitration-extract#c008",
+        "statute-contract-extract#c008",
+        "statute-contract-extract#c007",
+        "statute-limitation-extract#c003",
+        "statute-limitation-extract#c004"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "statute-contract-extract#c017",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 14881,
+              "offset_end": 15940,
+              "page": 32,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.032018442622950824
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "statute-contract-extract#c003",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 1927,
+              "offset_end": 3044,
+              "page": 29,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03200204813108039
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "statute-contract-extract#c014",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 12109,
+              "offset_end": 13267,
+              "page": 31,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.031754032258064516
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "statute-contract-extract#c013",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 11176,
+              "offset_end": 12269,
+              "page": 31,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.031099324975891997
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "statute-contract-extract#c015",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 13107,
+              "offset_end": 14158,
+              "page": 31,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.03076923076923077
+            }
+          ],
+          "all_pool_order": [
+            "statute-contract-extract#c017",
+            "statute-contract-extract#c003",
+            "statute-contract-extract#c014",
+            "statute-contract-extract#c013",
+            "statute-contract-extract#c015",
+            "statute-contract-extract#c009",
+            "statute-contract-extract#c016",
+            "statute-contract-extract#c018",
+            "statute-contract-extract#c006",
+            "statute-contract-extract#c010",
+            "statute-contract-extract#c011",
+            "statute-contract-extract#c002",
+            "statute-contract-extract#c004",
+            "statute-contract-extract#c001",
+            "statute-contract-extract#c005",
+            "statute-arbitration-extract#c008",
+            "statute-contract-extract#c008",
+            "statute-contract-extract#c007",
+            "statute-limitation-extract#c003",
+            "statute-limitation-extract#c004"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.3333,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 3,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "statute-contract-extract#c017",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "statute-contract-extract#c003",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "statute-contract-extract#c014",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "statute-contract-extract#c013",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "statute-contract-extract#c015",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 3,
+              "chunk_id": "statute-contract-extract#c014",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 12109,
+              "offset_end": 13267,
+              "page": 31,
+              "reranker_score": 0.447417,
+              "hybrid_rrf_score": 0.031754032258064516
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 1,
+              "chunk_id": "statute-contract-extract#c017",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 14881,
+              "offset_end": 15940,
+              "page": 32,
+              "reranker_score": 0.43545,
+              "hybrid_rrf_score": 0.032018442622950824
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 4,
+              "chunk_id": "statute-contract-extract#c013",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 11176,
+              "offset_end": 12269,
+              "page": 31,
+              "reranker_score": 0.39771,
+              "hybrid_rrf_score": 0.031099324975891997
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 5,
+              "chunk_id": "statute-contract-extract#c015",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 13107,
+              "offset_end": 14158,
+              "page": 31,
+              "reranker_score": 0.372486,
+              "hybrid_rrf_score": 0.03076923076923077
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 2,
+              "chunk_id": "statute-contract-extract#c003",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 1927,
+              "offset_end": 3044,
+              "page": 29,
+              "reranker_score": 0.351665,
+              "hybrid_rrf_score": 0.03200204813108039
+            }
+          ],
+          "all_pool_order": [
+            "statute-contract-extract#c014",
+            "statute-contract-extract#c017",
+            "statute-contract-extract#c013",
+            "statute-contract-extract#c015",
+            "statute-contract-extract#c003",
+            "statute-contract-extract#c016",
+            "statute-contract-extract#c018",
+            "statute-contract-extract#c004",
+            "statute-contract-extract#c009",
+            "statute-contract-extract#c002",
+            "statute-contract-extract#c010",
+            "statute-contract-extract#c006",
+            "statute-contract-extract#c001",
+            "statute-contract-extract#c011",
+            "statute-contract-extract#c008",
+            "statute-contract-extract#c005",
+            "statute-limitation-extract#c003",
+            "statute-contract-extract#c007",
+            "statute-arbitration-extract#c008",
+            "statute-limitation-extract#c004"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 1,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "statute-contract-extract#c014",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "statute-contract-extract#c017",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "statute-contract-extract#c013",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "statute-contract-extract#c015",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "statute-contract-extract#c003",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "statute-contract-extract#c017",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 14881,
+              "offset_end": 15940,
+              "page": 32,
+              "reranker_score": 0.459202,
+              "hybrid_rrf_score": 0.032018442622950824
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 3,
+              "chunk_id": "statute-contract-extract#c014",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 12109,
+              "offset_end": 13267,
+              "page": 31,
+              "reranker_score": 0.286109,
+              "hybrid_rrf_score": 0.031754032258064516
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "statute-contract-extract#c003",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 1927,
+              "offset_end": 3044,
+              "page": 29,
+              "reranker_score": 0.215054,
+              "hybrid_rrf_score": 0.03200204813108039
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 5,
+              "chunk_id": "statute-contract-extract#c015",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 13107,
+              "offset_end": 14158,
+              "page": 31,
+              "reranker_score": 0.199527,
+              "hybrid_rrf_score": 0.03076923076923077
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 8,
+              "chunk_id": "statute-contract-extract#c018",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "offset_start": 15781,
+              "offset_end": 16869,
+              "page": 32,
+              "reranker_score": 0.169688,
+              "hybrid_rrf_score": 0.029030910609857977
+            }
+          ],
+          "all_pool_order": [
+            "statute-contract-extract#c017",
+            "statute-contract-extract#c014",
+            "statute-contract-extract#c003",
+            "statute-contract-extract#c015",
+            "statute-contract-extract#c018",
+            "statute-contract-extract#c013",
+            "statute-contract-extract#c016",
+            "statute-contract-extract#c009",
+            "statute-contract-extract#c010",
+            "statute-contract-extract#c011",
+            "statute-contract-extract#c006",
+            "statute-contract-extract#c004",
+            "statute-contract-extract#c002",
+            "statute-contract-extract#c001",
+            "statute-contract-extract#c005",
+            "statute-limitation-extract#c003",
+            "statute-contract-extract#c008",
+            "statute-contract-extract#c007",
+            "statute-limitation-extract#c004",
+            "statute-arbitration-extract#c008"
+          ],
+          "passage_score": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.5,
+            "matched_references": 1,
+            "total_references": 1,
+            "first_useful_rank": 2,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "statute-contract-extract#c017",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "statute-contract-extract#c014",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [
+                  0
+                ],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "statute-contract-extract#c003",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "statute-contract-extract#c015",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "statute-contract-extract#c018",
+                "document_id": "statute-contract-extract",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q10",
+      "question": "From the uploaded petition, find relevant law about a disputed full-and-final settlement, including material supporting and limiting further claims.",
+      "filters": {
+        "court": "Supreme Court of India",
+        "date_to": null,
+        "doc_type": null
+      },
+      "pool_size": 20,
+      "pool_chunk_ids": [
+        "sc-ab2a746e4d3deaf9#c072",
+        "sc-abaf0e20b5b849c1#c063",
+        "sc-ab2a746e4d3deaf9#c051",
+        "sc-ab2a746e4d3deaf9#c061",
+        "sc-d49d61fc4803b680#c022",
+        "sc-ab2a746e4d3deaf9#c059",
+        "sc-ab2a746e4d3deaf9#c052",
+        "sc-ab2a746e4d3deaf9#c060",
+        "sc-ab2a746e4d3deaf9#c036",
+        "sc-d23901aaee6e01cd#c002",
+        "sc-ab2a746e4d3deaf9#c075",
+        "sc-d49d61fc4803b680#c036",
+        "sc-abaf0e20b5b849c1#c062",
+        "sc-efbf193a24e75f12#c021",
+        "sc-efbf193a24e75f12#c011",
+        "sc-41661940a7a83d7e#c015",
+        "sc-ab2a746e4d3deaf9#c016",
+        "sc-063a67367afddce7#c007",
+        "sc-ab2a746e4d3deaf9#c013",
+        "sc-063a67367afddce7#c067"
+      ],
+      "same_pool_for_all_methods": true,
+      "methods": {
+        "hybrid_baseline": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 60209,
+              "offset_end": 61344,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.029906956136464335
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-abaf0e20b5b849c1#c063",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 53409,
+              "offset_end": 54460,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.02904040404040404
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 41644,
+              "offset_end": 42801,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.028790389395194696
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c061",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 50454,
+              "offset_end": 51556,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.02857142857142857
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 5,
+              "chunk_id": "sc-d49d61fc4803b680#c022",
+              "document_id": "sc-d49d61fc4803b680",
+              "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+              "offset_start": 19252,
+              "offset_end": 20330,
+              "page": null,
+              "reranker_score": null,
+              "hybrid_rrf_score": 0.027056277056277056
+            }
+          ],
+          "all_pool_order": [
+            "sc-ab2a746e4d3deaf9#c072",
+            "sc-abaf0e20b5b849c1#c063",
+            "sc-ab2a746e4d3deaf9#c051",
+            "sc-ab2a746e4d3deaf9#c061",
+            "sc-d49d61fc4803b680#c022",
+            "sc-ab2a746e4d3deaf9#c059",
+            "sc-ab2a746e4d3deaf9#c052",
+            "sc-ab2a746e4d3deaf9#c060",
+            "sc-ab2a746e4d3deaf9#c036",
+            "sc-d23901aaee6e01cd#c002",
+            "sc-ab2a746e4d3deaf9#c075",
+            "sc-d49d61fc4803b680#c036",
+            "sc-abaf0e20b5b849c1#c062",
+            "sc-efbf193a24e75f12#c021",
+            "sc-efbf193a24e75f12#c011",
+            "sc-41661940a7a83d7e#c015",
+            "sc-ab2a746e4d3deaf9#c016",
+            "sc-063a67367afddce7#c007",
+            "sc-ab2a746e4d3deaf9#c013",
+            "sc-063a67367afddce7#c067"
+          ],
+          "passage_score": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0,
+            "matched_references": 0,
+            "total_references": 2,
+            "first_useful_rank": null,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-abaf0e20b5b849c1#c063",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c061",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-d49d61fc4803b680#c022",
+                "document_id": "sc-d49d61fc4803b680",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "full_with_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 6,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 48833,
+              "offset_end": 49890,
+              "page": null,
+              "reranker_score": 0.362848,
+              "hybrid_rrf_score": 0.026881720430107527
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 60209,
+              "offset_end": 61344,
+              "page": null,
+              "reranker_score": 0.357019,
+              "hybrid_rrf_score": 0.029906956136464335
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 41644,
+              "offset_end": 42801,
+              "page": null,
+              "reranker_score": 0.320767,
+              "hybrid_rrf_score": 0.028790389395194696
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-abaf0e20b5b849c1#c063",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 53409,
+              "offset_end": 54460,
+              "page": null,
+              "reranker_score": 0.313829,
+              "hybrid_rrf_score": 0.02904040404040404
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 4,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c061",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 50454,
+              "offset_end": 51556,
+              "page": null,
+              "reranker_score": 0.304045,
+              "hybrid_rrf_score": 0.02857142857142857
+            }
+          ],
+          "all_pool_order": [
+            "sc-ab2a746e4d3deaf9#c059",
+            "sc-ab2a746e4d3deaf9#c072",
+            "sc-ab2a746e4d3deaf9#c051",
+            "sc-abaf0e20b5b849c1#c063",
+            "sc-ab2a746e4d3deaf9#c061",
+            "sc-d49d61fc4803b680#c022",
+            "sc-ab2a746e4d3deaf9#c052",
+            "sc-efbf193a24e75f12#c011",
+            "sc-ab2a746e4d3deaf9#c036",
+            "sc-ab2a746e4d3deaf9#c016",
+            "sc-d23901aaee6e01cd#c002",
+            "sc-ab2a746e4d3deaf9#c075",
+            "sc-d49d61fc4803b680#c036",
+            "sc-ab2a746e4d3deaf9#c060",
+            "sc-abaf0e20b5b849c1#c062",
+            "sc-ab2a746e4d3deaf9#c013",
+            "sc-41661940a7a83d7e#c015",
+            "sc-063a67367afddce7#c067",
+            "sc-efbf193a24e75f12#c021",
+            "sc-063a67367afddce7#c007"
+          ],
+          "passage_score": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0,
+            "matched_references": 0,
+            "total_references": 2,
+            "first_useful_rank": null,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-abaf0e20b5b849c1#c063",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c061",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        },
+        "no_hard_negatives": {
+          "top5_ranking": [
+            {
+              "rank": 1,
+              "original_hybrid_rank": 15,
+              "chunk_id": "sc-efbf193a24e75f12#c011",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "offset_start": 8009,
+              "offset_end": 9145,
+              "page": null,
+              "reranker_score": 0.187114,
+              "hybrid_rrf_score": 0.015873015873015872
+            },
+            {
+              "rank": 2,
+              "original_hybrid_rank": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 41644,
+              "offset_end": 42801,
+              "page": null,
+              "reranker_score": 0.142872,
+              "hybrid_rrf_score": 0.028790389395194696
+            },
+            {
+              "rank": 3,
+              "original_hybrid_rank": 2,
+              "chunk_id": "sc-abaf0e20b5b849c1#c063",
+              "document_id": "sc-abaf0e20b5b849c1",
+              "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+              "offset_start": 53409,
+              "offset_end": 54460,
+              "page": null,
+              "reranker_score": 0.109088,
+              "hybrid_rrf_score": 0.02904040404040404
+            },
+            {
+              "rank": 4,
+              "original_hybrid_rank": 6,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 48833,
+              "offset_end": 49890,
+              "page": null,
+              "reranker_score": 0.101247,
+              "hybrid_rrf_score": 0.026881720430107527
+            },
+            {
+              "rank": 5,
+              "original_hybrid_rank": 1,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "offset_start": 60209,
+              "offset_end": 61344,
+              "page": null,
+              "reranker_score": 0.093589,
+              "hybrid_rrf_score": 0.029906956136464335
+            }
+          ],
+          "all_pool_order": [
+            "sc-efbf193a24e75f12#c011",
+            "sc-ab2a746e4d3deaf9#c051",
+            "sc-abaf0e20b5b849c1#c063",
+            "sc-ab2a746e4d3deaf9#c059",
+            "sc-ab2a746e4d3deaf9#c072",
+            "sc-ab2a746e4d3deaf9#c061",
+            "sc-efbf193a24e75f12#c021",
+            "sc-d23901aaee6e01cd#c002",
+            "sc-abaf0e20b5b849c1#c062",
+            "sc-d49d61fc4803b680#c022",
+            "sc-063a67367afddce7#c007",
+            "sc-d49d61fc4803b680#c036",
+            "sc-ab2a746e4d3deaf9#c036",
+            "sc-063a67367afddce7#c067",
+            "sc-ab2a746e4d3deaf9#c075",
+            "sc-ab2a746e4d3deaf9#c052",
+            "sc-41661940a7a83d7e#c015",
+            "sc-ab2a746e4d3deaf9#c060",
+            "sc-ab2a746e4d3deaf9#c016",
+            "sc-ab2a746e4d3deaf9#c013"
+          ],
+          "passage_score": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0,
+            "matched_references": 0,
+            "total_references": 2,
+            "first_useful_rank": null,
+            "per_rank": [
+              {
+                "rank": 1,
+                "chunk_id": "sc-efbf193a24e75f12#c011",
+                "document_id": "sc-efbf193a24e75f12",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 2,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c051",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 3,
+                "chunk_id": "sc-abaf0e20b5b849c1#c063",
+                "document_id": "sc-abaf0e20b5b849c1",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 4,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              },
+              {
+                "rank": 5,
+                "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+                "document_id": "sc-ab2a746e4d3deaf9",
+                "matched_reference_indices": [],
+                "retrieval_source": "search"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "frozen_manifest": {
+    "full_with_hard_negatives": {
+      "C": 0.1,
+      "model_sha256": "c7ab4980577bf21d46e592fe8911d2b4bf3edad5d876fa2c0a178a890e3f98bc",
+      "train_rows": 64
+    },
+    "no_hard_negatives": {
+      "C": 10.0,
+      "model_sha256": "d8e57c1179c8671735cbd147cb5f0318715221886dd1f3a947d2f81144b03385",
+      "train_rows": 48
+    }
+  }
+}

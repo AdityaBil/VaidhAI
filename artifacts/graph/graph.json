@@ -1,0 +1,663 @@
+{
+  "record_count": 12,
+  "record_ids": [
+    "statute-contract-extract",
+    "statute-arbitration-extract",
+    "statute-limitation-extract",
+    "sc-796c056cd27c4167",
+    "sc-7e4e483983b04ca5",
+    "sc-2438a5933b0f5db1",
+    "sc-efbf193a24e75f12",
+    "sc-4c4284c9c3e39208",
+    "sc-abaf0e20b5b849c1",
+    "sc-8fcec41b4f558d04",
+    "sc-cda23a965265eca6",
+    "sc-ab2a746e4d3deaf9"
+  ],
+  "statute_ids": [
+    "statute-contract-extract",
+    "statute-arbitration-extract",
+    "statute-limitation-extract"
+  ],
+  "judgment_ids": [
+    "sc-796c056cd27c4167",
+    "sc-7e4e483983b04ca5",
+    "sc-2438a5933b0f5db1",
+    "sc-efbf193a24e75f12",
+    "sc-4c4284c9c3e39208",
+    "sc-abaf0e20b5b849c1",
+    "sc-8fcec41b4f558d04",
+    "sc-cda23a965265eca6",
+    "sc-ab2a746e4d3deaf9"
+  ],
+  "chosen_cases": [
+    "Q09",
+    "Q04",
+    "Q10"
+  ],
+  "nodes": [
+    {
+      "node_id": "statute-contract-extract",
+      "type": "statutory_extract",
+      "label": "Indian Contract Act, 1872 - supplied pages 29-32",
+      "court": null,
+      "decision_date": null,
+      "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+      "metadata_missing": {
+        "court": true,
+        "decision_date": true
+      }
+    },
+    {
+      "node_id": "statute-arbitration-extract",
+      "type": "statutory_extract",
+      "label": "Arbitration and Conciliation Act, 1996 - supplied pages 9-10",
+      "court": null,
+      "decision_date": null,
+      "text_sha256": "ad5d7f41a73f8c2ca7a16693eba03666e894f46cf30c5972176c7cfe9636ad95",
+      "metadata_missing": {
+        "court": true,
+        "decision_date": true
+      }
+    },
+    {
+      "node_id": "statute-limitation-extract",
+      "type": "statutory_extract",
+      "label": "Limitation Act, 1963 - supplied page 10",
+      "court": null,
+      "decision_date": null,
+      "text_sha256": "a36b17d1dd09b349999e6746654f42a2013a6b544aa7aff71df740dd1ab986f5",
+      "metadata_missing": {
+        "court": true,
+        "decision_date": true
+      }
+    },
+    {
+      "node_id": "sc-796c056cd27c4167",
+      "type": "judgment",
+      "label": "Fateh Chand vs Balkishan Das",
+      "court": "Supreme Court of India",
+      "decision_date": "1963-01-15",
+      "text_sha256": "796c056cd27c41677f10ae6eca7d4372b42e7b8464ad9c05f0cc2c7609c52da6",
+      "metadata_missing": {
+        "court": false,
+        "decision_date": false
+      }
+    },
+    {
+      "node_id": "sc-7e4e483983b04ca5",
+      "type": "judgment",
+      "label": "Maula Bux vs Union Of India",
+      "court": "Supreme Court of India",
+      "decision_date": "1969-08-19",
+      "text_sha256": "7e4e483983b04ca567c02a9ad4ec496ac991355b66f2449ad82a7098b4761bb2",
+      "metadata_missing": {
+        "court": false,
+        "decision_date": false
+      }
+    },
+    {
+      "node_id": "sc-2438a5933b0f5db1",
+      "type": "judgment",
+      "label": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+      "court": "Supreme Court of India",
+      "decision_date": "2003-04-17",
+      "text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+      "metadata_missing": {
+        "court": false,
+        "decision_date": false
+      }
+    },
+    {
+      "node_id": "sc-efbf193a24e75f12",
+      "type": "judgment",
+      "label": "R.L. Kalathia & Co vs State Of Gujarat",
+      "court": "Supreme Court of India",
+      "decision_date": "2011-01-14",
+      "text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+      "metadata_missing": {
+        "court": false,
+        "decision_date": false
+      }
+    },
+    {
+      "node_id": "sc-4c4284c9c3e39208",
+      "type": "judgment",
+      "label": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+      "court": "Supreme Court of India",
+      "decision_date": "1988-03-24",
+      "text_sha256": "4c4284c9c3e3920876d597356ca4f868a31ffe99d5ca4dc455c4f216543c0bde",
+      "metadata_missing": {
+        "court": false,
+        "decision_date": false
+      }
+    },
+    {
+      "node_id": "sc-abaf0e20b5b849c1",
+      "type": "judgment",
+      "label": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+      "court": "Supreme Court of India",
+      "decision_date": "2021-03-10",
+      "text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928",
+      "metadata_missing": {
+        "court": false,
+        "decision_date": false
+      }
+    },
+    {
+      "node_id": "sc-8fcec41b4f558d04",
+      "type": "judgment",
+      "label": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+      "court": "Supreme Court of India",
+      "decision_date": "1953-11-16",
+      "text_sha256": "8fcec41b4f558d046b0c024d50f40ebcec4804d05d8d12fbcc89e4200d8cc23a",
+      "metadata_missing": {
+        "court": false,
+        "decision_date": false
+      }
+    },
+    {
+      "node_id": "sc-cda23a965265eca6",
+      "type": "judgment",
+      "label": "K.K. Modi vs K.N. Modi & Ors",
+      "court": "Supreme Court of India",
+      "decision_date": "1998-02-04",
+      "text_sha256": "cda23a965265eca6f300aea3a26a63cedd0652886ec0638a2aaf85f25fa0b725",
+      "metadata_missing": {
+        "court": false,
+        "decision_date": false
+      }
+    },
+    {
+      "node_id": "sc-ab2a746e4d3deaf9",
+      "type": "judgment",
+      "label": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "court": "Supreme Court of India",
+      "decision_date": "2008-09-18",
+      "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+      "metadata_missing": {
+        "court": false,
+        "decision_date": false
+      }
+    },
+    {
+      "node_id": "sec-contract-72",
+      "type": "section",
+      "label": "Indian Contract Act s. 72",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "72",
+      "section_title": "Liability of person to whom money is paid, or thing delivered, by mistake or under",
+      "statute_offset_start": 1260,
+      "statute_offset_end": 2360,
+      "statute_evidence": "72. Liability of person to whom money is paid, or thing delivered, by mistake or under \ncoercion.—A person to whom money has been paid, or anything delivered, by mistake or under coercion, \nmust repay or return it. \nIllustrations \n(a)A and B jointly owe 100 rupees to C, A alone pays the amount to C, and B, not knowing this fact, pays 100 rupees over \nagain to C. C is bound to repay the amount to B. \n(b)A railway company refuses to deliver up certain goods to the consignee, except upon the payment of an illegal charge for \ncarriage. The consignee pays the sum charged in order to obtain the goods. He is entitled to recover so much of the charge as was \nillegally excessive. \nCHAPTER VI \nOF THE CONSEQUENCES OF BREACH OF CONTRACT \n73.Compensation for loss or damage caused by breach of contract.—When a contract has been \nbroken, the party who suffers by such breach is entitled to receive, from the party who has broken the \ncontract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual \ncourse of things from such breach, or which the parties knew, wh"
+    },
+    {
+      "node_id": "sec-contract-1",
+      "type": "section",
+      "label": "Indian Contract Act s. 1",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "1",
+      "section_title": "As to suits by minors under s. 70 in Presidency Small Cause Courts, see the Presidency Small Cause Courts Act, 1882",
+      "statute_offset_start": 3159,
+      "statute_offset_end": 3365,
+      "statute_evidence": " \n \n                                                          \n1. As to suits by minors under s. 70 in Presidency Small Cause Courts, see the Presidency Small Cause Courts Act, 1882  \n(15 of 1882), s. 32. \n"
+    },
+    {
+      "node_id": "sec-contract-74",
+      "type": "section",
+      "label": "Indian Contract Act s. 74",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "74",
+      "section_title": "Compensation for breach of contract where penalty stipulated for.—1[When a contract has",
+      "statute_offset_start": 11960,
+      "statute_offset_end": 13060,
+      "statute_evidence": "74. Compensation for breach of contract where penalty stipulated for.—1[When a contract has \nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the \ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, \nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who \nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may \nbe, the penalty stipulated for. \nExplanation.—A stipulation for increased interest from the date of default may be a stipulation by \nway of penalty.] \nException.—When any person enters into any bail-bond, recognizance or other instrument of the \nsame nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of \nany 3[State Government], gives any bond for the performance of any public duty or act in which the \npublic are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the \nwhole sum mentioned t"
+    },
+    {
+      "node_id": "sec-contract-80",
+      "type": "section",
+      "label": "Indian Contract Act s. 80",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "80",
+      "section_title": "[Completion of sale of goods which the seller is to put into state in which buyer is to take them.]",
+      "statute_offset_start": 16443,
+      "statute_offset_end": 16569,
+      "statute_evidence": "80. [Completion of sale of goods which the seller is to put into state in which buyer is to take them.] \nRep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-81",
+      "type": "section",
+      "label": "Indian Contract Act s. 81",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "81",
+      "section_title": "[Completion of sale of goods, when seller has to do anything thereto in order to as certain",
+      "statute_offset_start": 16569,
+      "statute_offset_end": 16695,
+      "statute_evidence": "81. [Completion of sale of goods, when seller has to do anything thereto in order to as certain \nprice.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-82",
+      "type": "section",
+      "label": "Indian Contract Act s. 82",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "82",
+      "section_title": "[Completion of sale, when goods are uncertained at date of contract.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 16695,
+      "statute_offset_end": 16790,
+      "statute_evidence": "82. [Completion of sale, when goods are uncertained at date of contract.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-83",
+      "type": "section",
+      "label": "Indian Contract Act s. 83",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "83",
+      "section_title": "[Ascertainment of goods by subsequent appropriation.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 16790,
+      "statute_offset_end": 16869,
+      "statute_evidence": "83. [Ascertainment of goods by subsequent appropriation.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-84",
+      "type": "section",
+      "label": "Indian Contract Act s. 84",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "84",
+      "section_title": "[Ascertainment of goods by seller’s selection.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 16869,
+      "statute_offset_end": 16942,
+      "statute_evidence": "84. [Ascertainment of goods by seller’s selection.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-85",
+      "type": "section",
+      "label": "Indian Contract Act s. 85",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "85",
+      "section_title": "[Transfer of ownership of moveable property, when sold together with immoveable.] Rep. by",
+      "statute_offset_start": 16942,
+      "statute_offset_end": 17055,
+      "statute_evidence": "85. [Transfer of ownership of moveable property, when sold together with immoveable.] Rep. by     \ns. 65, ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-86",
+      "type": "section",
+      "label": "Indian Contract Act s. 86",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "86",
+      "section_title": "[Buyer to bear loss after good have become his property.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 17055,
+      "statute_offset_end": 17138,
+      "statute_evidence": "86. [Buyer to bear loss after good have become his property.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-87",
+      "type": "section",
+      "label": "Indian Contract Act s. 87",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "87",
+      "section_title": "[Transfer of ownership of goods agreed to be sold while non existent.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 17138,
+      "statute_offset_end": 17234,
+      "statute_evidence": "87. [Transfer of ownership of goods agreed to be sold while non existent.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-88",
+      "type": "section",
+      "label": "Indian Contract Act s. 88",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "88",
+      "section_title": "[Contract to sell and deliver, at a future day, goods not in seller’s possession at date of",
+      "statute_offset_start": 17234,
+      "statute_offset_end": 17363,
+      "statute_evidence": "88. [Contract to sell and deliver, at a future day, goods not in seller’s possession at date of \ncontract.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-89",
+      "type": "section",
+      "label": "Indian Contract Act s. 89",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "89",
+      "section_title": "[Determination of price not fixed by contract.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 17363,
+      "statute_offset_end": 17469,
+      "statute_evidence": "89. [Determination of price not fixed by contract.] Rep. by s. 65,ibid. \n[DELIVERY.]Rep. by s. 65, ibid. \n"
+    },
+    {
+      "node_id": "sec-contract-90",
+      "type": "section",
+      "label": "Indian Contract Act s. 90",
+      "act_doc_id": "statute-contract-extract",
+      "section_number": "90",
+      "section_title": "[Delivery how made.] Rep. by s. 65,ibid.",
+      "statute_offset_start": 17469,
+      "statute_offset_end": 17515,
+      "statute_evidence": "90. [Delivery how made.] Rep. by s. 65,ibid. \n"
+    },
+    {
+      "node_id": "sec-arbitration-3",
+      "type": "section",
+      "label": "Arbitration and Conciliation Act s. 3",
+      "act_doc_id": "statute-arbitration-extract",
+      "section_number": "3",
+      "section_title": "Receipt of written communications.—(1) Unless otherwise agreed by the parties,—",
+      "statute_offset_start": 591,
+      "statute_offset_end": 1415,
+      "statute_evidence": "3. Receipt of written communications.—(1) Unless otherwise agreed by the parties,— \n(a) any written communication is deemed to have been received if it is delivered to the addressee \npersonally or at his place of business, habitual residence or mailing address, and \n(b) if none of the places referred to in clause (a) can be found after making a reasonable inquiry, a \nwritten communication is deemed to have been received if it is sent to the addressee's last known \nplace of business, habitual residence or mailing address by registered letter or by any other means \nwhich provides a record of the attempt to deliver it. \n(2) The communication is deemed to have been received on the day it is so delivered. \n(3) This section does not apply to written communications in respect of proceedings of any judicial \nauthority. \n"
+    },
+    {
+      "node_id": "sec-arbitration-4",
+      "type": "section",
+      "label": "Arbitration and Conciliation Act s. 4",
+      "act_doc_id": "statute-arbitration-extract",
+      "section_number": "4",
+      "section_title": "Waiver of right to object.—A party who knows that—",
+      "statute_offset_start": 1415,
+      "statute_offset_end": 1880,
+      "statute_evidence": "4. Waiver of right to object.—A party who knows that— \n(a) any provision of this Part from which the parties may derogate, or \n(b) any requirement under the arbitration agreement, \nhas not been complied with and yet proceeds with the arbitration without stating his objection to such \nnon-compliance without undue delay or, if a time limit is provided for stating that objection, within that \nperiod of time, shall be deemed to have waived his right to so object. \n"
+    },
+    {
+      "node_id": "sec-arbitration-5",
+      "type": "section",
+      "label": "Arbitration and Conciliation Act s. 5",
+      "act_doc_id": "statute-arbitration-extract",
+      "section_number": "5",
+      "section_title": "Extent of judicial intervention.—Notwithstanding anything contained in any other law for the",
+      "statute_offset_start": 1880,
+      "statute_offset_end": 2111,
+      "statute_evidence": "5. Extent of judicial intervention.—Notwithstanding anything contained in any other law for the \ntime being in force, in matters governed by this Part, no judicial authority shall intervene except where so \nprovided in this Part. \n"
+    },
+    {
+      "node_id": "sec-arbitration-6",
+      "type": "section",
+      "label": "Arbitration and Conciliation Act s. 6",
+      "act_doc_id": "statute-arbitration-extract",
+      "section_number": "6",
+      "section_title": "Administrative assistance.—In order to facilitate the conduct of the arbitral proceedings, the",
+      "statute_offset_start": 2111,
+      "statute_offset_end": 2393,
+      "statute_evidence": "6. Administrative assistance.—In order to facilitate the conduct of the arbitral proceedings, the \nparties, or the arbitral tribunal with the consent of the parties, may arrange for administrative assistance \nby a suitable institution or person. \nCHAPTER II \nArbitration agreement \n"
+    },
+    {
+      "node_id": "sec-arbitration-7",
+      "type": "section",
+      "label": "Arbitration and Conciliation Act s. 7",
+      "act_doc_id": "statute-arbitration-extract",
+      "section_number": "7",
+      "section_title": "Arbitration agreement.—(1) In this Part, “arbitration agreement” means an agreement by the",
+      "statute_offset_start": 2393,
+      "statute_offset_end": 3134,
+      "statute_evidence": "7. Arbitration agreement.—(1) In this Part, “arbitration agreement” means an agreement by the \nparties to submit to arbitration all or certain disputes which have arisen or which may arise between them \nin respect of a defined legal relationship, whether contractual or not. \n(2) An arbitration agreement may be in the form of an arbitration clause in a contract or in the form of \na separate agreement. \n(3) An arbitration agreement shall be in writing. \n(4) An arbitration agreement is in writing if it is contained in— \n(a) a document signed by the parties; \n(b) an exchange of letters, telex, telegrams or other means of telecommunication 1[including \ncommunication through electronic means] which provide a record of the agreement; or \n"
+    },
+    {
+      "node_id": "sec-arbitration-8",
+      "type": "section",
+      "label": "Arbitration and Conciliation Act s. 8",
+      "act_doc_id": "statute-arbitration-extract",
+      "section_number": "8",
+      "section_title": "Power to refer parties to arbitration where there is an arbitration agreement.—1[(1) A",
+      "statute_offset_start": 3587,
+      "statute_offset_end": 4687,
+      "statute_evidence": "8. Power to refer parties to arbitration where there is an arbitration agreement.—1[(1) A \njudicial authority, before which an action is brought in a matter which is the subject of an arbitration \nagreement shall, if a party to the arbitration agreement or any person claiming through or under him, so \napplies not later than the date of submitting his first statement on the substance of the dispute, then, \nnotwithstanding any judgment, decree or order of the Supreme Court or any Court, refer the parties to \narbitration unless it finds that prima facie no valid arbitration agreement exists.] \n(2) The application referred to in sub-section (1) shall not be entertained unless it is accompanied by \nthe original arbitration agreement or a duly certified copy thereof: \n2[Provided that where the original arbitration agreement or a certified copy thereof is not available \nwith the party applying for reference to arbitration under sub-section (1), and the said agreement or \ncertified copy is retained by the other party to that agreement, then, the party so applying shall file such \napplication"
+    },
+    {
+      "node_id": "sec-limitation-18",
+      "type": "section",
+      "label": "Limitation Act s. 18",
+      "act_doc_id": "statute-limitation-extract",
+      "section_number": "18",
+      "section_title": "Effect of acknowledgment in writing.—(1) Where, before the expiration of the prescribed",
+      "statute_offset_start": 1708,
+      "statute_offset_end": 2808,
+      "statute_evidence": "18. Effect of acknowledgment in writing.—(1) Where, before the expiration of the prescribed \nperiod for a suit or application in respect of any property or right, an acknowledgment of liability in \nrespect of such property or right has been made in writing signed by the party against whom such \nproperty or right is claimed, or by any person through whom he derives his title or liability, a fresh period \nof limitation shall be computed from the time when the acknowledgment was so signed. \n(2) Where the writing containing the acknowledgment is undated, oral evidence may be given of the \ntime when it was signed; but subject to the provisions of the Indian Evidence Act, 1872 (1 of 1872), oral \nevidence of its contents shall not be received. \nExplanation.—For the purposes of this section,— \n(a) an acknowledgment may be sufficient though it omits to specify the exact nature of the \nproperty or right, or avers that the time for payment, delivery, performance or enjoyment has not yet \ncome or is accompanied by a refusal to pay, deliver, perform or permit to enjoy, or is coupled with a \nclaim"
+    },
+    {
+      "node_id": "sec-limitation-19",
+      "type": "section",
+      "label": "Limitation Act s. 19",
+      "act_doc_id": "statute-limitation-extract",
+      "section_number": "19",
+      "section_title": "Effect of payment on account of debt or of interest on legacy.—Where payment on account of",
+      "statute_offset_start": 3149,
+      "statute_offset_end": 3801,
+      "statute_evidence": "19. Effect of payment on account of debt or of interest on legacy.—Where payment on account of \na debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable \nto pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be \ncomputed from the time when the payment was made: \nProvided that, save in the case of payment of interest made before the 1st day of January, 1928, an \nacknowledgment of the payment appears in the handwriting of, or in a writing signed by, the person \nmaking the payment. \nExplanation.—For the purposes of this section,— \nIndiaCode\n"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-sc-796c056cd27c4167-mentions-sec-contract-74",
+      "source": "sc-796c056cd27c4167",
+      "target": "sec-contract-74",
+      "type": "mentions_law_section",
+      "evidence": {
+        "document_id": "sc-796c056cd27c4167",
+        "text_sha256": "796c056cd27c41677f10ae6eca7d4372b42e7b8464ad9c05f0cc2c7609c52da6",
+        "offset_start": 2764,
+        "offset_end": 2968,
+        "exact_text": "Duty not to enforce the penalty clause but only to award reasonable compensation is statutorily imposed upon courts by s. 74 of the Indian Contract Act. In all cases, therefore, where there is a stipulati"
+      },
+      "note": "A citation link shows the judgment mentions the provision, not that the court agreed with it or that the law is unchanged."
+    },
+    {
+      "edge_id": "e-sec-contract-74-is-in-statute-contract-extract",
+      "source": "sec-contract-74",
+      "target": "statute-contract-extract",
+      "type": "section_in_extract",
+      "evidence": {
+        "document_id": "statute-contract-extract",
+        "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+        "offset_start": 11960,
+        "offset_end": 13060,
+        "exact_text": "74. Compensation for breach of contract where penalty stipulated for.—1[When a contract has \nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the \ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, \nwhether or not actual damage or loss is proved to have been caused thereby, to receive from the party who \nhas broken the contract reasonable compensation not exceeding the amount so named or, as the case may \nbe, the penalty stipulated for. \nExplanation.—A stipulation for increased interes"
+      },
+      "note": "Section heading and opening text are present in the supplied statutory extract."
+    },
+    {
+      "edge_id": "e-sc-7e4e483983b04ca5-mentions-sec-contract-74",
+      "source": "sc-7e4e483983b04ca5",
+      "target": "sec-contract-74",
+      "type": "mentions_law_section",
+      "evidence": {
+        "document_id": "sc-7e4e483983b04ca5",
+        "text_sha256": "7e4e483983b04ca567c02a9ad4ec496ac991355b66f2449ad82a7098b4761bb2",
+        "offset_start": 1452,
+        "offset_end": 1707,
+        "exact_text": "The High Court took the view that the forfeiture of a sum deposited by way of security for due performance of a contract, where the amount forfeited was not unreasonable s. 74 of the Contract Act had no. application and that the deposits so made could be "
+      },
+      "note": "A citation link shows the judgment mentions the provision, not that the court agreed with it or that the law is unchanged."
+    },
+    {
+      "edge_id": "e-sc-2438a5933b0f5db1-mentions-sec-contract-74",
+      "source": "sc-2438a5933b0f5db1",
+      "target": "sec-contract-74",
+      "type": "mentions_law_section",
+      "evidence": {
+        "document_id": "sc-2438a5933b0f5db1",
+        "text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+        "offset_start": 48483,
+        "offset_end": 48725,
+        "exact_text": "Dave submitted that it is settled law that for the breach of contract provisions of Section 74 of the Contract Act would be applicable and compensation / damages could be awarded only if the loss is suffered because of the breach of contract."
+      },
+      "note": "A citation link shows the judgment mentions the provision, not that the court agreed with it or that the law is unchanged."
+    },
+    {
+      "edge_id": "e-sc-abaf0e20b5b849c1-mentions-sec-arbitration-8",
+      "source": "sc-abaf0e20b5b849c1",
+      "target": "sec-arbitration-8",
+      "type": "mentions_law_section",
+      "evidence": {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928",
+        "offset_start": 36436,
+        "offset_end": 36545,
+        "exact_text": "the Commission has recommended amendments to Sections 8 and 11 of the Arbitration and Conciliation Act, 1996."
+      },
+      "note": "A citation link shows the judgment mentions the provision, not that the court agreed with it or that the law is unchanged."
+    },
+    {
+      "edge_id": "e-sec-arbitration-8-is-in-statute-arbitration-extract",
+      "source": "sec-arbitration-8",
+      "target": "statute-arbitration-extract",
+      "type": "section_in_extract",
+      "evidence": {
+        "document_id": "statute-arbitration-extract",
+        "text_sha256": "ad5d7f41a73f8c2ca7a16693eba03666e894f46cf30c5972176c7cfe9636ad95",
+        "offset_start": 3587,
+        "offset_end": 4687,
+        "exact_text": "8. Power to refer parties to arbitration where there is an arbitration agreement.—1[(1) A \njudicial authority, before which an action is brought in a matter which is the subject of an arbitration \nagreement shall, if a party to the arbitration agreement or any person claiming through or under him, so \napplies not later than the date of submitting his first statement on the substance of the dispute, then, \nnotwithstanding any judgment, decree or order of the Supreme Court or any Court, refer the parties to \narbitration unless it finds that prima facie no valid arbitration agreement exists.] \n(2"
+      },
+      "note": "Section heading and opening text are present in the supplied statutory extract."
+    },
+    {
+      "edge_id": "e-sc-cda23a965265eca6-mentions-sec-arbitration-7",
+      "source": "sc-cda23a965265eca6",
+      "target": "sec-arbitration-7",
+      "type": "mentions_law_section",
+      "evidence": {
+        "document_id": "sc-cda23a965265eca6",
+        "text_sha256": "cda23a965265eca6f300aea3a26a63cedd0652886ec0638a2aaf85f25fa0b725",
+        "offset_start": 18041,
+        "offset_end": 18132,
+        "exact_text": "(Vide Section 2 Arbitration Act 1940 and Section 7 Arbitration and Conciliation Act, 1996)."
+      },
+      "note": "A citation link shows the judgment mentions the provision, not that the court agreed with it or that the law is unchanged."
+    },
+    {
+      "edge_id": "e-sec-arbitration-7-is-in-statute-arbitration-extract",
+      "source": "sec-arbitration-7",
+      "target": "statute-arbitration-extract",
+      "type": "section_in_extract",
+      "evidence": {
+        "document_id": "statute-arbitration-extract",
+        "text_sha256": "ad5d7f41a73f8c2ca7a16693eba03666e894f46cf30c5972176c7cfe9636ad95",
+        "offset_start": 2393,
+        "offset_end": 3134,
+        "exact_text": "7. Arbitration agreement.—(1) In this Part, “arbitration agreement” means an agreement by the \nparties to submit to arbitration all or certain disputes which have arisen or which may arise between them \nin respect of a defined legal relationship, whether contractual or not. \n(2) An arbitration agreement may be in the form of an arbitration clause in a contract or in the form of \na separate agreement. \n(3) An arbitration agreement shall be in writing. \n(4) An arbitration agreement is in writing if it is contained in— \n(a) a document signed by the parties; \n(b) an exchange of letters, telex, tel"
+      },
+      "note": "Section heading and opening text are present in the supplied statutory extract."
+    },
+    {
+      "edge_id": "e-sc-7e4e483983b04ca5-cites-sc-796c056cd27c4167",
+      "source": "sc-7e4e483983b04ca5",
+      "target": "sc-796c056cd27c4167",
+      "type": "mentions_case",
+      "evidence": {
+        "document_id": "sc-7e4e483983b04ca5",
+        "text_sha256": "7e4e483983b04ca567c02a9ad4ec496ac991355b66f2449ad82a7098b4761bb2",
+        "offset_start": 2425,
+        "offset_end": 2782,
+        "exact_text": "complaining of a breach of contract, the undertaking is in the nature of a penalty and, s. 74 applied thereto. [933 E- F] Fateh Chand v. Balkishan Dass, [1964] 1 S.C.R. 515, relied on. Contrary view in Natesa Aiyar v. Appavu Padayachi,\n\n(1913) LL.R. 38 Mad. 178, Singer Manufacturing Co. v. Raja Prosad, (1909) I.L.R. 36 Cal. 960 and Manian Patter v. Madras"
+      },
+      "note": "Distinctive case-name match (manual alias list); a mention link does not mean the court agreed or that later law is unchanged."
+    },
+    {
+      "edge_id": "e-sc-2438a5933b0f5db1-cites-sc-796c056cd27c4167",
+      "source": "sc-2438a5933b0f5db1",
+      "target": "sc-796c056cd27c4167",
+      "type": "mentions_case",
+      "evidence": {
+        "document_id": "sc-2438a5933b0f5db1",
+        "text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+        "offset_start": 56364,
+        "offset_end": 56727,
+        "exact_text": "Contract Act in Sir Chunilal V. Mehta & Sons Ltd. v. The Century Spinning and Manufacturing Co. Ltd. [1962 Supp. ([3) SCR 549], Fateh Chand v. Balkishan Das] [(1964) 1 SCR 515 at 526], [Maula Bux v. Union of India] [([1969) 2 SCC 554] Union of India v. Rampur Distillery and Chemical Co. Ltd.] [([1973) 1 SCC 649] and Union of India v. Raman Iron Foundry] [(1974)"
+      },
+      "note": "Distinctive case-name match (manual alias list); a mention link does not mean the court agreed or that later law is unchanged."
+    },
+    {
+      "edge_id": "e-sc-2438a5933b0f5db1-cites-sc-7e4e483983b04ca5",
+      "source": "sc-2438a5933b0f5db1",
+      "target": "sc-7e4e483983b04ca5",
+      "type": "mentions_case",
+      "evidence": {
+        "document_id": "sc-2438a5933b0f5db1",
+        "text_sha256": "2438a5933b0f5db1019b9a648ce6ac8723b2b3ccdff50b24d3da1825efd6f0db",
+        "offset_start": 56429,
+        "offset_end": 56787,
+        "exact_text": "Spinning and Manufacturing Co. Ltd. [1962 Supp. ([3) SCR 549], Fateh Chand v. Balkishan Das] [(1964) 1 SCR 515 at 526], [Maula Bux v. Union of India] [([1969) 2 SCC 554] Union of India v. Rampur Distillery and Chemical Co. Ltd.] [([1973) 1 SCC 649] and Union of India v. Raman Iron Foundry] [(1974) 2 SCC 231]. Relevant part of Sections 73 and 74 of Contract"
+      },
+      "note": "Distinctive case-name match (manual alias list); a mention link does not mean the court agreed or that later law is unchanged."
+    },
+    {
+      "edge_id": "e-sc-efbf193a24e75f12-cites-sc-ab2a746e4d3deaf9",
+      "source": "sc-efbf193a24e75f12",
+      "target": "sc-ab2a746e4d3deaf9",
+      "type": "mentions_case",
+      "evidence": {
+        "document_id": "sc-efbf193a24e75f12",
+        "text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+        "offset_start": 13409,
+        "offset_end": 13619,
+        "exact_text": "Boghara Polyfab Private Ltd.], (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration."
+      },
+      "note": "Distinctive case-name match (manual alias list); a mention link does not mean the court agreed or that later law is unchanged."
+    },
+    {
+      "edge_id": "e-sc-abaf0e20b5b849c1-cites-sc-4c4284c9c3e39208",
+      "source": "sc-abaf0e20b5b849c1",
+      "target": "sc-4c4284c9c3e39208",
+      "type": "mentions_case",
+      "evidence": {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928",
+        "offset_start": 14400,
+        "offset_end": 14761,
+        "exact_text": "arbitrator cannot be confused with the period of limitation for making a claim. The decisions of this Court in Major (Retd.) [Inder Singh Rekhi v. DDA] [([1988) 2 SCC 338], Panchu Gopal Bose v. Board of Trustees] for [Port of Calcutta [(1993) 4 SCC 338] and Utkal Commercial Corpn. v. Central Coal Fields Ltd.] [(1999) 2 SCC 571] also make this position clear.”"
+      },
+      "note": "Distinctive case-name match (manual alias list); a mention link does not mean the court agreed or that later law is unchanged."
+    },
+    {
+      "edge_id": "e-sc-abaf0e20b5b849c1-cites-sc-ab2a746e4d3deaf9",
+      "source": "sc-abaf0e20b5b849c1",
+      "target": "sc-ab2a746e4d3deaf9",
+      "type": "mentions_case",
+      "evidence": {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928",
+        "offset_start": 28352,
+        "offset_end": 28714,
+        "exact_text": "power and on the qualifications of the arbitrator or arbitrators.” 13\n\n21. Subsequently, in National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd.,12 the Court classified the preliminary issues to be decided by the Chief Justice of India, / Chief Justice of a High Court, as the case may be, under Section 11, and those which must be decided by the arbitrator,"
+      },
+      "note": "Distinctive case-name match (manual alias list); a mention link does not mean the court agreed or that later law is unchanged."
+    }
+  ],
+  "edge_counts_by_type": {
+    "mentions_case": 6,
+    "mentions_law_section": 5,
+    "section_in_extract": 3
+  },
+  "entity_resolution": {
+    "judgment_aliases": {
+      "sc-796c056cd27c4167": [
+        "Fateh Chand"
+      ],
+      "sc-7e4e483983b04ca5": [
+        "Maula Bux"
+      ],
+      "sc-2438a5933b0f5db1": [
+        "Saw Pipes"
+      ],
+      "sc-efbf193a24e75f12": [
+        "Kalathia"
+      ],
+      "sc-4c4284c9c3e39208": [
+        "Inder Singh Rekhi"
+      ],
+      "sc-abaf0e20b5b849c1": [
+        "Nortel Networks"
+      ],
+      "sc-8fcec41b4f558d04": [
+        "Satyabrata Ghose"
+      ],
+      "sc-cda23a965265eca6": [
+        "K.K. Modi"
+      ],
+      "sc-ab2a746e4d3deaf9": [
+        "Boghara Polyfab"
+      ]
+    },
+    "rule": "Judgments link only on a distinctive party-name phrase from the manual alias list; statutes link only when an Act name and a section number occur within 170 characters.",
+    "ambiguity": "Generic names such as 'National Insurance' are not used; 'Boghara Polyfab' is used instead to avoid merging similar case names."
+  },
+  "metadata_note": "The three statutory extracts have no court or decision_date in the supplied corpus (null = unknown). They are included when no court/date filter is set, and excluded when a court or date filter requires known metadata."
+}

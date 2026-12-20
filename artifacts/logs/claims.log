@@ -1,0 +1,13 @@
+2026-12-20 13:35:55,933 | INFO | vaidh.claims | Claim checks: 8/9 correct (accuracy 0.889), counts {'supported': 2, 'unsupported': 7, 'needs_review': 0}
+2026-12-20 13:37:01,591 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 14:16:06,168 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 14:16:32,076 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 14:41:01,351 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 14:41:51,276 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 14:48:57,402 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 15:46:38,250 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 15:46:38,259 | INFO | vaidh.claims | Claim checks: 0/9 correct (accuracy 0.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 15:46:50,927 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 15:46:50,932 | INFO | vaidh.claims | Claim checks: 0/9 correct (accuracy 0.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 15:56:18,772 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 15:56:18,778 | INFO | vaidh.claims | Claim checks: 0/9 correct (accuracy 0.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}

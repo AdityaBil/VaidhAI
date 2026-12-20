@@ -1,0 +1,54 @@
+2026-12-20 13:39:02,112 | INFO | vaidh.search | Sparse BM25 index built: 6864 chunks in 1.43s
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+2026-12-20 13:39:10,849 | INFO | vaidh.search | Embedded 32/6864 passages
+2026-12-20 13:39:58,126 | INFO | vaidh.search | Embedded 672/6864 passages
+2026-12-20 13:40:45,619 | INFO | vaidh.search | Embedded 1312/6864 passages
+2026-12-20 13:41:33,717 | INFO | vaidh.search | Embedded 1952/6864 passages
+2026-12-20 13:42:21,874 | INFO | vaidh.search | Embedded 2592/6864 passages
+2026-12-20 13:43:09,625 | INFO | vaidh.search | Embedded 3232/6864 passages
+2026-12-20 13:43:56,966 | INFO | vaidh.search | Embedded 3872/6864 passages
+2026-12-20 13:44:44,949 | INFO | vaidh.search | Embedded 4512/6864 passages
+2026-12-20 13:45:32,707 | INFO | vaidh.search | Embedded 5152/6864 passages
+2026-12-20 13:46:20,479 | INFO | vaidh.search | Embedded 5792/6864 passages
+2026-12-20 13:47:08,679 | INFO | vaidh.search | Embedded 6432/6864 passages
+2026-12-20 13:47:41,150 | INFO | vaidh.search | Dense index built with sentence-transformers/all-MiniLM-L6-v2: 6864 x 384 in 514.0s
+{
+  "records": 244,
+  "words": 1000000,
+  "chunks": 6864,
+  "chunk_ids": 6864,
+  "sparse": {
+    "method": "BM25 over word tokens, k1=1.5, b=0.75",
+    "indexed_records": 244,
+    "indexed_words": 1000000,
+    "indexed_chunks": 6864,
+    "vocabulary": 24008,
+    "avg_chunk_tokens": 176.1,
+    "build_seconds": 1.43,
+    "index_file": "artifacts/index/bm25.pkl"
+  },
+  "dense": {
+    "backend": "sentence-transformers/all-MiniLM-L6-v2 (frozen, mean pooled)",
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "is_fallback": false,
+    "dimension": 384,
+    "indexed_records": 244,
+    "indexed_words": 1000000,
+    "indexed_chunks": 6864,
+    "build_seconds": 514.0,
+    "index_file": "artifacts/index/dense_embeddings.npy",
+    "embedding_rule": "mean pooled token states, L2 normalised; chunk max_length=192 tokens"
+  },
+  "hybrid": {
+    "method": "Reciprocal Rank Fusion (RRF), k=60, over sparse top-60 and dense top-60 filtered candidates",
+    "reuses_indexes": [
+      "artifacts/index/bm25.pkl",
+      "artifacts/index/dense_embeddings.npy"
+    ]
+  }
+}

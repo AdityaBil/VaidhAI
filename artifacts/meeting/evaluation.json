@@ -1,0 +1,1158 @@
+{
+  "dataset": {
+    "train_meetings": 80,
+    "train_spans": 3893,
+    "dev_meetings": 10,
+    "dev_spans": 316,
+    "public_eval_meetings": 10,
+    "public_eval_spans": 337,
+    "base_model": "prajjwal1/bert-mini",
+    "context_rule": "previous span (last 22 words) + ' [CTX] ' + target span + ' [CTX] ' + next span (first 22 words); max_length=128",
+    "loss": "cross-entropy with inverse-frequency class weights (from train split only); initial baseline uses the untrained head",
+    "model_inputs": [
+      "context text only (neighbour spans + target span); no labels, split ids, origin fields or reference outputs"
+    ]
+  },
+  "label_order": [
+    "OTHER",
+    "FACT",
+    "LEGAL_REFERENCE",
+    "LEGAL_INTERPRETATION",
+    "DOCUMENT_STATUS",
+    "ACTION_ITEM",
+    "DECISION",
+    "RECOMMENDATION",
+    "OPEN_QUESTION",
+    "RISK",
+    "SCHEDULED_EVENT",
+    "DEADLINE"
+  ],
+  "initial_baseline": {
+    "explanation": "A pretrained MiniLM-L6-H384 encoder with a newly initialised 12-label classification head. Its weights are not trained on meeting labels, so its predictions are essentially untrained/random except for any tiny head initialisation bias. It uses the same spans, context rule and label mapping.",
+    "dev": {
+      "macro_f1": 0.0492,
+      "micro_f1": 0.1108,
+      "spans": 316,
+      "per_class": [
+        {
+          "id": 0,
+          "role": "OTHER",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 21
+        },
+        {
+          "id": 1,
+          "role": "FACT",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 33
+        },
+        {
+          "id": 2,
+          "role": "LEGAL_REFERENCE",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 17
+        },
+        {
+          "id": 3,
+          "role": "LEGAL_INTERPRETATION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 17
+        },
+        {
+          "id": 4,
+          "role": "DOCUMENT_STATUS",
+          "precision": 0.2857,
+          "recall": 0.125,
+          "f1": 0.1739,
+          "reference_count": 16
+        },
+        {
+          "id": 5,
+          "role": "ACTION_ITEM",
+          "precision": 0.1667,
+          "recall": 0.0455,
+          "f1": 0.0714,
+          "reference_count": 44
+        },
+        {
+          "id": 6,
+          "role": "DECISION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 35
+        },
+        {
+          "id": 7,
+          "role": "RECOMMENDATION",
+          "precision": 0.1135,
+          "recall": 0.5833,
+          "f1": 0.19,
+          "reference_count": 36
+        },
+        {
+          "id": 8,
+          "role": "OPEN_QUESTION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 35
+        },
+        {
+          "id": 9,
+          "role": "RISK",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 21
+        },
+        {
+          "id": 10,
+          "role": "SCHEDULED_EVENT",
+          "precision": 0.0893,
+          "recall": 0.5882,
+          "f1": 0.155,
+          "reference_count": 17
+        },
+        {
+          "id": 11,
+          "role": "DEADLINE",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 24
+        }
+      ],
+      "undefined_f1_rule": "zero_division=0; F1 is 0 when precision + recall is 0"
+    },
+    "public_eval": {
+      "macro_f1": 0.0523,
+      "micro_f1": 0.1365,
+      "spans": 337,
+      "per_class": [
+        {
+          "id": 0,
+          "role": "OTHER",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 34
+        },
+        {
+          "id": 1,
+          "role": "FACT",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 41
+        },
+        {
+          "id": 2,
+          "role": "LEGAL_REFERENCE",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 16
+        },
+        {
+          "id": 3,
+          "role": "LEGAL_INTERPRETATION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 13
+        },
+        {
+          "id": 4,
+          "role": "DOCUMENT_STATUS",
+          "precision": 0.4,
+          "recall": 0.125,
+          "f1": 0.1905,
+          "reference_count": 16
+        },
+        {
+          "id": 5,
+          "role": "ACTION_ITEM",
+          "precision": 0.2,
+          "recall": 0.0172,
+          "f1": 0.0317,
+          "reference_count": 58
+        },
+        {
+          "id": 6,
+          "role": "DECISION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 37
+        },
+        {
+          "id": 7,
+          "role": "RECOMMENDATION",
+          "precision": 0.1498,
+          "recall": 0.7556,
+          "f1": 0.25,
+          "reference_count": 45
+        },
+        {
+          "id": 8,
+          "role": "OPEN_QUESTION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 24
+        },
+        {
+          "id": 9,
+          "role": "RISK",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 14
+        },
+        {
+          "id": 10,
+          "role": "SCHEDULED_EVENT",
+          "precision": 0.09,
+          "recall": 0.5625,
+          "f1": 0.1552,
+          "reference_count": 16
+        },
+        {
+          "id": 11,
+          "role": "DEADLINE",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 23
+        }
+      ],
+      "undefined_f1_rule": "zero_division=0; F1 is 0 when precision + recall is 0"
+    }
+  },
+  "fine_tuned": {
+    "tuning_only_on": "dev.jsonl (10 meetings)",
+    "selected_config": {
+      "lr": 0.0001,
+      "epochs": 4,
+      "weight_decay": 0.01,
+      "class_weight": "balanced"
+    },
+    "dev": {
+      "macro_f1": 0.7364,
+      "micro_f1": 0.7437,
+      "spans": 316,
+      "per_class": [
+        {
+          "id": 0,
+          "role": "OTHER",
+          "precision": 0.381,
+          "recall": 0.7619,
+          "f1": 0.5079,
+          "reference_count": 21
+        },
+        {
+          "id": 1,
+          "role": "FACT",
+          "precision": 0.3684,
+          "recall": 0.2121,
+          "f1": 0.2692,
+          "reference_count": 33
+        },
+        {
+          "id": 2,
+          "role": "LEGAL_REFERENCE",
+          "precision": 1.0,
+          "recall": 0.9412,
+          "f1": 0.9697,
+          "reference_count": 17
+        },
+        {
+          "id": 3,
+          "role": "LEGAL_INTERPRETATION",
+          "precision": 0.8333,
+          "recall": 0.8824,
+          "f1": 0.8571,
+          "reference_count": 17
+        },
+        {
+          "id": 4,
+          "role": "DOCUMENT_STATUS",
+          "precision": 0.7143,
+          "recall": 0.3125,
+          "f1": 0.4348,
+          "reference_count": 16
+        },
+        {
+          "id": 5,
+          "role": "ACTION_ITEM",
+          "precision": 0.8636,
+          "recall": 0.8636,
+          "f1": 0.8636,
+          "reference_count": 44
+        },
+        {
+          "id": 6,
+          "role": "DECISION",
+          "precision": 0.6857,
+          "recall": 0.6857,
+          "f1": 0.6857,
+          "reference_count": 35
+        },
+        {
+          "id": 7,
+          "role": "RECOMMENDATION",
+          "precision": 0.8529,
+          "recall": 0.8056,
+          "f1": 0.8286,
+          "reference_count": 36
+        },
+        {
+          "id": 8,
+          "role": "OPEN_QUESTION",
+          "precision": 0.8611,
+          "recall": 0.8857,
+          "f1": 0.8732,
+          "reference_count": 35
+        },
+        {
+          "id": 9,
+          "role": "RISK",
+          "precision": 0.7,
+          "recall": 0.6667,
+          "f1": 0.6829,
+          "reference_count": 21
+        },
+        {
+          "id": 10,
+          "role": "SCHEDULED_EVENT",
+          "precision": 0.8947,
+          "recall": 1.0,
+          "f1": 0.9444,
+          "reference_count": 17
+        },
+        {
+          "id": 11,
+          "role": "DEADLINE",
+          "precision": 0.8846,
+          "recall": 0.9583,
+          "f1": 0.92,
+          "reference_count": 24
+        }
+      ],
+      "undefined_f1_rule": "zero_division=0; F1 is 0 when precision + recall is 0"
+    },
+    "public_eval": {
+      "macro_f1": 0.7541,
+      "micro_f1": 0.7211,
+      "spans": 337,
+      "per_class": [
+        {
+          "id": 0,
+          "role": "OTHER",
+          "precision": 0.3962,
+          "recall": 0.6176,
+          "f1": 0.4828,
+          "reference_count": 34
+        },
+        {
+          "id": 1,
+          "role": "FACT",
+          "precision": 0.5,
+          "recall": 0.3171,
+          "f1": 0.3881,
+          "reference_count": 41
+        },
+        {
+          "id": 2,
+          "role": "LEGAL_REFERENCE",
+          "precision": 0.9412,
+          "recall": 1.0,
+          "f1": 0.9697,
+          "reference_count": 16
+        },
+        {
+          "id": 3,
+          "role": "LEGAL_INTERPRETATION",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "reference_count": 13
+        },
+        {
+          "id": 4,
+          "role": "DOCUMENT_STATUS",
+          "precision": 0.4286,
+          "recall": 0.375,
+          "f1": 0.4,
+          "reference_count": 16
+        },
+        {
+          "id": 5,
+          "role": "ACTION_ITEM",
+          "precision": 0.8276,
+          "recall": 0.8276,
+          "f1": 0.8276,
+          "reference_count": 58
+        },
+        {
+          "id": 6,
+          "role": "DECISION",
+          "precision": 0.5806,
+          "recall": 0.4865,
+          "f1": 0.5294,
+          "reference_count": 37
+        },
+        {
+          "id": 7,
+          "role": "RECOMMENDATION",
+          "precision": 0.8718,
+          "recall": 0.7556,
+          "f1": 0.8095,
+          "reference_count": 45
+        },
+        {
+          "id": 8,
+          "role": "OPEN_QUESTION",
+          "precision": 0.88,
+          "recall": 0.9167,
+          "f1": 0.898,
+          "reference_count": 24
+        },
+        {
+          "id": 9,
+          "role": "RISK",
+          "precision": 0.7778,
+          "recall": 1.0,
+          "f1": 0.875,
+          "reference_count": 14
+        },
+        {
+          "id": 10,
+          "role": "SCHEDULED_EVENT",
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.9677,
+          "reference_count": 16
+        },
+        {
+          "id": 11,
+          "role": "DEADLINE",
+          "precision": 0.8214,
+          "recall": 1.0,
+          "f1": 0.902,
+          "reference_count": 23
+        }
+      ],
+      "undefined_f1_rule": "zero_division=0; F1 is 0 when precision + recall is 0"
+    },
+    "trained_on": "train.jsonl (80 meetings, 3893 spans); public_eval and Client A meeting never used for training or tuning"
+  },
+  "tuning_log": [
+    {
+      "config": {
+        "lr": 0.0001,
+        "epochs": 4,
+        "weight_decay": 0.01,
+        "class_weight": "balanced"
+      },
+      "dev_macro_f1": 0.7364,
+      "dev_micro_f1": 0.7437,
+      "dev_per_class": [
+        {
+          "id": 0,
+          "role": "OTHER",
+          "precision": 0.381,
+          "recall": 0.7619,
+          "f1": 0.5079,
+          "reference_count": 21
+        },
+        {
+          "id": 1,
+          "role": "FACT",
+          "precision": 0.3684,
+          "recall": 0.2121,
+          "f1": 0.2692,
+          "reference_count": 33
+        },
+        {
+          "id": 2,
+          "role": "LEGAL_REFERENCE",
+          "precision": 1.0,
+          "recall": 0.9412,
+          "f1": 0.9697,
+          "reference_count": 17
+        },
+        {
+          "id": 3,
+          "role": "LEGAL_INTERPRETATION",
+          "precision": 0.8333,
+          "recall": 0.8824,
+          "f1": 0.8571,
+          "reference_count": 17
+        },
+        {
+          "id": 4,
+          "role": "DOCUMENT_STATUS",
+          "precision": 0.7143,
+          "recall": 0.3125,
+          "f1": 0.4348,
+          "reference_count": 16
+        },
+        {
+          "id": 5,
+          "role": "ACTION_ITEM",
+          "precision": 0.8636,
+          "recall": 0.8636,
+          "f1": 0.8636,
+          "reference_count": 44
+        },
+        {
+          "id": 6,
+          "role": "DECISION",
+          "precision": 0.6857,
+          "recall": 0.6857,
+          "f1": 0.6857,
+          "reference_count": 35
+        },
+        {
+          "id": 7,
+          "role": "RECOMMENDATION",
+          "precision": 0.8529,
+          "recall": 0.8056,
+          "f1": 0.8286,
+          "reference_count": 36
+        },
+        {
+          "id": 8,
+          "role": "OPEN_QUESTION",
+          "precision": 0.8611,
+          "recall": 0.8857,
+          "f1": 0.8732,
+          "reference_count": 35
+        },
+        {
+          "id": 9,
+          "role": "RISK",
+          "precision": 0.7,
+          "recall": 0.6667,
+          "f1": 0.6829,
+          "reference_count": 21
+        },
+        {
+          "id": 10,
+          "role": "SCHEDULED_EVENT",
+          "precision": 0.8947,
+          "recall": 1.0,
+          "f1": 0.9444,
+          "reference_count": 17
+        },
+        {
+          "id": 11,
+          "role": "DEADLINE",
+          "precision": 0.8846,
+          "recall": 0.9583,
+          "f1": 0.92,
+          "reference_count": 24
+        }
+      ]
+    },
+    {
+      "config": {
+        "lr": 5e-05,
+        "epochs": 3,
+        "weight_decay": 0.01,
+        "class_weight": "balanced"
+      },
+      "dev_macro_f1": 0.5667,
+      "dev_micro_f1": 0.5759,
+      "dev_per_class": [
+        {
+          "id": 0,
+          "role": "OTHER",
+          "precision": 0.2759,
+          "recall": 0.7619,
+          "f1": 0.4051,
+          "reference_count": 21
+        },
+        {
+          "id": 1,
+          "role": "FACT",
+          "precision": 0.5,
+          "recall": 0.303,
+          "f1": 0.3774,
+          "reference_count": 33
+        },
+        {
+          "id": 2,
+          "role": "LEGAL_REFERENCE",
+          "precision": 0.8333,
+          "recall": 0.8824,
+          "f1": 0.8571,
+          "reference_count": 17
+        },
+        {
+          "id": 3,
+          "role": "LEGAL_INTERPRETATION",
+          "precision": 0.75,
+          "recall": 0.7059,
+          "f1": 0.7273,
+          "reference_count": 17
+        },
+        {
+          "id": 4,
+          "role": "DOCUMENT_STATUS",
+          "precision": 0.6667,
+          "recall": 0.25,
+          "f1": 0.3636,
+          "reference_count": 16
+        },
+        {
+          "id": 5,
+          "role": "ACTION_ITEM",
+          "precision": 0.7143,
+          "recall": 0.4545,
+          "f1": 0.5556,
+          "reference_count": 44
+        },
+        {
+          "id": 6,
+          "role": "DECISION",
+          "precision": 0.7273,
+          "recall": 0.4571,
+          "f1": 0.5614,
+          "reference_count": 35
+        },
+        {
+          "id": 7,
+          "role": "RECOMMENDATION",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "reference_count": 36
+        },
+        {
+          "id": 8,
+          "role": "OPEN_QUESTION",
+          "precision": 0.5385,
+          "recall": 1.0,
+          "f1": 0.7,
+          "reference_count": 35
+        },
+        {
+          "id": 9,
+          "role": "RISK",
+          "precision": 0.5,
+          "recall": 0.7619,
+          "f1": 0.6038,
+          "reference_count": 21
+        },
+        {
+          "id": 10,
+          "role": "SCHEDULED_EVENT",
+          "precision": 0.68,
+          "recall": 1.0,
+          "f1": 0.8095,
+          "reference_count": 17
+        },
+        {
+          "id": 11,
+          "role": "DEADLINE",
+          "precision": 0.8077,
+          "recall": 0.875,
+          "f1": 0.84,
+          "reference_count": 24
+        }
+      ]
+    }
+  ],
+  "selected_training_log": [
+    {
+      "event": "batch",
+      "epoch": 1,
+      "batch": 20,
+      "avg_loss": 2.4903,
+      "lr": 4.1666666666666665e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 1,
+      "batch": 40,
+      "avg_loss": 2.454,
+      "lr": 8.333333333333333e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 1,
+      "batch": 60,
+      "avg_loss": 2.374,
+      "lr": 9.727272727272728e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 1,
+      "batch": 80,
+      "avg_loss": 2.2764,
+      "lr": 9.272727272727273e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 1,
+      "batch": 100,
+      "avg_loss": 2.1696,
+      "lr": 8.818181818181818e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 1,
+      "batch": 120,
+      "avg_loss": 2.0681,
+      "lr": 8.363636363636364e-05
+    },
+    {
+      "event": "epoch_end",
+      "epoch": 1,
+      "epoch_loss": 2.0594,
+      "elapsed_seconds": 181.1
+    },
+    {
+      "event": "batch",
+      "epoch": 2,
+      "batch": 20,
+      "avg_loss": 1.3308,
+      "lr": 7.863636363636364e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 2,
+      "batch": 40,
+      "avg_loss": 1.2767,
+      "lr": 7.40909090909091e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 2,
+      "batch": 60,
+      "avg_loss": 1.2233,
+      "lr": 6.954545454545455e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 2,
+      "batch": 80,
+      "avg_loss": 1.1741,
+      "lr": 6.500000000000001e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 2,
+      "batch": 100,
+      "avg_loss": 1.1265,
+      "lr": 6.045454545454545e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 2,
+      "batch": 120,
+      "avg_loss": 1.0879,
+      "lr": 5.5909090909090913e-05
+    },
+    {
+      "event": "epoch_end",
+      "epoch": 2,
+      "epoch_loss": 1.0823,
+      "elapsed_seconds": 359.8
+    },
+    {
+      "event": "batch",
+      "epoch": 3,
+      "batch": 20,
+      "avg_loss": 0.7276,
+      "lr": 5.090909090909091e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 3,
+      "batch": 40,
+      "avg_loss": 0.7099,
+      "lr": 4.636363636363636e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 3,
+      "batch": 60,
+      "avg_loss": 0.6868,
+      "lr": 4.181818181818182e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 3,
+      "batch": 80,
+      "avg_loss": 0.6692,
+      "lr": 3.7272727272727276e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 3,
+      "batch": 100,
+      "avg_loss": 0.6508,
+      "lr": 3.272727272727273e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 3,
+      "batch": 120,
+      "avg_loss": 0.631,
+      "lr": 2.818181818181818e-05
+    },
+    {
+      "event": "epoch_end",
+      "epoch": 3,
+      "epoch_loss": 0.6291,
+      "elapsed_seconds": 540.2
+    },
+    {
+      "event": "batch",
+      "epoch": 4,
+      "batch": 20,
+      "avg_loss": 0.4737,
+      "lr": 2.318181818181818e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 4,
+      "batch": 40,
+      "avg_loss": 0.4594,
+      "lr": 1.8636363636363638e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 4,
+      "batch": 60,
+      "avg_loss": 0.4498,
+      "lr": 1.409090909090909e-05
+    },
+    {
+      "event": "batch",
+      "epoch": 4,
+      "batch": 80,
+      "avg_loss": 0.4398,
+      "lr": 9.545454545454547e-06
+    },
+    {
+      "event": "batch",
+      "epoch": 4,
+      "batch": 100,
+      "avg_loss": 0.4262,
+      "lr": 5e-06
+    },
+    {
+      "event": "batch",
+      "epoch": 4,
+      "batch": 120,
+      "avg_loss": 0.4257,
+      "lr": 4.545454545454545e-07
+    },
+    {
+      "event": "epoch_end",
+      "epoch": 4,
+      "epoch_loss": 0.4276,
+      "elapsed_seconds": 720.1
+    }
+  ],
+  "public_eval_macro_f1_delta": 0.7018,
+  "error_count_public_eval": 94,
+  "error_examples": [
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S001",
+      "text": "This is a preparation meeting about Aster Components and invoice INV-2026-017.",
+      "gold": "OTHER",
+      "predicted": "DEADLINE",
+      "confidence": 0.8277,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S002",
+      "text": "Our purpose is to organise the file, not decide which side is telling the truth.",
+      "gold": "OTHER",
+      "predicted": "DECISION",
+      "confidence": 0.4961,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S003",
+      "text": "The petition says that only INR 80,000 was received, while the original reply says INR 480,000 was paid.",
+      "gold": "FACT",
+      "predicted": "OTHER",
+      "confidence": 0.2265,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S004",
+      "text": "Neither document includes a court finding resolving that difference.",
+      "gold": "DOCUMENT_STATUS",
+      "predicted": "DECISION",
+      "confidence": 0.3269,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S005",
+      "text": "The invoice total is INR 480,000.",
+      "gold": "FACT",
+      "predicted": "DOCUMENT_STATUS",
+      "confidence": 0.4073,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S009",
+      "text": "The original reply puts the payment on 28 March 2026.",
+      "gold": "FACT",
+      "predicted": "DEADLINE",
+      "confidence": 0.4801,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S010",
+      "text": "The corrected reply puts it on 30 March 2026.",
+      "gold": "FACT",
+      "predicted": "DEADLINE",
+      "confidence": 0.6063,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S011",
+      "text": "Those are different copies of one response, not two independent confirmations.",
+      "gold": "DOCUMENT_STATUS",
+      "predicted": "FACT",
+      "confidence": 0.5813,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S015",
+      "text": "We will clearly label the two dates as statements in the relevant copies.",
+      "gold": "ACTION_ITEM",
+      "predicted": "OTHER",
+      "confidence": 0.3943,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S016",
+      "text": "Selecting the correction does not prove that a bank transfer occurred on either date.",
+      "gold": "FACT",
+      "predicted": "RISK",
+      "confidence": 0.2727,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S023",
+      "text": "The petition says it was signed under pressure, while the reply calls it voluntary.",
+      "gold": "FACT",
+      "predicted": "DECISION",
+      "confidence": 0.562,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S025",
+      "text": "Decision: the research note must include material that helps and material that limits a further payment claim, where the supplied sources support those descriptions.",
+      "gold": "DECISION",
+      "predicted": "RISK",
+      "confidence": 0.6661,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S028",
+      "text": "Link the statements about law to the passages you actually used and mark any unanswered question.",
+      "gold": "ACTION_ITEM",
+      "predicted": "OTHER",
+      "confidence": 0.5407,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S032",
+      "text": "The note will describe the stored sources and will not claim that we have checked every later legal development.",
+      "gold": "OTHER",
+      "predicted": "RECOMMENDATION",
+      "confidence": 0.4979,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S033",
+      "text": "We also need someone to ask for a readable copy of the signed no-dues certificate.",
+      "gold": "ACTION_ITEM",
+      "predicted": "RECOMMENDATION",
+      "confidence": 0.4194,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S034",
+      "text": "I am recording this as an action, but we have not assigned a person or agreed a deadline for it.",
+      "gold": "OTHER",
+      "predicted": "DECISION",
+      "confidence": 0.6039,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S035",
+      "text": "Leave both fields unassigned in the meeting record; do not assume that the person chairing the call owns it.",
+      "gold": "OTHER",
+      "predicted": "DECISION",
+      "confidence": 0.6542,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S037",
+      "text": "That is a suggestion for discussion, not a commitment from me.",
+      "gold": "OTHER",
+      "predicted": "DOCUMENT_STATUS",
+      "confidence": 0.7913,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S039",
+      "text": "I would prefer that the record shows this uncertainty clearly.",
+      "gold": "OTHER",
+      "predicted": "RECOMMENDATION",
+      "confidence": 0.4236,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "matter-a-meeting",
+      "span_id": "S045",
+      "text": "The petition's missing payment date must remain missing unless that document itself is supplemented; the reply's date should stay in its own column.",
+      "gold": "RECOMMENDATION",
+      "predicted": "RISK",
+      "confidence": 0.3122,
+      "matter_id": "matter-a"
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S001",
+      "text": "We booked 3 p.m. tomorrow with the filing desk.",
+      "gold": "SCHEDULED_EVENT",
+      "predicted": "OTHER",
+      "confidence": 0.3454,
+      "matter_id": null
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S002",
+      "text": "Annexure C has seven pages; the index says nine.",
+      "gold": "FACT",
+      "predicted": "DECISION",
+      "confidence": 0.3609,
+      "matter_id": null
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S013",
+      "text": "Cancel tomorrow's booking.",
+      "gold": "DECISION",
+      "predicted": "OTHER",
+      "confidence": 0.4168,
+      "matter_id": null
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S014",
+      "text": "We cannot represent the bundle as complete.",
+      "gold": "DECISION",
+      "predicted": "OTHER",
+      "confidence": 0.3604,
+      "matter_id": null
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S016",
+      "text": "There is also a signature problem on the authorization.",
+      "gold": "DOCUMENT_STATUS",
+      "predicted": "FACT",
+      "confidence": 0.6495,
+      "matter_id": null
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S018",
+      "text": "The last sheet has initials but no printed name.",
+      "gold": "DOCUMENT_STATUS",
+      "predicted": "OTHER",
+      "confidence": 0.4883,
+      "matter_id": null
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S031",
+      "text": "I should reserve another slot immediately, then?",
+      "gold": "RECOMMENDATION",
+      "predicted": "ACTION_ITEM",
+      "confidence": 0.3684,
+      "matter_id": null
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S032",
+      "text": "No replacement slot until Rishi reports.",
+      "gold": "DECISION",
+      "predicted": "OTHER",
+      "confidence": 0.4223,
+      "matter_id": null
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S033",
+      "text": "The missing sheets may have been an unused cover; I am not sure.",
+      "gold": "FACT",
+      "predicted": "DOCUMENT_STATUS",
+      "confidence": 0.7906,
+      "matter_id": null
+    },
+    {
+      "meeting_id": "meeting-filing-checklist",
+      "span_id": "S037",
+      "text": "We don't need to speculate in the status note.",
+      "gold": "RECOMMENDATION",
+      "predicted": "FACT",
+      "confidence": 0.4293,
+      "matter_id": null
+    }
+  ],
+  "saved_artifacts": {
+    "initial_model": "artifacts/meeting/initial_model",
+    "fine_tuned_model": "artifacts/meeting/final_model",
+    "predictions": "artifacts/meeting/predictions_public_eval.jsonl",
+    "initial_predictions": "artifacts/meeting/predictions_public_eval_initial.jsonl",
+    "dev_predictions": "artifacts/meeting/predictions_dev.jsonl"
+  },
+  "limitations": [
+    "Synthetic meetings use recurring phrases/templates; high scores may not transfer to real transcripts.",
+    "Client A's meeting is in public_eval but is private Client A evidence; it is excluded from training and tuning.",
+    "Each span is classified with at most one neighbour on each side in a single 128-token window; long-range revision/cancellation is handled downstream in minutes rules, not by the classifier.",
+    "Initial and fine-tuned models use the same architecture, label order, spans and context rule; only the weights change."
+  ]
+}

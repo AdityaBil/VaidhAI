@@ -1,0 +1,82 @@
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+{
+  "search_method_times_uncached": {
+    "sparse": {
+      "mean_ms": 8.19,
+      "median_ms": 9.85,
+      "runs": 10
+    },
+    "dense": {
+      "mean_ms": 28.35,
+      "median_ms": 30.48,
+      "runs": 10
+    },
+    "hybrid": {
+      "mean_ms": 9.76,
+      "median_ms": 10.94,
+      "runs": 10
+    }
+  }
+}
+{
+  "changed_step": "Added a matter-scoped persisted result cache (key includes matter, question, filters, method, top_k and active document versions) plus in-memory query embedding reuse.",
+  "before": {
+    "runs": 10,
+    "cache_use": "none",
+    "latency": {
+      "mean_ms": 33.37,
+      "median_ms": 32.91,
+      "min_ms": 28.09,
+      "max_ms": 38.09
+    }
+  },
+  "after_cold_first_request": {
+    "runs": 10,
+    "cache_use": "cache miss, writes entry",
+    "latency": {
+      "mean_ms": 36.78,
+      "median_ms": 35.15,
+      "min_ms": 29.96,
+      "max_ms": 57.62
+    }
+  },
+  "after_warm_repeat_request": {
+    "runs": 10,
+    "cache_use": "10/10 warm hits",
+    "latency": {
+      "mean_ms": 10.76,
+      "median_ms": 10.76,
+      "min_ms": 9.52,
+      "max_ms": 11.88
+    }
+  },
+  "quality_check": {
+    "top5_chunk_ids_identical_before_after": 10,
+    "total_queries": 10,
+    "per_query": {
+      "Q01": true,
+      "Q02": true,
+      "Q03": true,
+      "Q04": true,
+      "Q05": true,
+      "Q06": true,
+      "Q07": true,
+      "Q08": true,
+      "Q09": true,
+      "Q10": true
+    }
+  },
+  "memory_mib": {
+    "process_rss_before_measurements": 44.9,
+    "process_rss_after_models_loaded": 420.0,
+    "process_rss_after_uncached_queries": 424.6,
+    "process_rss_after_cached_passes": 425.7,
+    "note": "RSS is the whole Python process; model weights account for most of it. Caching results changes response time, not peak model RAM."
+  },
+  "decision": "Keep the cache: identical top-5 results for 10/10 queries, repeated request time drops sharply, no extra model RAM. Cache entries are per matter and version, so switching client or selecting a different response version cannot reuse stale results."
+}

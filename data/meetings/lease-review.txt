@@ -1,0 +1,56 @@
+Synthetic meeting: reviewing a shop lease
+SYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events; not a real client meeting.
+Meeting date: 4 May 2026. Speakers: Dev (lawyer), Isha (researcher), Tara (client representative).
+
+[M01] Dev: We are reviewing a shop lease. The documents before us are the landlord's draft and the tenant's comments. The question for preparation is whether repairs are the landlord's responsibility. Today's purpose is to organise evidence and work, not to decide which person is right or make a finding about liability.
+
+[M02] Tara: I can explain how the file is arranged, but I have not personally checked every source. Please keep each document's account separate. If a date, owner or attachment is absent, the meeting record should say so instead of supplying a convenient assumption.
+
+[M03] Isha: I have the Transfer of Property Act, 1882 listed in our research note for shop lease. Which wording governs the issue in shop lease?
+
+[M04] Dev: The repair covenant may allocate responsibility differently for structural work and ordinary maintenance.
+
+[M05] Isha: The Registration Act, 1908 is another item on the reading list for shop lease; its relevance is not settled.
+
+[M06] Tara: Is the Transfer of Property Act, 1882 actually applicable to the shop lease issue?
+
+[M07] Isha: My suggestion is to use the annotated lease as the working copy while retaining the unmarked draft. I am proposing a working method, not saying that the file has already been verified. We should retain enough detail for someone reviewing an earlier note to see which document was used.
+
+[M08] Dev: Agreed: use the annotated lease as the working copy while retaining the unmarked draft. That is our working decision for this review. It does not turn an allegation into a finding. When we describe whether repairs are the landlord's responsibility, we must show who made the statement and what source is actually available.
+
+[M09] Tara: I will collect the dated inspection photographs and send the material to Dev by 7 May 2026. We need it because the photographs may show the condition before occupation. If I cannot find an item, I will report the gap rather than replace it with something I remember.
+
+[M10] Isha: The concern on shop lease is practical: the tenant could arrange work before the allocation of cost is settled.
+
+[M11] Tara: Who can confirm the underlying fixture schedule?
+
+[M12] Tara: We have not agreed a date for any external correspondence about shop lease.
+
+[M13] Dev: For shop lease, I would distinguish the terms of the operative written instrument from the description used for internal comparison when assessing legal effect.
+
+[M14] Tara: If the fixture schedule cannot be produced, we might have to proceed without a reliable basis for the repair obligations.
+
+[M15] Dev: Please record another agreed action: request the missing schedule of fixtures. We have not assigned a person and no deadline was agreed. Leave those fields empty. The person who raises a missing document is not automatically responsible for obtaining it.
+
+[M16] Dev: Our agreed decision is to examine which repair obligations are actually stated in the supplied clauses, including anything that limits the client's preferred account. Isha, please prepare that short note by 8 May 2026. Use actual passages rather than assuming that the document titles establish the answer.
+
+[M17] Isha: I accept the note assignment and its date. I will identify the sources used and state any unresolved question. My note will describe this supplied file; I will not present it as a complete investigation or a check of every later legal development.
+
+[M18] Isha: Could we meet to review the repair obligations before we speak to the client?
+
+[M19] Dev: The parties have booked a discussion about shop lease on 20 May 2026 at 4:15 p.m.
+
+[M20] Tara: I will limit my brief to the agreed issues in shop lease by 8 May 2026.
+
+[M21] Isha: I have reserved 24 May 2026 at 11 a.m. with our records team to review the fixture schedule.
+
+[M22] Tara: Could we request a further document inspection on 1 June 2026?
+
+[M23] Dev: Let us leave the external date undecided.
+
+[M24] Tara: Could we send an acceptance email today? I am raising this for discussion, not promising to do it. I have not verified all the supporting material, and I do not want a tentative suggestion to appear in the record as an agreed instruction.
+
+[M25] Dev: We are not approving that suggested step. Our decision is to keep it pending until the evidence has been reviewed. No one is authorised by this meeting to act on it. The minutes should distinguish this decision from the suggestion so they do not create an invented commitment.
+
+[M26] Isha: I will update the clause comparison after the inspection photographs arrive. This action depends on that material arriving; we have not set a calendar deadline for it. I will leave unanswered fields visible and keep the source of each earlier statement available for inspection.
+

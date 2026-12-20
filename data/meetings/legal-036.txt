@@ -1,0 +1,76 @@
+Synthetic legal meeting: Confidentiality
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 23 March 2026. Speakers: Priya (lawyer), Rhea (associate), Nandini (client representative), Mihir (paralegal).
+
+[M01] Nandini: Before we open the file, a quick background point. The drafts define confidential material differently. This is our confidentiality matter.
+
+[M02] Rhea: I have the working scope comparison in front of me. That does not settle the discrepancy in the scope comparison.
+
+[M03] Nandini: The original records may still be with another team. I have only seen the email summary.
+
+[M04] Nandini: Would it help to speak to the custodian before the next review?
+
+[M05] Rhea: I have arranged an internal records meeting for 5 April 2026 at 10 a.m. I will check the agenda and send it by 29 March 2026.
+
+[M06] Mihir: The parties have booked a discussion about confidentiality on 15 April 2026 at 3 p.m.
+
+[M07] Priya: Add a task to check the confidentiality bundle for missing pages. We have not allocated a person or a date.
+
+[M08] Mihir: I can record it as unassigned.
+
+[M09] Nandini: One caveat: the person who supplied a document may not be its author.
+
+[M10] Rhea: The parties may share material that a later interpretation treats as restricted.
+
+[M11] Nandini: Can we keep that uncertainty visible while we check the redlined undertakings?
+
+[M12] Rhea: Could we include the source of each entry in the scope comparison?
+
+[M13] Nandini: Agreed, do that.
+
+[M14] Mihir: I will add it to the working note.
+
+[M15] Rhea: What if we issue the current scope comparison as a final document?
+
+[M16] Rhea: Without the redlined undertakings, I cannot confirm the disputed point.
+
+[M17] Priya: Not yet. We are keeping the confidentiality position in draft today.
+
+[M18] Nandini: I can ask our office for the redlined undertakings. I will send the redlined undertakings by 26 March 2026.
+
+[M19] Rhea: Will you have the original or a scan?
+
+[M20] Nandini: The office has just told me the redlined undertakings is stored offsite. Change my delivery date to 4 April 2026, not 26 March 2026.
+
+[M21] Priya: Updated: Nandini will provide the redlined undertakings by 4 April 2026. Put the revised date in the confidentiality minutes.
+
+[M22] Rhea: We need to be careful not to mistake an email description for the underlying record.
+
+[M23] Rhea: What if we put together the scope comparison first? That might make the gaps visible.
+
+[M24] Priya: We need enough context to see where each value came from.
+
+[M25] Priya: Agreed. The scope comparison will be our working document.
+
+[M26] Rhea: Our research note mentions the Indian Contract Act, 1872.
+
+[M27] Nandini: That may be relevant, but my reading for now is narrower: a confidentiality restriction may differ in scope depending on which draft was adopted.
+
+[M28] Nandini: For confidentiality, I would distinguish the operative employment terms and any applicable policy from an entry in an internal register when assessing legal effect.
+
+[M29] Rhea: If the redlined undertakings cannot be produced, we might have to proceed without a reliable basis for the scope comparison.
+
+[M30] Nandini: Can Rhea own a separate chronology for confidentiality?
+
+[M31] Rhea: I am already preparing the main comparison; capacity is limited.
+
+[M32] Priya: Mihir will take the chronology instead. No due date set.
+
+[M33] Rhea: Put my name against the scope comparison; delivery by 31 March 2026.
+
+[M34] Nandini: I can read a comparison much more easily than a long email chain.
+
+[M35] Nandini: No, I have not resolved the difference in the scope comparison.
+
+[M36] Mihir: I will circulate the internal minutes on confidentiality without recording unverified conclusions as findings.
+

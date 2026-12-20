@@ -1,0 +1,18 @@
+# Vaidh local baseline — tested on Python 3.12 / Windows CPU only
+# Install: pip install -r requirements.txt
+# NOTE: install torchvision BEFORE easyocr (EasyOCR 1.7.2 needs torchvision), and keep numpy<2.
+numpy==1.26.4
+torch==2.2.0
+torchvision==0.17.0
+transformers==4.35.2
+scikit-learn==1.3.2
+scipy>=1.11
+pandas>=2.0
+streamlit==1.45.1
+pymupdf>=1.23
+Pillow>=10.0
+opencv-python-headless>=4.8
+easyocr==1.7.2
+networkx>=3.0
+psutil>=5.9
+joblib>=1.3

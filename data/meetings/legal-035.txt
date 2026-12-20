@@ -1,0 +1,58 @@
+Synthetic legal meeting: Shift roster
+FICTIONAL ASSESSMENT TRANSCRIPT — independently written synthetic dialogue; all names and events invented.
+Meeting date: 2026-03-21. Speakers: Puneet, Jaya, Rafeeq.
+
+[M01] Puneet: The roster shows Friday ending at 8 p.m.; the access log shows a swipe at 6:12.
+
+[M02] Jaya: That may be the canteen swipe rather than the exit.
+
+[M03] Rafeeq: We have similar mismatches for Tuesday and Wednesday.
+
+[M04] Rafeeq: I marked the Indian Contract Act, 1872 in the margin of the brief.
+
+[M05] Puneet: Scheduled shifts may not reflect the basis on which actual overtime is determined. I would describe that as a provisional legal view.
+
+[M06] Rafeeq: The Industrial Disputes Act, 1947 is another item on the reading list for shift roster; its relevance is not settled.
+
+[M07] Puneet: For shift roster, I would distinguish the operative employment terms and any applicable policy from an entry in an internal register when assessing legal effect.
+
+[M08] Jaya: If the raw attendance log cannot be produced, we might have to proceed without a reliable basis for the shift reconciliation.
+
+[M09] Puneet: Could we simply use scheduled shifts as the basis for overtime?
+
+[M10] Jaya: That would ignore the possibility of actual work outside the roster.
+
+[M11] Puneet: No, keep rostered hours and recorded attendance in separate columns.
+
+[M12] Rafeeq: I can export raw swipes and reconcile the three shifts by 10 April 2026.
+
+[M13] Jaya: The archive system is scheduled to be down that day.
+
+[M14] Rafeeq: The concern on shift roster is practical: using only roster hours could overlook work outside the scheduled period.
+
+[M15] Jaya: Who can confirm the underlying raw attendance log?
+
+[M16] Rafeeq: Then make it 13 April 2026 instead of the tenth; I will confirm the export then.
+
+[M17] Puneet: Record the thirteenth as the revised date.
+
+[M18] Jaya: I will ask payroll which entries were used for overtime.
+
+[M19] Rafeeq: Do you know when they will respond?
+
+[M20] Jaya: No; the query has no agreed completion date.
+
+[M21] Puneet: We have not established whether any overtime amount is wrong.
+
+[M22] Rafeeq: The custodian confirmed the original-document inspection for 2 April 2026 at 4:15 p.m.
+
+[M23] Puneet: The cutoff for the internal issue note is 28 March 2026.
+
+[M24] Jaya: What if we meet with the client on 20 April 2026 at 11 a.m.?
+
+[M25] Puneet: The proposed client appointment for shift roster has not been approved.
+
+[M26] Jaya: Can we close the employee ticket meanwhile?
+
+[M27] Puneet: Keep it open until the reconciliation is reviewed.
+

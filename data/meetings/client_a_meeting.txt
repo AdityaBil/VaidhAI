@@ -1,0 +1,27 @@
+Synthetic client A preparation meeting
+SYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events; not a real client meeting.
+Meeting date: 7 April 2026. Speakers: Nisha (lawyer), Arjun (researcher), Meera (client representative).
+
+[M01] Nisha: This is a preparation meeting about Aster Components and invoice INV-2026-017. Our purpose is to organise the file, not decide which side is telling the truth. The petition says that only INR 80,000 was received, while the original reply says INR 480,000 was paid. Neither document includes a court finding resolving that difference.
+
+[M02] Meera: The invoice total is INR 480,000. I can explain how the finance folder is organised, but I have not checked the bank records myself. Please keep the petition's account separate from the respondent's account. I do not want our meeting note to turn either assertion into a confirmed payment.
+
+[M03] Arjun: The original reply puts the payment on 28 March 2026. The corrected reply puts it on 30 March 2026. Those are different copies of one response, not two independent confirmations. I suggest keeping both files available so a person opening an older citation can still see the original wording.
+
+[M04] Nisha: Agreed. Decision: we will use the corrected reply as the current response for our working comparison and retain the original for tracing older citations. We will clearly label the two dates as statements in the relevant copies. Selecting the correction does not prove that a bank transfer occurred on either date.
+
+[M05] Meera: I will collect the bank statement entries and any payment advice relating to this invoice and send them to Nisha by 10 April 2026. If I cannot locate a payment reference, I will report that gap. I will not replace a missing bank record with the date stated in a reply.
+
+[M06] Arjun: The petition also mentions a no-dues certificate. For this meeting, that means a document saying no further amount is owed. The petition says it was signed under pressure, while the reply calls it voluntary. We need research that addresses both possibilities, rather than searching only for material that favours the client.
+
+[M07] Nisha: Decision: the research note must include material that helps and material that limits a further payment claim, where the supplied sources support those descriptions. Arjun, please prepare the short note by 11 April 2026. Link the statements about law to the passages you actually used and mark any unanswered question.
+
+[M08] Arjun: I accept that action. I will keep the note short and include the source passages, not just case names. I will distinguish what a court says from allegations or examples quoted inside a judgment. The note will describe the stored sources and will not claim that we have checked every later legal development.
+
+[M09] Nisha: We also need someone to ask for a readable copy of the signed no-dues certificate. I am recording this as an action, but we have not assigned a person or agreed a deadline for it. Leave both fields unassigned in the meeting record; do not assume that the person chairing the call owns it.
+
+[M10] Meera: Could we send a demand letter tomorrow? That is a suggestion for discussion, not a commitment from me. We have not checked the supporting bank documents, and I do not know whether the certificate copy will arrive in time. I would prefer that the record shows this uncertainty clearly.
+
+[M11] Nisha: We have not agreed to send a demand letter, and no one is authorised by this meeting to send one. Decision: keep any draft for review until the evidence gaps have been considered. Please distinguish that decision from Meera's proposal, so it does not become an invented task to dispatch a letter.
+
+[M12] Arjun: I will update the comparison table and list the remaining evidence gaps after the bank material arrives. We have not set a deadline for my table update. The petition's missing payment date must remain missing unless that document itself is supplemented; the reply's date should stay in its own column.

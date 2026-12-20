@@ -1,0 +1,46 @@
+2026-12-20 14:48:57,402 | INFO | vaidh.claims | Claim checks: 9/9 correct (accuracy 1.000), counts {'supported': 3, 'unsupported': 6, 'needs_review': 0}
+2026-12-20 14:48:57,416 | INFO | vaidh.matter_access | Matter matter-a: matter-a-response active version set to v1
+2026-12-20 14:48:57,418 | INFO | vaidh.matter_access | Matter matter-a: matter-a-response active version set to v2
+2026-12-20 14:48:57,419 | INFO | vaidh.matter_access | Matter matter-a: matter-a-response active version set to v1
+2026-12-20 14:48:57,653 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
+2026-12-20 14:48:57,655 | INFO | vaidh.scenarios | Scenario checks: 5/5 passed
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+{
+  "claims_accuracy": 1.0,
+  "claims_counts": {
+    "supported": 3,
+    "unsupported": 6,
+    "needs_review": 0
+  },
+  "review_example_values_match": true,
+  "review_example_offsets_match": true,
+  "scenarios_passed": "5/5",
+  "client_a_span_count": 45,
+  "client_a_meeting_role_counts": {
+    "DEADLINE": 5,
+    "DECISION": 8,
+    "OTHER": 8,
+    "DOCUMENT_STATUS": 4,
+    "RECOMMENDATION": 7,
+    "FACT": 2,
+    "RISK": 3,
+    "ACTION_ITEM": 8
+  },
+  "q10_graph": {
+    "added": 2,
+    "answer_status": "answered"
+  },
+  "insufficient_example_status": "insufficient_evidence",
+  "graph_eval_summary": {
+    "cases": 3,
+    "graph_off_recall_at_5": 0.6667,
+    "graph_on_recall_at_5": 0.6667,
+    "graph_off_mrr_at_5": 0.4444,
+    "graph_on_mrr_at_5": 0.4444
+  }
+}

@@ -1,0 +1,48 @@
+Synthetic legal meeting: Approval policy
+FICTIONAL ASSESSMENT TRANSCRIPT — independently written synthetic dialogue; all names and events invented.
+Meeting date: 2026-04-28. Speakers: Shalini, Faisal, Apeksha.
+
+[M01] Shalini: We found a purchase order above the old manager approval ceiling.
+
+[M02] Faisal: But the newer matrix allows that amount.
+
+[M03] Apeksha: Could we meet to review the effective policy comparison before we speak to the client?
+
+[M04] Shalini: Yes, I have booked our internal follow-up for 11 May 2026, 2 p.m.
+
+[M05] Faisal: I will prepare the internal brief on the approval policy issues alone by 1 May 2026.
+
+[M06] Shalini: When was the new matrix effective?
+
+[M07] Apeksha: The PDF file was created later than the purchase, but that may be an export date.
+
+[M08] Apeksha: The concern on approval policy is practical: the purchase could be evaluated against a threshold that was not yet operative.
+
+[M09] Faisal: Who can confirm the underlying approval matrices?
+
+[M10] Faisal: Could we conclude the purchase complied with the later threshold?
+
+[M11] Shalini: No compliance conclusion yet. Determine the effective policy first.
+
+[M12] Apeksha: I will request formally approved versions and effective dates by 15 May 2026.
+
+[M13] Faisal: The announcement email might have a separate commencement date.
+
+[M14] Apeksha: I'll include the policy announcement in that request.
+
+[M15] Shalini: Who can compare the purchase timestamps?
+
+[M16] Faisal: I can; after we have the effective dates, I'll compare the request and approval timestamps.
+
+[M17] Shalini: The comparison deadline depends on when the records arrive; no fixed date.
+
+[M18] Faisal: The authority named in the brief is the Companies Act, 2013. Is the record sufficient to reach a view?
+
+[M19] Shalini: The applicable approval limit may depend on when the relevant authority took effect.
+
+[M20] Apeksha: Should I mark the exception closed in the tracker?
+
+[M21] Shalini: Leave it pending.
+
+[M22] Faisal: The current tracker status is open, not non-compliant.
+

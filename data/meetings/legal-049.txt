@@ -1,0 +1,62 @@
+Synthetic legal meeting: Conflict disclosure
+FICTIONAL ASSESSMENT TRANSCRIPT — independently written synthetic dialogue; all names and events invented.
+Meeting date: 2026-04-18. Speakers: Lavanya, Yusuf, Trisha.
+
+[M01] Lavanya: The declaration says the adviser knows a director of a supplier, but doesn't say which.
+
+[M02] Yusuf: The adviser worked on two unrelated transactions last month.
+
+[M03] Lavanya: We need to avoid assuming the relationship affects both.
+
+[M04] Lavanya: Without reaching a conclusion on liability, my reading is this: a relationship disclosure alone may not determine whether a particular transaction is affected.
+
+[M05] Yusuf: Our brief has a reference to Section 188 of the Companies Act, 2013; its applicability still needs checking.
+
+[M06] Trisha: The Information Technology Act, 2000 is another item on the reading list for conflict disclosure; its relevance is not settled.
+
+[M07] Yusuf: Is the Companies Act, 2013 actually applicable to the conflict disclosure issue?
+
+[M08] Trisha: Could we clear the adviser for the current transaction based on the declaration alone?
+
+[M09] Lavanya: Not yet; keep the adviser out of the transaction review until details are provided.
+
+[M10] Yusuf: Does that mean the adviser has been found to have a conflict?
+
+[M11] Lavanya: No. We have not established that.
+
+[M12] Trisha: I will send a request for the supplier name and transaction details by 4 May 2026.
+
+[M13] Yusuf: The adviser may have access to the diligence folder already.
+
+[M14] Lavanya: Yusuf, check whether access is active and report back on 5 May 2026.
+
+[M15] Yusuf: I'll verify the actual permissions, not the invitation email.
+
+[M16] Trisha: The concern on conflict disclosure is practical: the adviser could gain access to restricted diligence information before the relationship is clarified.
+
+[M17] Yusuf: Who can confirm the underlying signed disclosure?
+
+[M18] Yusuf: We have not agreed a date for any external correspondence about conflict disclosure.
+
+[M19] Yusuf: Could we include the source of each entry in the affected matter list?
+
+[M20] Lavanya: Yes, we will use that approach for conflict disclosure.
+
+[M21] Trisha: I will revise the affected matter list accordingly.
+
+[M22] Trisha: Should we announce the conflict to the whole project team?
+
+[M23] Lavanya: No announcement. Restrict the working note to the review group.
+
+[M24] Yusuf: The declaration needs to be retained in the record with its current wording.
+
+[M25] Yusuf: Can I have a meeting date for reviewing affected matter list?
+
+[M26] Trisha: The records team confirmed the internal review for 1 May 2026 at 2 p.m.
+
+[M27] Lavanya: Please finish the conflict disclosure issue list by 21 April 2026.
+
+[M28] Trisha: I have reserved 8 May 2026 at 11 a.m. with our records team to review the signed disclosure.
+
+[M29] Lavanya: Yes, without adding a conclusion about the relationship.
+

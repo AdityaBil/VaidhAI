@@ -1,0 +1,68 @@
+Synthetic meeting: organising a delivery dispute
+FICTIONAL ASSESSMENT TRANSCRIPT — independently written synthetic dialogue; all names and events invented.
+Meeting date: 2026-07-13. Speakers: Mohan, Saira, Deepa.
+
+[M01] Mohan: The invoice is for 60 valves; the site engineer signed for 54.
+
+[M02] Saira: The supplier says the other six arrived on a separate truck.
+
+[M03] Deepa: The citation on my reading sheet for valve supply dispute is Section 73 of the Indian Contract Act, 1872.
+
+[M04] Mohan: The signed delivery count may not establish whether the separate shipment was received. I would describe that as a provisional legal view.
+
+[M05] Mohan: For valve supply dispute, I would distinguish the wording of the obligation and any agreed variation from the conduct recorded in the correspondence when assessing legal effect.
+
+[M06] Saira: If the truck records cannot be produced, we might have to proceed without a reliable basis for the shortage calculation.
+
+[M07] Saira: Which provision, if any, would make the Sale of Goods Act, 1930 material to valve supply dispute?
+
+[M08] Mohan: Do we have the second truck number?
+
+[M09] Deepa: The WhatsApp message has a photograph of a vehicle, no plate visible.
+
+[M10] Deepa: The concern on valve supply dispute is practical: the shortage and the damaged stock could be included in the same credit request.
+
+[M11] Saira: Who can confirm the underlying truck records?
+
+[M12] Saira: Could we include the source of each entry in the shortage calculation?
+
+[M13] Mohan: Include the sources in the shortage calculation, please.
+
+[M14] Deepa: I will revise the shortage calculation accordingly.
+
+[M15] Saira: We could request replacement stock today to avoid delaying installation.
+
+[M16] Deepa: That would imply we had confirmed a shortage. The second vehicle still needs checking.
+
+[M17] Mohan: Leave replacement out of today's communication; investigate the truck records first.
+
+[M18] Saira: I can go through the depot entry logs on 12 October 2026.
+
+[M19] Deepa: Including the evening shift?
+
+[M20] Saira: Yes, the morning and evening entries for the date on the invoice.
+
+[M21] Mohan: What about the damaged valves already sent back?
+
+[M22] Deepa: The person who booked the return needs to locate the return receipt. I don't know who that was.
+
+[M23] Mohan: No deadline has been discussed for that receipt.
+
+[M24] Saira: Can I have a meeting date for reviewing shortage calculation?
+
+[M25] Deepa: The records team confirmed the internal review for 26 July 2026 at 4:15 p.m.
+
+[M26] Mohan: Please finish the valve supply dispute issue list by 17 July 2026.
+
+[M27] Deepa: The custodian confirmed the original-document inspection for 2 August 2026 at 3 p.m.
+
+[M28] Saira: I suggest keeping 9 August 2026 as a possible date for an external meeting.
+
+[M29] Mohan: Keep the date for that external valve supply dispute meeting open.
+
+[M30] Saira: Should we add the damaged valves to the shortage figure?
+
+[M31] Mohan: No, two distinct issues. Keep the shortage calculation separate from damaged stock.
+
+[M32] Deepa: I'll note the two figures separately.
+

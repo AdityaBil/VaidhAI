@@ -1,0 +1,72 @@
+Synthetic legal meeting: Conveyor installation
+FICTIONAL ASSESSMENT TRANSCRIPT — independently written synthetic dialogue; all names and events invented.
+Meeting date: 2026-02-01. Speakers: Neel, Gauri, Ankur, Megha.
+
+[M01] Neel: The commissioning email says all fourteen sensors are operational.
+
+[M02] Gauri: I was on the floor. The last two racks had blank panels.
+
+[M03] Gauri: The citation on my reading sheet for conveyor installation is Kailash Nath Associates v. Delhi Development Authority, (2015) 4 SCC 136. Is the record sufficient to reach a view?
+
+[M04] Neel: An acceptance certificate with a reservation may leave the commissioning obligation open.
+
+[M05] Megha: The Sale of Goods Act, 1930 is another item on the reading list for conveyor installation; its relevance is not settled.
+
+[M06] Neel: For conveyor installation, I would distinguish the wording of the obligation and any agreed variation from the conduct recorded in the correspondence when assessing legal effect.
+
+[M07] Gauri: If the signed acceptance sheet cannot be produced, we might have to proceed without a reliable basis for the installation milestones.
+
+[M08] Gauri: Is the Indian Contract Act, 1872 actually applicable to the conveyor installation issue?
+
+[M09] Neel: Did the installer say they would come back?
+
+[M10] Gauri: He said he was waiting for connectors. It was not in writing.
+
+[M11] Ankur: Can we sign the acceptance certificate with a handwritten reservation?
+
+[M12] Neel: The certificate uses a checkbox for complete installation; a reservation may be overlooked.
+
+[M13] Megha: The contract annexure has a separate site acceptance sheet.
+
+[M14] Neel: Use the acceptance sheet to establish the exceptions, not the completion checkbox.
+
+[M15] Gauri: I'll arrange an inspection with the site engineer on 10 February 2026.
+
+[M16] Ankur: Morning or afternoon?
+
+[M17] Gauri: We haven't set a time.
+
+[M18] Neel: I'll draft a reserved acceptance note after the inspection report is available.
+
+[M19] Neel: Before anyone acts on the installation milestones, bear this in mind: Signing a complete-installation form could obscure the uninstalled sensors.
+
+[M20] Megha: I will record that potential consequence in the internal conveyor installation note.
+
+[M21] Gauri: We have not agreed a date for any external correspondence about conveyor installation.
+
+[M22] Gauri: Could we include the source of each entry in the installation milestones?
+
+[M23] Neel: Yes, make that change to the installation milestones.
+
+[M24] Megha: I will put that source information into the conveyor installation note.
+
+[M25] Megha: Would it be easier to release the retainer before the engineer arrives?
+
+[M26] Neel: No decision to release payment. The invoice status stays disputed.
+
+[M27] Gauri: I can give you serial numbers from the rack labels, if the engineer can photograph them.
+
+[M28] Ankur: Don't describe the missing sensors as defective; they're not installed.
+
+[M29] Megha: The client confirmed the consultation on conveyor installation for 9 February 2026 at 2 p.m.
+
+[M30] Neel: The cutoff for the internal issue note is 4 February 2026.
+
+[M31] Megha: The file custodian confirmed an internal document inspection for conveyor installation on 26 February 2026 at 10 a.m.
+
+[M32] Gauri: Could we request a further document inspection on 2 March 2026?
+
+[M33] Neel: The external appointment for conveyor installation is provisional; do not book it.
+
+[M34] Neel: That's an important distinction.
+

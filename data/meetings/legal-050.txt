@@ -1,0 +1,66 @@
+Synthetic legal meeting: Permit renewal
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 20 April 2026. Speakers: Rohan (lawyer), Ishaan (associate), Kunal (client representative), Vikram (paralegal).
+
+[M01] Kunal: The client called about permit renewal yesterday. A tracker marks submission but lacks acknowledgment.
+
+[M02] Ishaan: I have the working renewal timeline in front of me. That does not settle the discrepancy in the renewal timeline.
+
+[M03] Ishaan: Our research note mentions the Companies Act, 2013.
+
+[M04] Kunal: That may be relevant, but my reading for now is narrower: a submission entry may not establish receipt by the relevant authority.
+
+[M05] Rohan: We need the submission receipt. Kunal, put that on your list for 23 April 2026.
+
+[M06] Kunal: I will take that responsibility; the current summary is not enough.
+
+[M07] Vikram: The permit renewal folder does not yet contain that evidence.
+
+[M08] Ishaan: We need to be careful not to mistake an email description for the underlying record.
+
+[M09] Ishaan: Maybe we could confirm the provisional permit renewal figure to the client today.
+
+[M10] Ishaan: Without the submission receipt, I cannot confirm the disputed point.
+
+[M11] Rohan: Let us hold off. We have not approved an external final note on permit renewal.
+
+[M12] Kunal: Would it be useful to prepare the renewal timeline before we circulate a note?
+
+[M13] Vikram: We need enough context to see where each value came from.
+
+[M14] Rohan: Yes. Ishaan, prepare the renewal timeline by 28 April 2026. Flag the unresolved entries in the renewal timeline explicitly.
+
+[M15] Ishaan: Understood. I will put the source reference next to each entry in the renewal timeline.
+
+[M16] Kunal: We should keep the earlier copy in the permit renewal file for comparison.
+
+[M17] Vikram: I will review the index and flag duplicates or incomplete scans.
+
+[M18] Rohan: Fine. No need to invent a deadline; we have not agreed one.
+
+[M19] Kunal: Before anyone acts on the renewal timeline, bear this in mind: The tracker could mark a renewal complete while acknowledgment remains outstanding.
+
+[M20] Vikram: I will include that possible consequence in the permit renewal note.
+
+[M21] Ishaan: We have not agreed a date for any external correspondence about permit renewal.
+
+[M22] Kunal: Can Ishaan own a separate chronology for permit renewal?
+
+[M23] Ishaan: I am already working on the renewal timeline and have limited capacity.
+
+[M24] Rohan: Vikram will take the chronology instead. No due date set.
+
+[M25] Ishaan: If we do not find anything else, we should say so in the next note.
+
+[M26] Vikram: Our next internal permit renewal call is in the calendar for 1 May 2026 at 10 a.m.
+
+[M27] Kunal: The cutoff for the internal issue note is 27 April 2026.
+
+[M28] Vikram: The file custodian confirmed an internal document inspection for permit renewal on 15 May 2026 at 10 a.m.
+
+[M29] Rohan: Before we finish, which points on permit renewal have actually been resolved?
+
+[M30] Kunal: No, I have not resolved the difference in the renewal timeline.
+
+[M31] Vikram: I will record the agreed permit renewal tasks separately from suggestions.
+

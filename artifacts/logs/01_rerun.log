@@ -1,0 +1,175 @@
+2026-12-20 14:42:49,018 | INFO | vaidh.ingestion | Processed data/raw_pdfs/statute-contract_source_en.pdf p31 via native_pdf_text (4671 chars, 7 entities)
+2026-12-20 14:42:49,047 | INFO | vaidh.ingestion | Processed data/raw_pdfs/statute_contract_source_hi.pdf p2 via native_pdf_text (2967 chars, 0 entities)
+C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\utils\generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+2026-12-20 14:43:27,837 | INFO | vaidh.ingestion | Processed data/raw_pdfs/controlled_ocr_en_scan.pdf p1 via ocr_local_easyocr (318 chars, 3 entities)
+2026-12-20 14:44:13,767 | INFO | vaidh.ingestion | Processed data/raw_pdfs/controlled_ocr_hi_scan.pdf p1 via ocr_local_easyocr (307 chars, 0 entities)
+2026-12-20 14:44:13,786 | INFO | vaidh.ingestion | Processed client doc matter-a-petition v1 via native_pdf_text (12 entities)
+2026-12-20 14:44:13,802 | INFO | vaidh.ingestion | Processed client doc matter-a-response v1 via native_pdf_text (10 entities)
+2026-12-20 14:44:13,818 | INFO | vaidh.ingestion | Processed client doc matter-a-response v2 via native_pdf_text (12 entities)
+2026-12-20 14:44:13,830 | INFO | vaidh.ingestion | Processed client doc matter-b-note v1 via native_pdf_text (10 entities)
+2026-12-20 14:44:13,844 | INFO | vaidh.ingestion | Processed client doc matter-b-response v1 via native_pdf_text (8 entities)
+2026-12-20 14:45:07,000 | INFO | vaidh.ingestion | Chunked 244 records / 1000000 words into 6864 chunks
+{
+  "public_pages": [
+    {
+      "document_id": "statute-contract-extract-source",
+      "page": 31,
+      "method": "native_pdf_text",
+      "chars": 4671,
+      "entities": 7
+    },
+    {
+      "document_id": "statute-contract-source-hi",
+      "page": 2,
+      "method": "native_pdf_text",
+      "chars": 2967,
+      "entities": 0
+    },
+    {
+      "document_id": "controlled-ocr-en",
+      "page": 1,
+      "method": "ocr_local_easyocr",
+      "chars": 318,
+      "entities": 3
+    },
+    {
+      "document_id": "controlled-ocr-hi",
+      "page": 1,
+      "method": "ocr_local_easyocr",
+      "chars": 307,
+      "entities": 0
+    }
+  ],
+  "client_documents": [
+    {
+      "document_id": "matter-a-petition",
+      "version_id": "v1",
+      "hash_matches_manifest": true
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v1",
+      "hash_matches_manifest": true
+    },
+    {
+      "document_id": "matter-a-response",
+      "version_id": "v2",
+      "hash_matches_manifest": true
+    },
+    {
+      "document_id": "matter-b-note",
+      "version_id": "v1",
+      "hash_matches_manifest": true
+    },
+    {
+      "document_id": "matter-b-response",
+      "version_id": "v1",
+      "hash_matches_manifest": true
+    }
+  ],
+  "duplicate_check": {
+    "original": "data/raw_pdfs/statute_contract_source_hi.pdf",
+    "alias": "data/raw_pdfs/statute_contract_source_hi_duplicate.pdf",
+    "sha256_original": "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e",
+    "sha256_alias": "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e",
+    "byte_identical": true,
+    "decision": "identical_duplicate_keep_alias_only",
+    "document_id": "statute-contract-source-hi",
+    "aliases": [
+      "data/raw_pdfs/statute_contract_source_hi.pdf",
+      "data/raw_pdfs/statute_contract_source_hi_duplicate.pdf"
+    ],
+    "note": "The duplicate is retained as a filename alias; no second judgment or extraction is created."
+  },
+  "ocr_summary": {
+    "sample_size": 2,
+    "mean_cer_exact": 0.0533,
+    "mean_cer_normalised": 0.0487,
+    "normalisation": "Unicode NFC + whitespace collapse (same rule on prediction and reference)"
+  },
+  "ocr_items": [
+    {
+      "doc": "controlled-ocr-en",
+      "language": "en",
+      "cer_exact": 0.0157,
+      "cer_normalised": 0.0094,
+      "negation_preserved": true
+    },
+    {
+      "doc": "controlled-ocr-hi",
+      "language": "hi",
+      "cer_exact": 0.0909,
+      "cer_normalised": 0.0879,
+      "negation_preserved": true
+    }
+  ],
+  "entity_evaluation": {
+    "checked_reference_entities": 55,
+    "returned_entities_on_checked_docs": 55,
+    "exact_span_and_label_matches": 55,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "corpus": {
+    "records": 244,
+    "words": 1000000,
+    "chunks": 6864,
+    "chunks_by_type": {
+      "judgment": 6833,
+      "statutory_extract": 31
+    },
+    "documents_with_chunks": 244,
+    "offset_rule": "zero-based Unicode code points, end-exclusive, in exact supplied record text",
+    "chunking": {
+      "target_chars": 1000,
+      "overlap_chars": 160,
+      "boundary": "snapped to paragraph/newline/sentence boundary within window; corpus text is not recleaned"
+    },
+    "statute_page_links": {
+      "statute-arbitration-extract": [
+        {
+          "page": 9,
+          "offset_start": 0,
+          "offset_end": 3201
+        },
+        {
+          "page": 10,
+          "offset_start": 3203,
+          "offset_end": 6760
+        }
+      ],
+      "statute-contract-extract": [
+        {
+          "page": 29,
+          "offset_start": 0,
+          "offset_end": 3407
+        },
+        {
+          "page": 30,
+          "offset_start": 3409,
+          "offset_end": 9484
+        },
+        {
+          "page": 31,
+          "offset_start": 9486,
+          "offset_end": 14157
+        },
+        {
+          "page": 32,
+          "offset_start": 14159,
+          "offset_end": 17618
+        }
+      ],
+      "statute-limitation-extract": [
+        {
+          "page": 10,
+          "offset_start": 0,
+          "offset_end": 3801
+        }
+      ]
+    },
+    "judgment_page_maps_available": 3
+  }
+}

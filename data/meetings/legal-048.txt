@@ -1,0 +1,80 @@
+Synthetic legal meeting: Data retention
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 16 April 2026. Speakers: Priya (lawyer), Tanya (associate), Aditi (client representative), Kunal (paralegal).
+
+[M01] Priya: We need to discuss data retention. The archive schedule conflicts with the retention table.
+
+[M02] Tanya: I can see an internal note about it, but I cannot find the archive policy versions in the working folder.
+
+[M03] Aditi: There is some confusion over which data retention version is current. I do not want the note to make assumptions.
+
+[M04] Kunal: Our next internal data retention call is in the calendar for 1 May 2026 at 4:15 p.m.
+
+[M05] Priya: The cutoff for the internal issue note is 22 April 2026.
+
+[M06] Kunal: I have reserved 11 May 2026 at 11 a.m. with our records team to review the archive policy versions.
+
+[M07] Priya: What is still missing from the data retention file?
+
+[M08] Aditi: Could we share a final position on data retention with the other side this afternoon?
+
+[M09] Priya: No, the data retention note stays internal until we review the missing evidence.
+
+[M10] Priya: We also need a check of whether the source file is complete. That is an agreed task, but no owner or deadline yet.
+
+[M11] Kunal: No one has volunteered for that yet.
+
+[M12] Tanya: Some pages contain handwritten notes, so the typed date alone may not tell the full story.
+
+[M13] Aditi: I can ask our office for the archive policy versions. I will send the archive policy versions by 19 April 2026.
+
+[M14] Tanya: Who has the record now?
+
+[M15] Priya: The retention category mapping should distinguish the two records. Are the source dates both known?
+
+[M16] Aditi: Not from this folder; one date has only been mentioned in correspondence.
+
+[M17] Aditi: I will confirm whether the custodian of the archive policy versions has an original or a copy.
+
+[M18] Tanya: There is no agreed date for that confirmation.
+
+[M19] Aditi: The office has just told me the archive policy versions is stored offsite. Change my delivery date to 26 April 2026, not 19 April 2026.
+
+[M20] Priya: Updated: Aditi will provide the archive policy versions by 26 April 2026. Put the revised date in the data retention minutes.
+
+[M21] Tanya: If the record has a date, we should be able to point to the actual page.
+
+[M22] Priya: Before anyone acts on the retention category mapping, bear this in mind: A source file could be deleted under the shorter schedule.
+
+[M23] Kunal: I will flag the potential consequence in the internal note.
+
+[M24] Tanya: We have not agreed a date for any external correspondence about data retention.
+
+[M25] Priya: For data retention, I would distinguish the source and scope of the relevant approval requirement from an entry marked complete in a tracker when assessing legal effect.
+
+[M26] Tanya: If the archive policy versions cannot be produced, we might have to proceed without a reliable basis for the retention category mapping.
+
+[M27] Tanya: Could we include the source of each entry in the retention category mapping?
+
+[M28] Priya: Yes, that is what we will use.
+
+[M29] Kunal: I can take care of that.
+
+[M30] Aditi: Maybe the retention category mapping would be better than trying to settle the disputed point now.
+
+[M31] Priya: Yes, proceed with the retention category mapping; keep the underlying records separate.
+
+[M32] Tanya: Put my name against the retention category mapping; delivery by 22 April 2026.
+
+[M33] Tanya: The Information Technology Act, 2000 is on the research list for this issue.
+
+[M34] Priya: My preliminary view is that an internal archive schedule may not settle which retention category actually applies. I suggest leaving the final opinion on data retention out of the note for now.
+
+[M35] Kunal: The Indian Contract Act, 1872 is another item on the reading list for data retention; its relevance is not settled.
+
+[M36] Tanya: Could the Information Technology Act, 2000 be relevant to the question about data retention?
+
+[M37] Priya: Before we finish, which points on data retention have actually been resolved?
+
+[M38] Kunal: I will prepare the data retention minutes with their source references.
+

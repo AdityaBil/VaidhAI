@@ -1,0 +1,20 @@
+2026-12-20 13:39:02,112 | INFO | vaidh.search | Sparse BM25 index built: 6864 chunks in 1.43s
+2026-12-20 13:39:10,849 | INFO | vaidh.search | Embedded 32/6864 passages
+2026-12-20 13:39:58,126 | INFO | vaidh.search | Embedded 672/6864 passages
+2026-12-20 13:40:45,619 | INFO | vaidh.search | Embedded 1312/6864 passages
+2026-12-20 13:41:33,717 | INFO | vaidh.search | Embedded 1952/6864 passages
+2026-12-20 13:42:21,874 | INFO | vaidh.search | Embedded 2592/6864 passages
+2026-12-20 13:43:09,625 | INFO | vaidh.search | Embedded 3232/6864 passages
+2026-12-20 13:43:56,966 | INFO | vaidh.search | Embedded 3872/6864 passages
+2026-12-20 13:44:44,949 | INFO | vaidh.search | Embedded 4512/6864 passages
+2026-12-20 13:45:32,707 | INFO | vaidh.search | Embedded 5152/6864 passages
+2026-12-20 13:46:20,479 | INFO | vaidh.search | Embedded 5792/6864 passages
+2026-12-20 13:47:08,679 | INFO | vaidh.search | Embedded 6432/6864 passages
+2026-12-20 13:47:41,150 | INFO | vaidh.search | Dense index built with sentence-transformers/all-MiniLM-L6-v2: 6864 x 384 in 514.0s
+2026-12-20 14:07:33,352 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
+2026-12-20 14:16:06,536 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
+2026-12-20 14:16:32,484 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
+2026-12-20 14:41:01,783 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
+2026-12-20 14:41:51,710 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
+2026-12-20 14:48:12,230 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable
+2026-12-20 14:48:57,653 | WARNING | vaidh.search | Dense unavailable during hybrid search; degrading to Sparse: Dense index unavailable

@@ -1,0 +1,6 @@
+2026-12-20 13:54:01,615 | INFO | vaidh.reranker | Checked pairs: 80 rows (64 train, 16 validation)
+2026-12-20 13:54:13,602 | INFO | vaidh.reranker | Embedded 20 questions and 68 passages in 12.0s
+2026-12-20 13:54:13,681 | INFO | vaidh.reranker | Config full_with_hard_negatives: selected C=0.1, validation MRR@5=0.8750
+2026-12-20 13:54:13,713 | INFO | vaidh.reranker | Config no_hard_negatives: selected C=10.0, validation MRR@5=1.0000
+2026-12-20 13:54:13,742 | INFO | vaidh.reranker | Frozen model full_with_hard_negatives: C=0.1, train_rows=64, coef={'bm25_score': 0.164542, 'cosine_similarity': 0.396769, 'term_coverage': 0.440176, 'log_passage_length': 0.047309}
+2026-12-20 13:54:13,768 | INFO | vaidh.reranker | Frozen model no_hard_negatives: C=10.0, train_rows=48, coef={'bm25_score': -0.607864, 'cosine_similarity': 2.039768, 'term_coverage': 1.288788, 'log_passage_length': 0.497675}

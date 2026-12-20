@@ -1,0 +1,54 @@
+{
+  "task": "contextual single-label classification per supplied semantic span",
+  "labels": [
+    {
+      "id": 0,
+      "name": "OTHER"
+    },
+    {
+      "id": 1,
+      "name": "FACT"
+    },
+    {
+      "id": 2,
+      "name": "LEGAL_REFERENCE"
+    },
+    {
+      "id": 3,
+      "name": "LEGAL_INTERPRETATION"
+    },
+    {
+      "id": 4,
+      "name": "DOCUMENT_STATUS"
+    },
+    {
+      "id": 5,
+      "name": "ACTION_ITEM"
+    },
+    {
+      "id": 6,
+      "name": "DECISION"
+    },
+    {
+      "id": 7,
+      "name": "RECOMMENDATION"
+    },
+    {
+      "id": 8,
+      "name": "OPEN_QUESTION"
+    },
+    {
+      "id": 9,
+      "name": "RISK"
+    },
+    {
+      "id": 10,
+      "name": "SCHEDULED_EVENT"
+    },
+    {
+      "id": 11,
+      "name": "DEADLINE"
+    }
+  ],
+  "offset_unit": "Unicode code points, zero-based, end-exclusive"
+}

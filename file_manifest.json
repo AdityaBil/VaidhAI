@@ -1,0 +1,667 @@
+{
+  "dataset_version": "applied-ai-assessment-five-days-v13",
+  "hash_algorithm": "SHA-256",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "Applied_AI_Assignment.pdf",
+      "bytes": 1235250,
+      "sha256": "deaffedec4fdc4f9ec5c3e966581478f490fdd750553cb538e0235851f6c9d48"
+    },
+    {
+      "path": "DATA_FORMAT.md",
+      "bytes": 9418,
+      "sha256": "ece993867d42d873556cb952ed5d9e42df545bbcc2991c028d49a0287f4d1cdc"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4564,
+      "sha256": "2bba4d0310b6e116652ada1bae0427e02aa07afee7fdfba80a78686f037c47bd"
+    },
+    {
+      "path": "data/clean_corpus/documents.jsonl",
+      "bytes": 6141638,
+      "sha256": "b47798e78f8384774225ba7e07b31a2415c64f0164bd3fb69c20bc9355f4c7a0"
+    },
+    {
+      "path": "data/clean_corpus/splits.jsonl",
+      "bytes": 24970,
+      "sha256": "7d412837791a56bb74fee9f0a64adb4dd78872a80ed65e84c0d60ffe4c3df9a7"
+    },
+    {
+      "path": "data/document_manifest.json",
+      "bytes": 98402,
+      "sha256": "f3bb4741bcc95205d5729c106c584d5434703b688d8d05bf9e78256b98f8f96a"
+    },
+    {
+      "path": "data/evaluation/retrieval_queries.jsonl",
+      "bytes": 2794,
+      "sha256": "075b494e0f13204c8dcb11e3c9fb880a32fa3bdafac88511f9e956231a1cf273"
+    },
+    {
+      "path": "data/evaluation/retrieval_reference_passages.jsonl",
+      "bytes": 16291,
+      "sha256": "7b94d4dfb6fc76d64dd8f8ad0e8d8b043b06e75285027850ae1fa511bf165d1e"
+    },
+    {
+      "path": "data/matters/matter-a/petition.pdf",
+      "bytes": 278601,
+      "sha256": "4f852886b359fc814f75684e6dd1b0d14e95cfdb33e8ba0dc0ca67f26401b5ce"
+    },
+    {
+      "path": "data/matters/matter-a/response_v1.pdf",
+      "bytes": 278517,
+      "sha256": "8a8354cf5f82b2c6b5f59548609221e725e9046acfb9c548b19836cb289c81f5"
+    },
+    {
+      "path": "data/matters/matter-a/response_v2.pdf",
+      "bytes": 278579,
+      "sha256": "a4abdfb3a28f40dd441ed14263168b3a2fb56f39fe1cea1ce2ea2cf7f15fb9b6"
+    },
+    {
+      "path": "data/matters/matter-b/private_note.pdf",
+      "bytes": 278348,
+      "sha256": "abbce187b55a5c5d66c88e0bf093d7e254aa4043430eed3cb5c8ab897c598d5d"
+    },
+    {
+      "path": "data/matters/matter-b/response.pdf",
+      "bytes": 278272,
+      "sha256": "5825ce97c611bbc5ae1f2e00dbab80036f07b1e9662527d0accaf8f575346252"
+    },
+    {
+      "path": "data/meetings/ANNOTATION_GUIDE.md",
+      "bytes": 4777,
+      "sha256": "94b4aad6838601fc43f9d3093b629c2a0c293afca6cb9dfac659eca4b1ae08fc"
+    },
+    {
+      "path": "data/meetings/client_a_meeting.txt",
+      "bytes": 4025,
+      "sha256": "7491090ac0cc98bfddaaf1f2e17ac70bf8cbd291c93aee25435e7d0f5016dfe3"
+    },
+    {
+      "path": "data/meetings/consumer-complaint.txt",
+      "bytes": 5191,
+      "sha256": "d06447024da5a01fa8b21841c9f1e4481fc3e2e1c2245c4f523b7b4ac2e10820"
+    },
+    {
+      "path": "data/meetings/dev.jsonl",
+      "bytes": 84107,
+      "sha256": "ee13bc972917995c54be7f36e87588294881e6491b014b00cd9a4b339f344656"
+    },
+    {
+      "path": "data/meetings/employment-settlement.txt",
+      "bytes": 5205,
+      "sha256": "7169f3dc80df9e0b44e563f2c981e1bd085d76de17a97baad6d45997929cf9e0"
+    },
+    {
+      "path": "data/meetings/filing-checklist.txt",
+      "bytes": 3163,
+      "sha256": "4613684a56500bcec55902b4ea63e292d7ab963332c0bd74607f59c85431a505"
+    },
+    {
+      "path": "data/meetings/hearing-preparation.txt",
+      "bytes": 5183,
+      "sha256": "13005e902e7e155f8f1dfef92d4abfced11762d570ae0f93bdad837a8dae1f5f"
+    },
+    {
+      "path": "data/meetings/insurance-file.txt",
+      "bytes": 4945,
+      "sha256": "c9ca0ae9506e2077ffca7aba29be2f9ae0feee9a478e19c007744804374f0d07"
+    },
+    {
+      "path": "data/meetings/label_schema.json",
+      "bytes": 840,
+      "sha256": "b830a6f175d92de4ba788d4a28406bc033ad563f92d4c80ffa8148733342987e"
+    },
+    {
+      "path": "data/meetings/lease-review.txt",
+      "bytes": 4989,
+      "sha256": "8ac609049a9c6b9420813cec518d4a3b03224c3f84032126a3a2735b29d0fd4e"
+    },
+    {
+      "path": "data/meetings/legal-011.txt",
+      "bytes": 3474,
+      "sha256": "350e8a690f17acf0c01b436915c4b025b2b64f3566ef629ce0080eaabe497622"
+    },
+    {
+      "path": "data/meetings/legal-012.txt",
+      "bytes": 4507,
+      "sha256": "09e5977c004dd3484d9274ec85d7cc1ce612938c45d6b4106e54421662413a3e"
+    },
+    {
+      "path": "data/meetings/legal-013.txt",
+      "bytes": 4282,
+      "sha256": "23453bcd39d595d0cee177c3259b8e36ffb1d4cd674d6b136ed3c09e34cbf448"
+    },
+    {
+      "path": "data/meetings/legal-014.txt",
+      "bytes": 4276,
+      "sha256": "6c69dbd34ad6b26f1f551d8134589778983cb3e31aa71a420201121041ccd40d"
+    },
+    {
+      "path": "data/meetings/legal-015.txt",
+      "bytes": 3177,
+      "sha256": "9aec0181e7edc61b964abc366682ebc062ccb3042efba9d863f35d564775c371"
+    },
+    {
+      "path": "data/meetings/legal-016.txt",
+      "bytes": 2708,
+      "sha256": "336ae737fbb97f4b410d4116ff8f25b81d6193d6cf3caa31b17110aa0eb253c8"
+    },
+    {
+      "path": "data/meetings/legal-017.txt",
+      "bytes": 3606,
+      "sha256": "d3f77d81d2e0cd2e57d2a57d00bea919e9969c07ee2f218452d192dd164b7a95"
+    },
+    {
+      "path": "data/meetings/legal-018.txt",
+      "bytes": 3547,
+      "sha256": "48de37d8ed5593c58506dbdea286cd9b218874d7560d28e5ed7c1abfe88bcd81"
+    },
+    {
+      "path": "data/meetings/legal-019.txt",
+      "bytes": 3779,
+      "sha256": "76b073a5b6a7f76e1f08af5e7b079697e118fa776adf717ce583d37dc8abf12f"
+    },
+    {
+      "path": "data/meetings/legal-020.txt",
+      "bytes": 2687,
+      "sha256": "c633d5fbd557b2422ae99bea8591dfb80e979e0cb18c3fdacc6f57d38bd0b7ff"
+    },
+    {
+      "path": "data/meetings/legal-021.txt",
+      "bytes": 3833,
+      "sha256": "0220399a963def5b8b50633673b7f041ef336e01de99913f441604b8b6097cc7"
+    },
+    {
+      "path": "data/meetings/legal-022.txt",
+      "bytes": 3392,
+      "sha256": "540df2405d53ad2ebd63ca9cf0a8e51042d739e971240f8533b3a208d8ca8612"
+    },
+    {
+      "path": "data/meetings/legal-023.txt",
+      "bytes": 2529,
+      "sha256": "91c7499250078014f7c152d5a1aaf77d9b88fa1fcfffb911c27e90c1cc6b6436"
+    },
+    {
+      "path": "data/meetings/legal-024.txt",
+      "bytes": 4100,
+      "sha256": "7dcde36c28dd109ee7d25b1d7d89058fa6e5137a8ee4e17c2c3853bb94ae7419"
+    },
+    {
+      "path": "data/meetings/legal-025.txt",
+      "bytes": 3641,
+      "sha256": "c1d5e2663f7bfbcb230b849158cb93af833dc28bd32017e392bd73eab4e14189"
+    },
+    {
+      "path": "data/meetings/legal-026.txt",
+      "bytes": 3952,
+      "sha256": "0d3429868037b47779dc95c02f20b0fa85025ec2bc900a43600c417491ca96e9"
+    },
+    {
+      "path": "data/meetings/legal-027.txt",
+      "bytes": 3679,
+      "sha256": "291604ec80f62b08310e493e6f694c4cd5ce52447c6d80ebe9c800eaf6b8741d"
+    },
+    {
+      "path": "data/meetings/legal-028.txt",
+      "bytes": 3859,
+      "sha256": "494cd6c906e7c66e9916806eec817a5843e1d342ccf14b37dd320e49dc8ba835"
+    },
+    {
+      "path": "data/meetings/legal-029.txt",
+      "bytes": 2918,
+      "sha256": "acf7dbb8fbcfeb788e0689daa9bb5926b79c64281818e285af03c0717ac741b4"
+    },
+    {
+      "path": "data/meetings/legal-030.txt",
+      "bytes": 3807,
+      "sha256": "bc95e7e1007095da9e5c1401a735c5605513cf08e855a47801602789d95fd466"
+    },
+    {
+      "path": "data/meetings/legal-031.txt",
+      "bytes": 3467,
+      "sha256": "5e37a10bd850dcf70e383e45526b28d8a9d4c13f158ebdbae93348d78c6bc1d3"
+    },
+    {
+      "path": "data/meetings/legal-032.txt",
+      "bytes": 3322,
+      "sha256": "b20485ad100b204a6b7ed8e215918fbbd746fc2a04335310de70d48dde27769a"
+    },
+    {
+      "path": "data/meetings/legal-033.txt",
+      "bytes": 3732,
+      "sha256": "8120fac6f89c138efbfcc653c07a4912c4a80ae9531fae87ad52953396edb551"
+    },
+    {
+      "path": "data/meetings/legal-034.txt",
+      "bytes": 3398,
+      "sha256": "89ba40ad7b48ca3c6d1fb687a46fd46ad2a0660830f05fb44cef20d1a46b88c6"
+    },
+    {
+      "path": "data/meetings/legal-035.txt",
+      "bytes": 2577,
+      "sha256": "546c96d37961dd55fc5901320efbcdf4d0b905c5ae23268e5109cf9317ac1f42"
+    },
+    {
+      "path": "data/meetings/legal-036.txt",
+      "bytes": 3743,
+      "sha256": "1c9e73de65938f109343cd8ba15e83660bf7e199b2d88a92b46c8321689fe661"
+    },
+    {
+      "path": "data/meetings/legal-037.txt",
+      "bytes": 3828,
+      "sha256": "316a948023579fc2ada04447cdc5bfc62b78f614786993e0715d51a516055e21"
+    },
+    {
+      "path": "data/meetings/legal-038.txt",
+      "bytes": 3982,
+      "sha256": "8cd3ca19fc24e56050f90d58607e47265c4aa64f3047297bcafba105ca3f1410"
+    },
+    {
+      "path": "data/meetings/legal-039.txt",
+      "bytes": 2762,
+      "sha256": "c9d9c88ccd203c94eac13267b8449a75d157cf51c1d5a1005acbb99e46090096"
+    },
+    {
+      "path": "data/meetings/legal-040.txt",
+      "bytes": 4387,
+      "sha256": "600cb3a10fc4c094e3aef79ae326308507cb4ec9b6a17e94a0cdef979ad6cc1f"
+    },
+    {
+      "path": "data/meetings/legal-041.txt",
+      "bytes": 3905,
+      "sha256": "97ebe48a231a9515337ac4f1b79b71cafa6439054c77c7089c369992cec04253"
+    },
+    {
+      "path": "data/meetings/legal-042.txt",
+      "bytes": 3652,
+      "sha256": "27e5ebf970d3e8d9c2a6224d86732c79ec74b6096fe634adc707bb8243b56ef3"
+    },
+    {
+      "path": "data/meetings/legal-043.txt",
+      "bytes": 3676,
+      "sha256": "d8dbedc5004aaf60c9e963aded1d0fdbaf6570de7776ac63e833a71f57021766"
+    },
+    {
+      "path": "data/meetings/legal-044.txt",
+      "bytes": 4090,
+      "sha256": "139ce25f3e77b446ac689e617c56e5426df7d7d7dfb5ccbbb24a868216e40e38"
+    },
+    {
+      "path": "data/meetings/legal-045.txt",
+      "bytes": 3616,
+      "sha256": "4158157c9d8d423ea1136333df7eac02dc5ceb61e16e0addb8d4c5caa7ad8b20"
+    },
+    {
+      "path": "data/meetings/legal-046.txt",
+      "bytes": 3460,
+      "sha256": "0a005094f5bd71188cef8d68b51e195f272cdc227a645f44d70ed005a1e1232c"
+    },
+    {
+      "path": "data/meetings/legal-047.txt",
+      "bytes": 4200,
+      "sha256": "8dcfe13c80205199d3dd79ab2986b5998b7b4b8a80c8e9c074ceb972a94214ba"
+    },
+    {
+      "path": "data/meetings/legal-048.txt",
+      "bytes": 4177,
+      "sha256": "e3e46b91c0132f4425cc8806fd81d4dec4a5d9d46fd13d1f773be37a8c813860"
+    },
+    {
+      "path": "data/meetings/legal-049.txt",
+      "bytes": 2893,
+      "sha256": "c4e6e41fb459c42e50274426584f27e06994fb6841fa9e3f06ea2725eaa9450f"
+    },
+    {
+      "path": "data/meetings/legal-050.txt",
+      "bytes": 3174,
+      "sha256": "cad123b7c6a0f9712448bad7e2fd31279c5743925957db6cb09afdc800164424"
+    },
+    {
+      "path": "data/meetings/legal-051.txt",
+      "bytes": 3911,
+      "sha256": "b30e6b9dc75d280a65b40a3412050831ade3117e25a6f745b32d3e3a368a0953"
+    },
+    {
+      "path": "data/meetings/legal-052.txt",
+      "bytes": 3701,
+      "sha256": "7ce4f37eb027189009b8600f991508b9c86d0134a36eacf9566eb3318e73c1ea"
+    },
+    {
+      "path": "data/meetings/legal-053.txt",
+      "bytes": 3981,
+      "sha256": "148006012acd9ab3056d7b9b4795cd31e8f5c5b0a7c0dca8436b8c43dde4da85"
+    },
+    {
+      "path": "data/meetings/legal-054.txt",
+      "bytes": 2044,
+      "sha256": "d629a4a5401ef1f18e4501de395336e0a5cd7423e1432095bcdf47f6f536113a"
+    },
+    {
+      "path": "data/meetings/legal-055.txt",
+      "bytes": 3936,
+      "sha256": "fd220fa6a5078783b7a3718a408f847c1a0c9bec9899025804cafac40a59c8f2"
+    },
+    {
+      "path": "data/meetings/legal-056.txt",
+      "bytes": 4118,
+      "sha256": "bf52e58dc2839938d2acc960ebb39dd939a702b8a4ffb6cf1de1ea140a6b52ec"
+    },
+    {
+      "path": "data/meetings/legal-057.txt",
+      "bytes": 3753,
+      "sha256": "4b32fb0b138644a4227266f44af6e7b5fcd876efb1c9b8531157b249bcafa450"
+    },
+    {
+      "path": "data/meetings/legal-058.txt",
+      "bytes": 3677,
+      "sha256": "ad5405158246b8c33b3b65710db4dbbb4b6cdc83f22535ee36d9ed958cc2bef3"
+    },
+    {
+      "path": "data/meetings/legal-059.txt",
+      "bytes": 3641,
+      "sha256": "58ea223a4ab97232672cdb7ff7eda3d4d561e043e1e786c34d96dc76945b93cc"
+    },
+    {
+      "path": "data/meetings/legal-060.txt",
+      "bytes": 3579,
+      "sha256": "66cfd3530740d382d70f90ac07e99685821727d4afe25074e317dc5b810d8f16"
+    },
+    {
+      "path": "data/meetings/legal-061.txt",
+      "bytes": 4259,
+      "sha256": "64f2228ec2022188f49c00c717c5d7961b869a5f8ff996b2202a0b3ee9c94731"
+    },
+    {
+      "path": "data/meetings/legal-062.txt",
+      "bytes": 2576,
+      "sha256": "2fbbf6618fbb3228d9518f614ec7f1d961b22c8eea5a2b287718b94ea21a6878"
+    },
+    {
+      "path": "data/meetings/legal-063.txt",
+      "bytes": 3630,
+      "sha256": "fbf4252f39f6dbba162cb8e9f084cfc42177a134a207d54e459c6e0d880a9011"
+    },
+    {
+      "path": "data/meetings/legal-064.txt",
+      "bytes": 3679,
+      "sha256": "13c2f4acb0707c6f339b0593eb273cbdc34523899cf5d92c0b37bd7698f8a1b9"
+    },
+    {
+      "path": "data/meetings/legal-065.txt",
+      "bytes": 3891,
+      "sha256": "36a326d6776d2df6c34a344902f6d02056cf30288c983cd2a290085696140f5d"
+    },
+    {
+      "path": "data/meetings/legal-066.txt",
+      "bytes": 3476,
+      "sha256": "01cc0a0e077878c87af2e8245e9fd1a29713f5cefd2b59f77783b20466aed24d"
+    },
+    {
+      "path": "data/meetings/legal-067.txt",
+      "bytes": 3785,
+      "sha256": "b43b0edb64505ef0d5c66af03baf9022ee162d583a81d2847914abdcca5c9c76"
+    },
+    {
+      "path": "data/meetings/legal-068.txt",
+      "bytes": 4512,
+      "sha256": "10a3f6aff7110161111732596b1b3503afea1051a1aeb9331da0e0e4ff55066a"
+    },
+    {
+      "path": "data/meetings/legal-069.txt",
+      "bytes": 3628,
+      "sha256": "6cf24714c437e5a965458ceab2bd3fd370c8cb3b00e7b609b2f6af8dfa73f6f3"
+    },
+    {
+      "path": "data/meetings/legal-070.txt",
+      "bytes": 4079,
+      "sha256": "b4b27088fdd7d3bdc75da9eef54755468df17aae39854dc11731820f06b0c9f7"
+    },
+    {
+      "path": "data/meetings/legal-071.txt",
+      "bytes": 3307,
+      "sha256": "bab3c9dbdcdeb7c62a5a08aed95c47332035855877e7c8d6372fd477cb75b7d6"
+    },
+    {
+      "path": "data/meetings/legal-072.txt",
+      "bytes": 4153,
+      "sha256": "b1a12383fe61501b229a89ed029aca9573db1617c5bab0a2f668097da7b5d245"
+    },
+    {
+      "path": "data/meetings/legal-073.txt",
+      "bytes": 3522,
+      "sha256": "0280bb09e97ee1955a484800b999361fc5e738ce309aac936f90f01fdb8a2d6a"
+    },
+    {
+      "path": "data/meetings/legal-074.txt",
+      "bytes": 3737,
+      "sha256": "a4f322001396b83627f274aa93fceaba64d7dabf0ac71b3584dc3e3b35939c76"
+    },
+    {
+      "path": "data/meetings/legal-075.txt",
+      "bytes": 3135,
+      "sha256": "3c757d1c15d4d74d3871b99993fabfb9f2d6c9e63e6f52386a35b9ff951c201b"
+    },
+    {
+      "path": "data/meetings/legal-076.txt",
+      "bytes": 2491,
+      "sha256": "7111bf3fe0bb78b23264dfd3645824cdc5c784b41cb21b2b254e26960716c290"
+    },
+    {
+      "path": "data/meetings/legal-077.txt",
+      "bytes": 3467,
+      "sha256": "d14eb780acb0c9047d0fcf9b986dca43e206287fc0ff5eecb17d57a1fcb840ba"
+    },
+    {
+      "path": "data/meetings/legal-078.txt",
+      "bytes": 2263,
+      "sha256": "b8a5e419eb98a6c9f3d635e7edb9994514a2aec1f7bcf0f51aef5a83e5d0b51c"
+    },
+    {
+      "path": "data/meetings/legal-079.txt",
+      "bytes": 4065,
+      "sha256": "43e87fe751d644dea5213744754a0d06901db8f20c2cf444145fcf2b7ac8900a"
+    },
+    {
+      "path": "data/meetings/legal-080.txt",
+      "bytes": 3945,
+      "sha256": "5fd6583d451b23e6e9c11d7f3a0f48ae34a5646f1fec5be56c89adf9f03addef"
+    },
+    {
+      "path": "data/meetings/legal-081.txt",
+      "bytes": 3831,
+      "sha256": "a21205ce5fdbd8fef920400e661e54b0b53ddf8d0ebdc0f4ffe4718d8b69b0fd"
+    },
+    {
+      "path": "data/meetings/legal-082.txt",
+      "bytes": 3958,
+      "sha256": "86c2ac9a0f46addb2c8dea50114bd320c3d8d44c3789092da417186ab221a403"
+    },
+    {
+      "path": "data/meetings/legal-083.txt",
+      "bytes": 3382,
+      "sha256": "e4b29a0e7013629412ce199092666b97af70ba7484c199ad9540b326340f0733"
+    },
+    {
+      "path": "data/meetings/legal-084.txt",
+      "bytes": 3752,
+      "sha256": "6fcdd6b8d6c749a8f9690ce36288eac195719104e9c8996d14465e195e79d88a"
+    },
+    {
+      "path": "data/meetings/legal-085.txt",
+      "bytes": 4000,
+      "sha256": "5a278e1047a598c989569957be96756ffbafbf795922fe5ece39a7a7af4ebf56"
+    },
+    {
+      "path": "data/meetings/legal-086.txt",
+      "bytes": 3990,
+      "sha256": "716443e3972f5f4a582ce1a4f2859df5197d9a06c1bf60d076dac2a0ecda5f5b"
+    },
+    {
+      "path": "data/meetings/legal-087.txt",
+      "bytes": 3699,
+      "sha256": "4b6d877875b1729eecc017f529582e83e9765988d95d12ed075af901a238d4ef"
+    },
+    {
+      "path": "data/meetings/legal-088.txt",
+      "bytes": 4315,
+      "sha256": "f18634499f181252a4d5a02e9bf43d4370a8c7b90e86d523e085f7fd5512a9ea"
+    },
+    {
+      "path": "data/meetings/legal-089.txt",
+      "bytes": 3641,
+      "sha256": "b6a0ba3f72e4261dae4555cf75795c6b8d84b95a8c531dcfa2927db259b72c70"
+    },
+    {
+      "path": "data/meetings/legal-090.txt",
+      "bytes": 3829,
+      "sha256": "08426152b0b90b4b2245fde8bb3f7398442445a04de07e3d670475658a8f6d28"
+    },
+    {
+      "path": "data/meetings/legal-091.txt",
+      "bytes": 3893,
+      "sha256": "8112fe352f1221c6d777f6b1eaae7f3c7e3f48a3ffe88a230a98223bf956970a"
+    },
+    {
+      "path": "data/meetings/legal-092.txt",
+      "bytes": 3929,
+      "sha256": "1720eb720dd79995cbb24bd49052ed59c7fb36972f467af6ae1df048bbc6f4c3"
+    },
+    {
+      "path": "data/meetings/legal-093.txt",
+      "bytes": 2527,
+      "sha256": "28fbd7fff4bde970e9a2ad9fc01157a51b2c439cb1fba737e8f2b3fb1efa91fb"
+    },
+    {
+      "path": "data/meetings/legal-094.txt",
+      "bytes": 3253,
+      "sha256": "0a5b6676ade55cf6f83ef0f2e95b188eb68361a34c28dbdbc1fb3fefde66bc86"
+    },
+    {
+      "path": "data/meetings/legal-095.txt",
+      "bytes": 3731,
+      "sha256": "e2a8aedf1e75c48a829bcdf192e61c5e2deb803021201703ba11b7f8a05e2173"
+    },
+    {
+      "path": "data/meetings/legal-096.txt",
+      "bytes": 3179,
+      "sha256": "b87c7a8205ff030b7e5af1831f644d1d7bfc41a90e4f227598a39e0d96e62660"
+    },
+    {
+      "path": "data/meetings/legal-097.txt",
+      "bytes": 4170,
+      "sha256": "d9c7894f48f9781d95d6c4c55518b2d2a5ebbdf0c8a53d11717f82f9dee8a7fb"
+    },
+    {
+      "path": "data/meetings/legal-098.txt",
+      "bytes": 3770,
+      "sha256": "43e702e6dc7712ed8c4946b17d59337fcef15880ca21fb87de3ef69a96db60b7"
+    },
+    {
+      "path": "data/meetings/legal-099.txt",
+      "bytes": 3689,
+      "sha256": "12c9c2230566e7a7a5b545ec4897f6f7e83f03222c61b59626c9fe523552f83d"
+    },
+    {
+      "path": "data/meetings/legal-100.txt",
+      "bytes": 2329,
+      "sha256": "e5917bdad0f1870c32c4b38bec6f0c8fe824175bace0ef2d1dfbd2f105cb62cb"
+    },
+    {
+      "path": "data/meetings/meeting_manifest.jsonl",
+      "bytes": 81382,
+      "sha256": "4a115d692f8c65b7496c0f7a0fdfa625ba2eaf87379f06a268f904bf0a632366"
+    },
+    {
+      "path": "data/meetings/property-records.txt",
+      "bytes": 2974,
+      "sha256": "15464d7fe48946f6f5fba65a7fafd368a55475d7e3f8ec35c63c4fe67d49a712"
+    },
+    {
+      "path": "data/meetings/public_eval.jsonl",
+      "bytes": 88651,
+      "sha256": "e51ed556a79bc701debb716fff4249b342dddb8b8024039f85ce6370b6653fd1"
+    },
+    {
+      "path": "data/meetings/supply-dispute.txt",
+      "bytes": 3098,
+      "sha256": "c724a5e27787edcda6bbccec533c744d8a3576d2f94dbcdc6310d49f85fab450"
+    },
+    {
+      "path": "data/meetings/train.jsonl",
+      "bytes": 1015486,
+      "sha256": "ef582c795f5c497696d5de4cd21b2be83dd86b5a6afa57357e38cdcf38e793bb"
+    },
+    {
+      "path": "data/meetings/transaction-review.txt",
+      "bytes": 5140,
+      "sha256": "e0379696d5b3df6c21fee4270325ac37222e22b3871e11df76fdc66f8244b033"
+    },
+    {
+      "path": "data/raw_pdfs/controlled_ocr_en_scan.pdf",
+      "bytes": 55378,
+      "sha256": "a2bc77cfd4e5c3be719ea86ec0726ff6cb65573e87858bb446fe8f16fc464a8c"
+    },
+    {
+      "path": "data/raw_pdfs/controlled_ocr_hi_scan.pdf",
+      "bytes": 54927,
+      "sha256": "c8ac0ab2202ee0f960492f20ac7cb6dd220dd0379fddf25dd787ea351ec22721"
+    },
+    {
+      "path": "data/raw_pdfs/statute-arbitration_source_en.pdf",
+      "bytes": 845504,
+      "sha256": "6fb32e5ffe2581740345d948c1e362bfbb5018ca7958932cde8ca92436485b6c"
+    },
+    {
+      "path": "data/raw_pdfs/statute-contract_source_en.pdf",
+      "bytes": 712769,
+      "sha256": "85a7a066098255c93001d678aeaf483f91d3080918363c03b78d40c3eeb8b386"
+    },
+    {
+      "path": "data/raw_pdfs/statute-limitation_source_en.pdf",
+      "bytes": 414383,
+      "sha256": "570bb159bd1eb3452da545d922f24ccb012f4b8fef0ce45fe48798d929577cc6"
+    },
+    {
+      "path": "data/raw_pdfs/statute_contract_source_hi.pdf",
+      "bytes": 1844543,
+      "sha256": "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e"
+    },
+    {
+      "path": "data/raw_pdfs/statute_contract_source_hi_duplicate.pdf",
+      "bytes": 1844543,
+      "sha256": "99f550c80981edcd063bc82d2a4fcb434e3257a435ed76bdda7ca1115752b74e"
+    },
+    {
+      "path": "data/references/claim_checks.jsonl",
+      "bytes": 5939,
+      "sha256": "db7abb20d2c5494f155c50600df4b52e8465dd62ee388e19b8ef5a9bd6434fae"
+    },
+    {
+      "path": "data/references/ocr_ground_truth.jsonl",
+      "bytes": 3026,
+      "sha256": "247bad9fafe4f9c1e5fbbd434f1dddc9d38b1ffb4f5516c6d48682b78c1f0d07"
+    },
+    {
+      "path": "data/references/review_example.json",
+      "bytes": 3443,
+      "sha256": "131cee0123092b695c7659157e5762fc03b94a49b851e75e28b979c2665b8a1e"
+    },
+    {
+      "path": "data/required_inputs.json",
+      "bytes": 22218,
+      "sha256": "a283a338570e14bce6aa29f7ec0428c796f86c1e3afb622d1c333cb2b3bb7221"
+    },
+    {
+      "path": "data/scenario_checks.json",
+      "bytes": 1887,
+      "sha256": "6a9f0ba70f2a866cd5ef4e55f40e741d043306570b5442134f38ede6492a14e1"
+    },
+    {
+      "path": "dataset_statistics.json",
+      "bytes": 3497,
+      "sha256": "9c6b15da5ebc7a1c56002d7431f7e1b365971ea1d1c155a9b407424482057793"
+    }
+  ]
+}

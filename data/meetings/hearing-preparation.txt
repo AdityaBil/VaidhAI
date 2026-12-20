@@ -1,0 +1,54 @@
+Synthetic meeting: preparing documents for a hearing
+SYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events; not a real client meeting.
+Meeting date: 18 May 2026. Speakers: Omar (lawyer), Pia (researcher), Ravi (client representative).
+
+[M01] Omar: We are preparing documents for a hearing. The documents before us are an earlier listing notice and a later corrected notice. The question for preparation is which notice states the current hearing arrangements. Today's purpose is to organise evidence and work, not to decide which person is right or make a finding about liability.
+
+[M02] Ravi: I can explain how the file is arranged, but I have not personally checked every source. Please keep each document's account separate. If a date, owner or attachment is absent, the meeting record should say so instead of supplying a convenient assumption.
+
+[M03] Omar: On the legal issue, the operative listing notice may matter more than an internal note when determining the procedural arrangements.
+
+[M04] Ravi: For the point on filing arrangements, the research list includes Order VII Rule 1 of the Code of Civil Procedure, 1908. I will add the authority review to the hearing arrangements note.
+
+[M05] Pia: The Bharatiya Sakshya Adhiniyam, 2023 is another item on the reading list for hearing arrangements; its relevance is not settled.
+
+[M06] Omar: For hearing arrangements, I would distinguish the procedural order applicable to this file from the contents of a working chronology when assessing legal effect.
+
+[M07] Ravi: If the corrected notice cannot be produced, we might have to proceed without a reliable basis for the filing arrangements.
+
+[M08] Omar: Please record another agreed action: request confirmation of the remote joining details. We have not assigned a person and no deadline was agreed. Leave those fields empty. The person who raises a missing document is not automatically responsible for obtaining it.
+
+[M09] Ravi: I will obtain a clear copy of the corrected notice from the file custodian and send the material to Omar by 21 May 2026. We need it because a planning note is not a replacement for the notice itself. If I cannot find an item, I will report the gap rather than replace it with something I remember.
+
+[M10] Omar: Our agreed decision is to examine which filing steps are expressly requested in the corrected notice, including anything that limits the client's preferred account. Pia, please prepare that short note by 22 May 2026. Use actual passages rather than assuming that the document titles establish the answer.
+
+[M11] Pia: I accept the note assignment and its date. I will identify the sources used and state any unresolved question. My note will describe this supplied file; I will not present it as a complete investigation or a check of every later legal development.
+
+[M12] Ravi: Counsel could arrive with an incomplete bundle if the revised directions are overlooked.
+
+[M13] Omar: Can we keep that uncertainty visible while we check the corrected notice?
+
+[M14] Ravi: We have not agreed a date for any external correspondence about hearing arrangements.
+
+[M15] Ravi: Could we book travel before the notice has been checked? I am raising this for discussion, not promising to do it. I have not verified all the supporting material, and I do not want a tentative suggestion to appear in the record as an agreed instruction.
+
+[M16] Omar: We are not approving that suggested step. Our decision is to keep it pending until the evidence has been reviewed. No one is authorised by this meeting to act on it. The minutes should distinguish this decision from the suggestion so they do not create an invented commitment.
+
+[M17] Pia: The registry has confirmed a separate procedural listing in this matter for 30 May 2026 at 2 p.m.
+
+[M18] Pia: The same listing communication directs us to upload the supporting bundle by 24 May 2026.
+
+[M19] Pia: I will assemble the supporting papers for hearing arrangements and arrange submission.
+
+[M20] Omar: The cutoff for the internal issue note is 22 May 2026.
+
+[M21] Ravi: What if we meet with the client on 13 June 2026 at 11 a.m.?
+
+[M22] Omar: We have not approved a client appointment for hearing arrangements; confirm it before adding it to the diary.
+
+[M23] Pia: My suggestion is to use the corrected notice for planning and retain the earlier notice for old references. I am proposing a working method, not saying that the file has already been verified. We should retain enough detail for someone reviewing an earlier note to see which document was used.
+
+[M24] Omar: Agreed: use the corrected notice for planning and retain the earlier notice for old references. That is our working decision for this review. It does not turn an allegation into a finding. When we describe which notice states the current hearing arrangements, we must show who made the statement and what source is actually available.
+
+[M25] Pia: I will update the preparation checklist after the clear notice arrives. This action depends on that material arriving; we have not set a calendar deadline for it. I will leave unanswered fields visible and keep the source of each earlier statement available for inspection.
+

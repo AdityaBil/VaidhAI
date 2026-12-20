@@ -1,0 +1,68 @@
+Synthetic legal meeting: Freight shortage
+FICTIONAL ASSESSMENT TRANSCRIPT — all people and matters invented.
+Meeting date: 9 February 2026. Speakers: Leena (lawyer), Sanya (associate), Samar (client representative), Kunal (paralegal).
+
+[M01] Leena: The client called about freight shortage yesterday. The dispatch manifest lists twelve crates and the receiver counts eleven.
+
+[M02] Sanya: The index for freight shortage covers only part of the file. No one has shown me the delivery receipts yet.
+
+[M03] Samar: I cannot verify that personally. Please distinguish what I said from what the documents say.
+
+[M04] Kunal: Our next internal freight shortage call is in the calendar for 19 February 2026 at 11:30 a.m.
+
+[M05] Leena: The cutoff for the internal issue note is 16 February 2026.
+
+[M06] Sanya: Would it be useful to prepare the custody chronology before we circulate a note?
+
+[M07] Leena: Could we make the unresolved entries apparent at a glance?
+
+[M08] Leena: Agreed. The custody chronology will be our working document.
+
+[M09] Sanya: Put my name against the custody chronology; delivery by 17 February 2026.
+
+[M10] Kunal: That will help me see which value is still disputed.
+
+[M11] Leena: Record a separate task: verify that the source bundle has no missing pages. We have not allocated a person or a date.
+
+[M12] Kunal: I am keeping the owner and date empty.
+
+[M13] Samar: One caveat: the person who supplied a document may not be its author.
+
+[M14] Sanya: Could we close the freight shortage review now and put out a final note?
+
+[M15] Kunal: The custody chronology is still incomplete.
+
+[M16] Leena: Let us hold off. We have not approved an external final note on freight shortage.
+
+[M17] Samar: Understood; the uncertainty stays in the note.
+
+[M18] Leena: We need the delivery receipts. Samar, put that on your list for 12 February 2026.
+
+[M19] Kunal: The concern on freight shortage is practical: a missing receipt could leave the point of loss untraceable.
+
+[M20] Sanya: Who can confirm the underlying delivery receipts?
+
+[M21] Sanya: We have not agreed a date for any external correspondence about freight shortage.
+
+[M22] Samar: Can Sanya own a separate chronology for freight shortage?
+
+[M23] Sanya: I am already working on the custody chronology and have limited capacity.
+
+[M24] Leena: Kunal will take the chronology instead. No due date set.
+
+[M25] Samar: I will check the original delivery receipts and send the available material.
+
+[M26] Kunal: I can see why the missing document matters.
+
+[M27] Kunal: The original copy and the annotated copy are distinct records.
+
+[M28] Leena: On the legal issue, the carrier's custody obligation may turn on the handover and delivery terms rather than the crate count alone.
+
+[M29] Sanya: My research note identifies Section 55 of the Indian Contract Act, 1872. I will add the authority check to the note.
+
+[M30] Sanya: Which provision, if any, would make the Sale of Goods Act, 1930 material to this issue?
+
+[M31] Samar: No, I have not resolved the difference in the custody chronology.
+
+[M32] Kunal: I will circulate the internal minutes on freight shortage without recording unverified conclusions as findings.
+
