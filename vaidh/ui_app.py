@@ -14,6 +14,13 @@ def get_engine() -> SearchEngine:
     return SearchEngine()
 
 
+def _short_client_name(matter_id: str) -> str:
+    return {
+        "matter-a": "Client A · Aster / Horizon",
+        "matter-b": "Client B · Malabar / Coastal",
+    }.get(matter_id, CLIENTS[matter_id]["label"])
+
+
 def run_app() -> None:
     config.ensure_dirs()
     inject_theme()
@@ -25,26 +32,25 @@ def run_app() -> None:
             """
             <div class="vaidh-side-brand">
               <h4>Vaidh Workspace</h4>
-              <p>Local CPU &bull; Zero External APIs &bull; Matter-Isolated</p>
+              <p>Local CPU &middot; Matter-isolated</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        st.markdown("### Matter & Version Control")
         client = st.radio(
-            "Client folder",
+            "Active matter",
             list(CLIENTS.keys()),
-            format_func=lambda m: CLIENTS[m]["label"],
+            format_func=_short_client_name,
             key="client_folder",
         )
         active_ver: str | None = None
         if client == "matter-a":
             current = access.active_version("matter-a", "matter-a-response")
             choice = st.radio(
-                "Client A reply active version",
+                "Reply version",
                 ["v1", "v2"],
                 index=0 if current == "v1" else 1,
-                format_func=lambda v: f"response_{v}.pdf ({'original 28 Mar' if v == 'v1' else 'corrected 30 Mar'})",
+                format_func=lambda v: "v1 · 28 Mar (original)" if v == "v1" else "v2 · 30 Mar (corrected)",
                 key="a_version_radio",
             )
             if choice != current:
@@ -52,14 +58,29 @@ def run_app() -> None:
                 st.rerun()
             active_ver = choice
             if choice == "v2":
-                st.success("**v2 active** — Old v1 citations still resolve to immutable v1 with a newer-copy notice.")
+                st.caption("✓ **v2 active** — old v1 citations still resolve to immutable v1.")
             else:
-                st.info("**v1 active** — Default starting reply (28 March). Switch to v2 to compare revisions.")
+                st.caption("Starting reply (28 Mar). Switch to v2 to compare revisions.")
         else:
-            st.success("**Matter B isolated** — Client A documents, meeting transcript, minutes, and caches are blocked.")
+            st.caption("✓ **Isolated** — Client A files, meetings, and caches are blocked.")
 
         st.divider()
-        if st.button("Reset demo state (v1, clear caches)", use_container_width=True, key="reset_demo"):
+        with st.expander("System & model info"):
+            records = int(engine.meta.get("records", 244))
+            words = engine.meta.get("words")
+            chunks = int(engine.meta.get("chunks", 6864))
+            words_txt = f" · {int(words):,} words" if isinstance(words, (int, float)) else ""
+            st.markdown(
+                f"- **Corpus:** {records:,} records{words_txt} · {chunks:,} passages\n"
+                "- **Dense:** `BAAI/bge-base-en-v1.5` (768-d, 512 tok)\n"
+                "- **Sparse:** BM25 (`k1=1.2`, `b=0.75`)\n"
+                "- **Reranker:** Pairwise `zclean7`\n"
+                "- **Meeting model:** `bge-base` (0.8306 F1)\n"
+                "- **APIs:** None (zero external calls)"
+            )
+            st.caption("Synthetic assessment pack — not legal advice.")
+
+        if st.button("Reset demo state", use_container_width=True, key="reset_demo"):
             access.clear_cache()
             access.set_active_version("matter-a", "matter-a-response", "v1")
             access.set_active_version("matter-a", "matter-a-petition", "v1")
@@ -69,23 +90,18 @@ def run_app() -> None:
             st.session_state.pop("selected_source", None)
             st.rerun()
 
-        st.caption(
-            "Shared public law: 244 records / 1,000,000 words (6,864 passages). "
-            "Private PDFs, meetings, minutes, and caches stay strictly scoped to the selected client."
-        )
-
     hero_header(
-        client_label=CLIENTS[client]["label"],
+        client_label=_short_client_name(client),
         active_version=active_ver,
         corpus_records=int(engine.meta.get("records", 244)),
         corpus_chunks=int(engine.meta.get("chunks", 6864)),
     )
 
     tab1, tab2, tab3, tab4 = st.tabs([
-        "1 · Documents & OCR",
-        "2 · Search & Answer",
-        "3 · Passage Reranker",
-        "4 · Client Review & Meetings",
+        "Documents",
+        "Search",
+        "Reranker",
+        "Client Review",
     ])
     with tab1:
         ui_documents.render(access, client)
