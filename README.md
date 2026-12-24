@@ -61,7 +61,7 @@ streamlit run streamlit_app.py
 # or: streamlit run app.py
 ```
 
-Open the printed local URL (default `http://127.0.0.1:8501`). In the sidebar choose the active matter (`matter-a` or `matter-b`) and, for Client A, which reply version is current (`v1` at start, `v2` corrected copy).
+Open the printed local URL (default `http://127.0.0.1:8501`). In the sidebar choose the active matter (`matter-a` or `matter-b`) and, for Client A, which reply version is current (`v1` at start, `v2` corrected copy). Under **Documents → Client files**, you can also upload a PDF directly (`st.file_uploader`): identical bytes are recognised as a duplicate alias, revisions stay separate from immutable originals, and new files are extracted with entity spans strictly inside the active matter session without modifying `data/`.
 
 ## Indexing, training and evaluation
 

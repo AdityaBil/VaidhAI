@@ -1,9 +1,14 @@
 """Documents & OCR tab — organized into focused sub-tabs."""
 from __future__ import annotations
 
+import hashlib
+import shutil
+import tempfile
+from pathlib import Path
+
 import streamlit as st
 
-from . import config
+from . import config, ingestion
 from .matter_access import AccessDenied, MatterAccess
 from .ui_common import humanize_label, load_json, section_header, short_hash
 
@@ -85,6 +90,135 @@ def render(access: MatterAccess, client: str) -> None:
                         )
                     with st.expander("Full hashes"):
                         st.code(f"file sha256 = {d['sha256']}\ntext sha256 = {d['text_sha256']}")
+
+            st.write("")
+            with st.container(border=True):
+                st.markdown("**Upload a PDF** *(matter-scoped; read-only `data/` untouched)*")
+                uploaded = st.file_uploader(
+                    "Choose a PDF file",
+                    type=["pdf"],
+                    key=f"pdf_uploader_{client}",
+                    label_visibility="collapsed",
+                )
+                u1, u2, u3, u4 = st.columns([1, 1, 1.8, 1.2])
+                page_num = int(u1.number_input("Page", min_value=1, value=1, step=1, key=f"up_page_{client}"))
+                lang = u2.selectbox("Language", ["en", "hi"], key=f"up_lang_{client}")
+                existing_ids = sorted({d["document_id"] for d in docs})
+                rev_target = u3.selectbox(
+                    "Revision of",
+                    ["(New document)"] + existing_ids,
+                    key=f"up_rev_{client}",
+                )
+                process_btn = u4.button(
+                    "Process PDF",
+                    type="primary",
+                    use_container_width=True,
+                    disabled=uploaded is None,
+                    key=f"up_proc_{client}",
+                )
+                if process_btn and uploaded is not None:
+                    raw = uploaded.getvalue()
+                    file_sha = hashlib.sha256(raw).hexdigest()
+                    match = next(
+                        (r for r in access.ingestion.get("registry", []) if r.get("sha256") == file_sha),
+                        None,
+                    )
+                    if match is not None:
+                        aliases = access.state.setdefault("aliases", {}).setdefault(match["document_id"], [])
+                        if uploaded.name not in aliases:
+                            aliases.append(uploaded.name)
+                            access.save()
+                        record = {
+                            "status": "duplicate_alias",
+                            "decision": "identical_content_same_sha256_keep_alias_only",
+                            "filename": uploaded.name,
+                            "matter_id": client,
+                            "sha256": file_sha,
+                            "matched_document_id": match["document_id"],
+                            "matched_version": match.get("version_id"),
+                            "message": (
+                                f"Identical bytes match `{match['document_id']}` ({match.get('version_id')}). "
+                                "Kept as alias only; no duplicate created."
+                            ),
+                        }
+                        st.session_state.setdefault("uploaded_docs", {})[client] = record
+                    else:
+                        tmp_dir = Path(tempfile.mkdtemp(prefix="vaidh_upload_"))
+                        tmp_pdf = tmp_dir / Path(uploaded.name).name
+                        try:
+                            tmp_pdf.write_bytes(raw)
+                            ext = ingestion.extract_pdf_page(
+                                tmp_pdf, page_num, language=lang, mode="native_text_or_ocr"
+                            )
+                            text = ext.get("text", "")
+                            doc_id = (
+                                rev_target
+                                if rev_target != "(New document)"
+                                else f"upload-{client}-{file_sha[:8]}"
+                            )
+                            ents = ingestion.extract_entities(text, document_id=doc_id, version_id="upload", page=page_num)
+                            decision = (
+                                "different_content_new_immutable_version"
+                                if rev_target != "(New document)"
+                                else "new_content_new_document"
+                            )
+                            record = {
+                                "status": "ok",
+                                "decision": decision,
+                                "filename": uploaded.name,
+                                "matter_id": client,
+                                "document_id": doc_id,
+                                "page": page_num,
+                                "language": lang,
+                                "method": ext.get("method", "native_pdf_text"),
+                                "sha256": file_sha,
+                                "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                                "text": text,
+                                "entities": ents,
+                                "revision_of": None if rev_target == "(New document)" else rev_target,
+                                "message": (
+                                    f"Different bytes detected for `{rev_target}`; shown as a new draft version while original stays immutable."
+                                    if rev_target != "(New document)"
+                                    else "Extracted locally for this matter session only (not added to shared public corpus)."
+                                ),
+                            }
+                            st.session_state.setdefault("uploaded_docs", {})[client] = record
+                        except ingestion.IngestionError as exc:
+                            st.error(f"PDF processing failed at `{exc.failed_step}` — {exc.message}")
+                            st.caption(f"Detail: {exc.detail}")
+                        except Exception as exc:
+                            st.error(f"PDF processing failed: {type(exc).__name__} — {exc}")
+                        finally:
+                            shutil.rmtree(tmp_dir, ignore_errors=True)
+
+                up_rec = (st.session_state.get("uploaded_docs") or {}).get(client)
+                if up_rec:
+                    if up_rec["status"] == "duplicate_alias":
+                        st.warning(f"**Duplicate alias:** {up_rec['message']}")
+                        st.caption(f"File: `{up_rec['filename']}` · SHA-256: `{short_hash(up_rec['sha256'], 16)}`")
+                    else:
+                        st.success(f"**{humanize_label(up_rec['decision'])}** — {up_rec['message']}")
+                        st.caption(
+                            f"`{up_rec['filename']}` · p.{up_rec['page']} · `{up_rec['method']}` · "
+                            f"SHA-256 `{short_hash(up_rec['sha256'], 16)}` · Text hash `{short_hash(up_rec['text_sha256'], 16)}`"
+                        )
+                        if up_rec["entities"]:
+                            ulabels = [f"{e['type']} — {e['text']!r} ({e['offset_start']}–{e['offset_end']})" for e in up_rec["entities"]]
+                            upick = st.selectbox("Inspect uploaded entity", ulabels, key=f"up_ent_{client}_{up_rec['sha256'][:8]}")
+                            ue = up_rec["entities"][ulabels.index(upick)]
+                            us, uen = ue["offset_start"], ue["offset_end"]
+                            st.info(f"Page {up_rec['page']}, offsets {us}–{uen}: “{up_rec['text'][max(0, us - 45):uen + 45]}”")
+                        else:
+                            st.caption("No rule-based entities matched on this page.")
+                        st.text_area(
+                            "Uploaded PDF extracted text",
+                            up_rec["text"],
+                            height=180,
+                            key=f"up_text_{client}_{up_rec['sha256'][:8]}",
+                        )
+                    if st.button("Clear uploaded PDF", key=f"up_clear_{client}"):
+                        st.session_state.get("uploaded_docs", {}).pop(client, None)
+                        st.rerun()
 
     with sub_pub:
         pages = ing["public_pages"]

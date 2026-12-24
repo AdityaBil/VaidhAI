@@ -92,6 +92,7 @@ def run_app() -> None:
             access.set_active_version("matter-b", "matter-b-response", "v1")
             st.session_state.pop("search_run", None)
             st.session_state.pop("selected_source", None)
+            st.session_state.pop("uploaded_docs", None)
             st.session_state["_reset_to_matter_a"] = True
             st.rerun()
 
