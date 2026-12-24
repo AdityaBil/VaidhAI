@@ -466,12 +466,13 @@ def graph_retrieve(engine: SearchEngine, query: str, base_results: list[dict[str
         "blocked_links": blocked,
         "linked_statutory_context": linked_statutory_context,
         "seed_documents": seed_rank,
-        "fusion_rule": "RRF with base rank i -> 1/(60+i); graph passage -> 1/(60 + seed_rank + path_length), then sort and cut to top_k.",
+        "fusion_rule": f"RRF with base rank i -> 1/({config.RRF_K}+i); graph passage -> 1/({config.RRF_K} + seed_rank + path_length), then sort and cut to top_k.",
     }
 
 
 def evaluate_graph(engine: SearchEngine, access=None) -> dict[str, Any]:
     """Compare graph off vs on for the three chosen cases with Hybrid fixed."""
+    from .answering import generate_answer
     from .evaluation import (load_queries, load_references, query_filters, query_question,
                              score_passage_ranking, score_document_ranking)
 
@@ -491,18 +492,21 @@ def evaluate_graph(engine: SearchEngine, access=None) -> dict[str, Any]:
             r["rank"] = i
         off_score = score_passage_ranking(base_top, references.get(qid, []))
         off_doc = score_document_ranking(base_top, references.get(qid, []))
+        ans_off = generate_answer(question, base_top, graph_enabled=False)
 
         g = graph_retrieve(engine, question, base_results, court=flt["court"], date_to=flt["date_to"],
                            doc_type=flt["doc_type"], top_k=5)
         on_top = g["results"]
         on_score = score_passage_ranking(on_top, references.get(qid, []))
         on_doc = score_document_ranking(on_top, references.get(qid, []))
+        ans_on = generate_answer(question, on_top, graph_enabled=True)
         results["fusion_rule"] = g["fusion_rule"]
         results["cases"][qid] = {
             "question": question,
             "filters": flt,
             "graph_off": {
                 "passage_score": off_score, "document_score": off_doc,
+                "answer": ans_off,
                 "top5": [{"rank": r["rank"], "chunk_id": r["chunk_id"], "document_id": r["document_id"],
                           "title": r.get("title"), "offset_start": r["offset_start"], "offset_end": r["offset_end"]}
                          for r in base_top],
@@ -510,6 +514,7 @@ def evaluate_graph(engine: SearchEngine, access=None) -> dict[str, Any]:
             "graph_on": {
                 "passage_score": on_score, "document_score": on_doc,
                 "graph_passages_added": g["graph_passages_added"],
+                "answer": ans_on,
                 "top5": [{"rank": r["rank"], "chunk_id": r["chunk_id"], "document_id": r["document_id"],
                           "title": r.get("title"), "offset_start": r["offset_start"], "offset_end": r["offset_end"],
                           "retrieval_source": r.get("retrieval_source", "search"),
@@ -531,5 +536,23 @@ def evaluate_graph(engine: SearchEngine, access=None) -> dict[str, Any]:
         "graph_off_mrr_at_5": round(sum(off_mrrs) / n, 4),
         "graph_on_mrr_at_5": round(sum(on_mrrs) / n, 4),
     }
+    # Diagnostic path demonstration (separate from the 3-case Q09/Q04/Q10 score table)
+    if "Q01" in queries:
+        q1 = queries["Q01"]
+        q1_q = query_question(q1)
+        q1_flt = query_filters(q1)
+        q1_base = engine.search(q1_q, method="hybrid", court=q1_flt["court"], date_to=q1_flt["date_to"],
+                                doc_type=q1_flt["doc_type"], top_k=10, use_cache=False)
+        q1_strict = graph_retrieve(engine, q1_q, q1_base["results"], court=q1_flt["court"],
+                                   date_to=q1_flt["date_to"], doc_type=q1_flt["doc_type"], top_k=5)
+        q1_unfilt = graph_retrieve(engine, q1_q, q1_base["results"], court=None, date_to=None, doc_type=None, top_k=10)
+        results["examined_path_demo"] = {
+            "query_id": "Q01",
+            "question": q1_q,
+            "strict_filters": q1_flt,
+            "note": "Diagnostic path demonstration on Q01 (separate from the 3-case Q09/Q04/Q10 score table). Under strict court/date filters, null-metadata statutory extracts are blocked; without filters, the path traverses judgment -> section -> statutory extract.",
+            "strict_filter_blocked_links": q1_strict["blocked_links"][:3],
+            "unfiltered_examined_paths": q1_unfilt["examined_paths"][:2],
+        }
     write_json(config.GRAPH_DIR / "graph_evaluation.json", results)
     return results

@@ -6,13 +6,14 @@ One local Python + Streamlit app for the Vaidh Applied AI assignment pack. It ru
 
 | Path | Purpose |
 | --- | --- |
-| `app.py` | Streamlit entry point (4 tabs: Documents & OCR, Search & Answer, Reranker, Client Review & Meetings) |
-| `vaidh/` | Modules: `ingestion`, `search`, `evaluation`, `graph`, `reranker`, `answering`, `meeting_model`, `minutes`, `comparison`, `claims`, `matter_access`, `scenario_checks`, UI modules `ui_*` |
+| `app.py` / `streamlit_app.py` | Streamlit entry points (`layout="wide"`; 4 minimal tabs: Documents, Search, Reranker, Client Review, with focused sub-tabs). Live deployment (optional): `https://vaidhai.streamlit.app/` |
+| `.streamlit/config.toml` | Light theme, headless server, XSRF protection |
+| `vaidh/` | Modules: `ingestion`, `search`, `evaluation`, `graph`, `reranker`, `answering`, `meeting_model`, `minutes`, `comparison`, `claims`, `matter_access`, `scenario_checks`, UI modules `ui_app`, `ui_common`, `ui_documents`, `ui_search`, `ui_reranker`, `ui_review` |
 | `scripts/` | Reproducible steps `01`–`08` and `run_all.py` |
 | `annotations/checked_pairs.jsonl` | 220 manually checked question/passage/label rows (48 questions, 18 train families + 6 held-out validation families) |
 | `artifacts/` | Saved outputs: ingestion/OCR, corpus, indexes, evaluation JSONs, trained reranker files, meeting model, predictions, logs, measurements, caches |
 | `reports/TECHNICAL_REPORT.md` | Technical report (≤ 2 pages), rendered to `reports/TECHNICAL_REPORT.pdf` |
-| `tests/test_core_invariants.py` | 17 focused pytest checks for isolation, duplicates/versions, claim non-leakage/negation/ligatures, OCR normaliser, caches/index fingerprints, reranker pooling, and meeting context/labels |
+| `tests/test_core_invariants.py` | 18 focused pytest checks for isolation, duplicates/versions, claim non-leakage/negation/ligatures, OCR normaliser, caches/index fingerprints, reranker pooling/embedding reuse, and meeting context/labels |
 | `data/` | Supplied assessment pack — do not edit. `DATA_FORMAT.md`, `dataset_statistics.json`, `data/required_inputs.json` explain it |
 
 ## Models chosen (CPU-only runtime; optional CUDA for offline indexing/training)
@@ -28,9 +29,17 @@ One local Python + Streamlit app for the Vaidh Applied AI assignment pack. It ru
 | Answering | Extractive sentence selection from retrieved passages with citation markers and limiting/contradicting evidence | Returns `insufficient_evidence` when `bge-base` dense cosine `< 0.50` and query-term coverage `< 0.35` (or coverage `< 0.12` without dense) |
 | NER / comparison / claims | Transparent rules (`vaidh/ingestion.py`, `comparison.py`, `claims.py`) | Supports Hindi rupee amounts, `s./sec.`, NFKC ligatures, passive-voice attribution, and negation polarity |
 
+## Software, hardware and downloads
+
+- **Software:** Python **3.12** (tested on `3.12.10` Windows CPU-only and Streamlit Community Cloud Linux Python 3.12). `requirements.txt` pins `numpy==1.26.4`, `torch==2.2.0`, `torchvision==0.17.0`, `transformers==4.35.2`, `scikit-learn==1.3.2`, `streamlit==1.45.1`, `pyarrow<26` (prevents PyArrow 26+ NumPy 2.0 `ImportError`), and `easyocr==1.7.2`.
+- **Hardware:** Runtime Streamlit app runs on **CPU-only** (~760 MiB process RSS once `BAAI/bge-base-en-v1.5` loads). Offline dense indexing and meeting fine-tuning optionally use CUDA (measured on an RTX 2050, 4 GB VRAM, fp16).
+- **Downloads (first run only, no API keys):** `BAAI/bge-base-en-v1.5` (~440 MB from Hugging Face) and EasyOCR `en`/`hi` recogniser weights (~100–200 MB cached in `~/.EasyOCR`). Subsequent runs try `local_files_only=True` first and work offline.
+- **Data location:** Place the supplied read-only assessment pack under `data/` (already included at `data/` in the submission ZIP, with `data/required_inputs.json`, `data/clean_corpus/`, `data/raw_pdfs/`, `data/matters/`, `data/meetings/`, `data/evaluation/`, `data/references/`, and `data/scenario_checks.json`).
+- **Large checkpoints in ZIP / Git:** Both trained reranker `.joblib` models (`model_full_with_hard_negatives.joblib`, `model_no_hard_negatives.joblib`) and the fine-tuned meeting checkpoint (`artifacts/meeting/final_model/model.safetensors`, ~418.6 MB) are included inside the submission ZIP. To keep the ZIP reasonable, `artifacts/meeting/initial_model/model.safetensors` is omitted (reproduced in seconds by `python scripts/06_train_meeting_model.py`, and its predictions/metrics are already saved in `artifacts/meeting/`). On GitHub, `model.safetensors` files are `.gitignore`d due to GitHub's 100 MB file limit.
+
 ## Installation
 
-Tested with Python 3.12 on Windows CPU-only.
+Tested with Python 3.12 on Windows CPU-only (and Linux Python 3.12 on Streamlit Cloud).
 
 ```bash
 python -m venv .venv
@@ -42,21 +51,21 @@ pip install -r requirements.txt
 
 Important notes:
 - Install `torchvision==0.17.0` **before** `easyocr` (EasyOCR 1.7.2 imports torchvision).
-- Keep `numpy==1.26.4` (installing EasyOCR may upgrade numpy to 2.x and break torch 2.2; re-pin `pip install numpy==1.26.4` if that happens).
-- First run downloads local model weights from the internet (Hugging Face `BAAI/bge-base-en-v1.5`, used for dense search and fine-tuned for meeting roles; EasyOCR `en`/`hi` weights). After that the app works offline from the local caches (`local_files_only=True` attempted first). No API keys or accounts are needed.
+- Keep `numpy==1.26.4` and `pyarrow<26` (PyArrow 26+ requires NumPy 2.0+; installing EasyOCR may upgrade numpy to 2.x and break torch 2.2 — re-pin `pip install numpy==1.26.4` if that happens).
 - If a model cannot be loaded, the app shows the failing step and keeps a usable baseline (Sparse search / hashing embeddings) where applicable.
 
 ## Startup
 
 ```bash
-streamlit run app.py
+streamlit run streamlit_app.py
+# or: streamlit run app.py
 ```
 
-Open the printed local URL (default `http://127.0.0.1:8501`). In the sidebar choose the client folder (`matter-a` or `matter-b`) and, for Client A, which reply version is current (`v1` at start, `v2` corrected copy).
+Open the printed local URL (default `http://127.0.0.1:8501`). In the sidebar choose the active matter (`matter-a` or `matter-b`) and, for Client A, which reply version is current (`v1` at start, `v2` corrected copy).
 
 ## Indexing, training and evaluation
 
-Run the whole pipeline in order (about 30 minutes on this 8-core CPU: dense embedding of 6,864 passages took 514 s; meeting training grid took about 21 minutes):
+Run the whole pipeline in order (~8–10 minutes on RTX 2050 GPU; ~25–35 minutes on an 8-core CPU depending on embedding/training device):
 
 ```bash
 python scripts/run_all.py
@@ -70,12 +79,16 @@ Or step by step:
 python scripts/01_prepare_documents.py   # 4 public pages, raw+optional OCR CER, entities, 5 client PDFs, duplicate check, 6,864 chunks
 python scripts/02_build_indexes.py --device auto --batch-size 64  # BM25 (1.44 s) + bge-base-en-v1.5 512-tok (88.4 s on RTX 2050 fp16)
 python scripts/03_make_checked_pairs.py  # writes annotations/checked_pairs.jsonl (220 rows, 18/6 families) + summary
-python scripts/04_evaluate_search.py     # Sparse/Dense/Hybrid + 41-node/18-edge graph off/on evaluation, filter demo
-python scripts/05_train_reranker.py      # 6-fold family CV, PairwiseLinearRanker zclean7, freeze, shared top-20 public eval
-python scripts/06_train_meeting_model.py --device auto  # bge-base-en-v1.5 v2_meta_wide 256-tok (~6 min on RTX 2050 fp16)
+python scripts/04_evaluate_search.py     # Sparse/Dense/Hybrid + 41-node/18-edge graph off/on eval + Q01 diagnostic path demo + filter demo
+python scripts/05_train_reranker.py      # 6-fold family CV, PairwiseLinearRanker zclean7 (both configs), freeze, shared top-20 public eval
+python scripts/06_train_meeting_model.py --device auto  # bge-base-en-v1.5 v2_meta_wide 256-tok (~6 min on RTX 2050 fp16; reproduces initial + final checkpoints)
 python scripts/07_evaluate_review.py     # claim checks, review-example check, scenarios, Client A predictions/minutes, demo answers
 python scripts/08_measure_performance.py # CPU-only timing, cache optimisation before/after (152.07 -> 9.44 ms warm), RSS
 ```
+
+To **load** the saved models without retraining: `streamlit run streamlit_app.py` loads `artifacts/index/`, both frozen reranker `.joblib` models in `artifacts/reranker/`, and `artifacts/meeting/final_model/` (or its saved predictions in `artifacts/meeting/client_a_predictions.json`). To **rerun evaluation & ablation only** for the reranker, run `python scripts/05_train_reranker.py`; both `full_with_hard_negatives` and `no_hard_negatives` are refitted on training rows only, frozen, and scored on the same Hybrid top-20 pool.
+
+Note on `artifacts/performance/performance_results.json`: inside `search_method_times_uncached`, the `hybrid` loop (`8.47 ms`) ran immediately after `dense` without clearing the in-memory query-embedding cache; `optimisation.before` (**152.07 ms mean / 140.42 ms median**) is the true cold uncached Hybrid baseline.
 
 Logs are written under `artifacts/logs/`. Runtime `streamlit run app.py` always runs **CPU-only** and loads `BAAI/bge-base-en-v1.5` and `artifacts/meeting/final_model/` from local caches (`local_files_only=True` first, zero API keys). With RTX 2050 fp16 and dynamic padding, `BAAI/bge-base-en-v1.5` (`v2_meta_wide`, `max_len=256`, `lr=3e-5`, `cw_alpha=0.5`, `label_smoothing=0.05`) achieved dev macro-F1 **0.8385** and `public_eval` macro-F1 **0.8306** (initial **0.0218**, 64/337 errors).
 
@@ -84,7 +97,7 @@ Logs are written under `artifacts/logs/`. Runtime `streamlit run app.py` always 
 | Artifact | Content |
 | --- | --- |
 | `annotations/checked_pairs.jsonl` | 220 manually read rows: `row_id, question_id, question, passage_id, document_id, offset_start, offset_end, label, reason, family_label, question_split, hard_negative, passage` |
-| `artifacts/ingestion/` | `documents.json` (pages, entities, client docs, hashes), `ocr_evaluation.json`, `entity_evaluation.json`, `failed_step.json` |
+| `artifacts/ingestion/` | `documents.json` (pages, entities, client docs, hashes), `ocr_evaluation.json`, `entity_evaluation.json`, `client_state.json` |
 | `artifacts/corpus/` | `chunks.jsonl` (6,864 passages with IDs and offsets), `chunk_stats.json`, `registry.json` |
 | `artifacts/index/` | `bm25.pkl`, `dense_embeddings.npy`, `chunk_ids.json`, `index_meta.json` |
 | `artifacts/search_eval/` | `search_metrics.json`, `filter_demo.json`, `demo_answers.json` |
@@ -99,7 +112,7 @@ Logs are written under `artifacts/logs/`. Runtime `streamlit run app.py` always 
 
 ## Reset / clean state
 
-- **Demo state only** (in the app sidebar): *Reset demo state* restores response v1 as current for Client A, clears matter-scoped caches and the current search result.
+- **Demo state only** (in the app sidebar): *Reset demo state* restores Client A as active matter, sets response `v1` as current, clears matter-scoped caches and clears the current search result.
 - **Rebuild artifacts**: delete the generated folders and re-run the pipeline:
   ```bash
   rm -rf artifacts annotations
@@ -118,6 +131,23 @@ Logs are written under `artifacts/logs/`. Runtime `streamlit run app.py` always 
 - The 10 public search cases, their reference passages and cases are excluded from reranker training, including quoted copies (the `family-a330c08ff684ecce` train family was removed after a 12-gram overlap check against reference passages; validation families are fully held out).
 - Answers are extractive and cite exact passages. A party assertion is never labelled a court finding. Answers say "the supplied evidence does not answer this question" when evidence is weak.
 - Known limitations are reported in `artifacts/` JSON files and in `reports/TECHNICAL_REPORT.md` (for example Hindi OCR digit ordering, reranker validation-vs-public mismatch, Q06/Q10 zero scores under the declared matching rule, low-resource CPU training trade-off).
+
+## Method & paper references
+
+- **Pairwise passage reranker:** Joachims, T. (2002), *Optimizing Search Engines using Clickthrough Data*, KDD '02 — [Cornell PDF](http://www.cs.cornell.edu/People/tj/publications/joachims_02c.pdf) (pairwise preference differences `x_pos - x_neg` with L2 regularization).
+- **Dense encoder & meeting backbone:** Xiao, S. et al. (2023), *C-Pack: Packaged Resources To Advance General Chinese Embeddings* (`BAAI/bge-base-en-v1.5`) — [arXiv:2309.07597](https://arxiv.org/abs/2309.07597).
+
+## Reused libraries, AI help & unfinished work
+
+- **Reused libraries & models:** `streamlit`, `pyarrow`, `numpy`, `scipy`, `pandas`, `torch`, `torchvision`, `transformers` (`BAAI/bge-base-en-v1.5`), `scikit-learn`, `joblib`, `pymupdf`, `easyocr`, `Pillow`, `opencv-python-headless`, `networkx`, `psutil`, and `pytest`.
+- **AI help disclosure:** AI coding assistants were used to help scaffold modules, refine retrieval/UI/minutes code, debug Streamlit Cloud deployment (`Python 3.12`, `pyarrow<26`), and draft documentation checks. Every metric, dataset split, isolation guard, and artifact in this submission was verified directly from local code and saved JSON/log outputs.
+- **Unfinished work & known limitations:**
+  - Hindi native PDF page 2 (`ABCDEE+Arial Unicode MS`) has a broken `ToUnicode` CMap (0 native entities; OCR fallback handles the scanned Hindi page).
+  - `bge-base-en-v1.5` dense alone scored lower than MiniLM on Q01–Q10 (0.50 / 0.295 vs 0.70 / 0.428) despite beating it on 48 non-public validation queries; Hybrid + reranker recover to 0.6583 / 0.7250 MRR@5.
+  - Validation CV selected `no_hard_negatives` (0.6583) while held-out val and public Q01–Q10 both favoured `full_with_hard_negatives` (0.7250); Q06 and Q10 stay 0 under the declared 50%-overlap rule.
+  - The 12-record graph produced unchanged Q09/Q04/Q10 scores (`0.6667` / `0.4444`); a separate `Q01` diagnostic path demonstrates traversed `judgment -> section -> statute` links and strict-filter blocking of null-metadata statutes.
+  - Meeting classifier `FACT` recall (0.317) and `DOCUMENT_STATUS` precision (0.343) remain weaker classes; templates are synthetic; the optional 2-model blend (`0.8451` macro-F1) is not enabled at runtime to keep one clean checkpoint.
+  - Uncached CPU meeting re-inference takes ~21.6 s (cached repeats are instant); claim checker is rule-based and may return `needs_review` on paraphrases.
 
 ## Focused tests
 

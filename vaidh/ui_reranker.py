@@ -150,6 +150,13 @@ def render() -> None:
             with st.expander("Model files, coefficients & features"):
                 st.caption(f"Objective: {frozen['model_type']}")
                 st.caption("Features: " + ", ".join(frozen["features"]))
+                st.markdown(
+                    "**Method & paper references:** "
+                    "[Joachims (2002), Optimizing Search Engines using Clickthrough Data](http://www.cs.cornell.edu/People/tj/publications/joachims_02c.pdf) "
+                    "(pairwise preference ranking) · "
+                    "[Xiao et al. (2023), C-Pack / BGE (arXiv:2309.07597)](https://arxiv.org/abs/2309.07597) "
+                    "(frozen embedding encoder)."
+                )
                 st.json(frozen["models"])
 
     with sub_pairs:

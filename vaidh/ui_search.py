@@ -296,6 +296,26 @@ def render(engine, access, client: str) -> None:
                     "Blocked": len(c["graph_on"]["blocked_links"]),
                 })
             st.dataframe(rows, use_container_width=True, hide_index=True)
+            st.caption(
+                "Why scores stayed unchanged: Q09 seeds from a statutory extract (no outgoing edges); "
+                "Q04's linked judgment (`sc-ab2a746e4d3deaf9`) is already inside Hybrid's top 5; "
+                "Q10's top-5 seed (`sc-ab2a746e4d3deaf9`) has no outgoing edges in this 12-record graph."
+            )
+            with st.expander("Answer comparison: graph disabled vs enabled (Q09, Q04, Q10)"):
+                for qid_k, c in ge["cases"].items():
+                    ans_off = c["graph_off"].get("answer")
+                    ans_on = c["graph_on"].get("answer")
+                    st.markdown(f"**{qid_k}** — {c['question']}")
+                    if ans_off and ans_on:
+                        col_a, col_b = st.columns(2)
+                        with col_a:
+                            st.caption("Graph off")
+                            render_answer_box(ans_off["answer"], is_warning=ans_off["status"] == "insufficient_evidence")
+                        with col_b:
+                            st.caption("Graph on")
+                            render_answer_box(ans_on["answer"], is_warning=ans_on["status"] == "insufficient_evidence")
+                    else:
+                        st.caption("Re-run `python scripts/04_evaluate_search.py` to populate saved answer comparisons.")
             with st.expander("Examined paths & blocked links"):
                 for qid_k, c in ge["cases"].items():
                     st.markdown(f"**{qid_k}** — {c['question']}")
@@ -318,6 +338,24 @@ def render(engine, access, client: str) -> None:
                     if c["graph_on"]["blocked_links"]:
                         for b in c["graph_on"]["blocked_links"][:4]:
                             st.caption(f"Blocked: `{b.get('seed_document_id')}` → `{b.get('target_document_id')}` ({b.get('reason')})")
+                demo = ge.get("examined_path_demo")
+                if demo:
+                    st.divider()
+                    st.markdown(f"**Diagnostic path demonstration ({demo['query_id']})** — separate from 3-case scores")
+                    st.caption(demo["note"])
+                    if demo.get("strict_filter_blocked_links"):
+                        b0 = demo["strict_filter_blocked_links"][0]
+                        st.caption(
+                            f"Strict filters (`{format_filters(demo.get('strict_filters'))}`): "
+                            f"`{b0.get('seed_document_id')}` → `{b0.get('target_document_id')}` blocked ({b0.get('reason')})."
+                        )
+                    for p in demo.get("unfiltered_examined_paths", [])[:2]:
+                        st.markdown(f"Path (unfiltered): **{p['path_description']}** → `{p['retrieved_chunk_id']}`")
+                        for e in p.get("edges", []):
+                            st.caption(
+                                f"Edge `{e['edge_id']}` (`{e['evidence_document_id']}` "
+                                f"{e['evidence_offset_start']}–{e['evidence_offset_end']}): “{e['evidence_exact_text'][:240]}”"
+                            )
         if graph:
             with st.expander(f"Full graph ({graph['record_count']} records · {len(graph['nodes'])} nodes · {len(graph['edges'])} edges)"):
                 edge_txt = format_inline_summary(graph.get("edge_counts_by_type"))

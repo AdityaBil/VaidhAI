@@ -73,18 +73,40 @@ def _deadline_for(action: dict[str, Any], turn_all: list[dict[str, Any]], all_ac
 
 def _reject_relation(suggestion: dict[str, Any], decisions: list[dict[str, Any]]) -> dict[str, Any] | None:
     """Find a later decision that rejects or defers an earlier tentative suggestion/decision."""
+    stop = {
+        "the", "a", "an", "to", "we", "that", "is", "it", "of", "and", "for", "in", "on",
+        "not", "no", "will", "would", "could", "should", "have", "has", "had", "been", "are",
+        "with", "by", "this", "our", "any", "be", "as", "do", "does", "also", "keep", "send",
+        "sent", "make", "made", "short", "note", "from", "them", "they", "their", "or", "if",
+        "must", "can", "into", "over", "after", "only", "both", "one", "two", "at", "its",
+    }
     s_turn = suggestion.get("turn_id") or ""
-    s_words = set(re.findall(r"[a-z]+", suggestion["text"].lower())) - {"the", "a", "an", "to", "we", "that", "is", "it", "of", "and", "for", "in", "on"}
+    s_text = suggestion["text"].lower()
+    s_words = {w for w in re.findall(r"[a-z]+", s_text) if len(w) >= 3} - stop
+    is_proposal = (
+        suggestion.get("role") == "RECOMMENDATION"
+        or bool(TENTATIVE_RE.search(suggestion["text"]))
+        or "demand letter" in s_text
+    )
     for d in decisions:
         if d["span_id"] == suggestion["span_id"]:
             continue
         if (d.get("turn_id") or "") < s_turn and d.get("offset_start", 0) < suggestion.get("offset_start", 0):
             continue
+        d_text = d["text"].lower()
         if NEGATED_DECISION_RE.search(d["text"]) or DEFERRED_RE.search(d["text"]):
-            d_words = set(re.findall(r"[a-z]+", d["text"].lower()))
-            key_overlap = (s_words & d_words) - {"not", "will", "would", "could", "have", "has", "been", "are", "with", "by", "this", "we", "our", "any", "be", "as", "do", "does"}
-            # allow relation when decision shares a substantive keyword or explicitly refers to the suggestion
-            if key_overlap or any(k in d["text"].lower() for k in ("suggest", "proposal", "tentative", "draft")):
+            d_words = {w for w in re.findall(r"[a-z]+", d_text) if len(w) >= 3} - stop
+            key_overlap = s_words & d_words
+            explicit_ref = is_proposal and (
+                ("demand letter" in s_text and "demand letter" in d_text)
+                or (
+                    any(k in d_text for k in ("suggest", "proposal", "tentative"))
+                    and bool(key_overlap)
+                )
+            )
+            # Require at least 2 substantive shared content words (or an explicit proposal/demand-letter match)
+            # so unrelated actions/suggestions are not wrongly linked to a later rejection.
+            if len(key_overlap) >= 2 or explicit_ref:
                 return {
                     "decision_span_id": d["span_id"],
                     "decision_turn_id": d.get("turn_id"),

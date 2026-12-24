@@ -212,10 +212,7 @@
           "confidence": 0.9429,
           "kind": "negative_or_deferred_decision",
           "note": "Records that a proposal was not agreed, not approved, or kept pending for review.",
-          "related_suggestion": {
-            "span_id": "S007",
-            "text": "Please keep the petition's account separate from the respondent's account."
-          }
+          "related_suggestion": null
         },
         {
           "span_id": "S042",
@@ -259,13 +256,7 @@
           "deadline_span_id": "",
           "status": "active_action_from_predicted_role",
           "note": "Assignee not stated; chair is not assumed to own the action. Deadline not stated.",
-          "related_decision": {
-            "decision_span_id": "S041",
-            "decision_turn_id": "M11",
-            "decision_text": "Decision: keep any draft for review until the evidence gaps have been considered.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "deferred_for_review"
-          }
+          "related_decision": null
         },
         {
           "span_id": "S017",
@@ -279,15 +270,9 @@
           "assignee": "Meera",
           "deadline": "10 April 2026",
           "deadline_span_id": "S018",
-          "status": "not_authorised_or_cancelled_by_later_decision",
-          "note": "A later decision did not authorise or cancelled this work; do not treat it as active.",
-          "related_decision": {
-            "decision_span_id": "S040",
-            "decision_turn_id": "M11",
-            "decision_text": "We have not agreed to send a demand letter, and no one is authorised by this meeting to send one.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "rejected_not_agreed"
-          }
+          "status": "active_action_from_predicted_role",
+          "note": "",
+          "related_decision": null
         },
         {
           "span_id": "S019",
@@ -303,13 +288,7 @@
           "deadline_span_id": "S018",
           "status": "active_action_from_predicted_role",
           "note": "",
-          "related_decision": {
-            "decision_span_id": "S041",
-            "decision_turn_id": "M11",
-            "decision_text": "Decision: keep any draft for review until the evidence gaps have been considered.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "deferred_for_review"
-          }
+          "related_decision": null
         },
         {
           "span_id": "S020",
@@ -325,13 +304,7 @@
           "deadline_span_id": "S018",
           "status": "active_action_from_predicted_role",
           "note": "",
-          "related_decision": {
-            "decision_span_id": "S041",
-            "decision_turn_id": "M11",
-            "decision_text": "Decision: keep any draft for review until the evidence gaps have been considered.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "deferred_for_review"
-          }
+          "related_decision": null
         },
         {
           "span_id": "S026",
@@ -345,15 +318,9 @@
           "assignee": "Arjun",
           "deadline": "11 April 2026",
           "deadline_span_id": "S027",
-          "status": "not_authorised_or_cancelled_by_later_decision",
-          "note": "A later decision did not authorise or cancelled this work; do not treat it as active.",
-          "related_decision": {
-            "decision_span_id": "S032",
-            "decision_turn_id": "M08",
-            "decision_text": "The note will describe the stored sources and will not claim that we have checked every later legal development.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "rejected_not_agreed"
-          }
+          "status": "active_action_from_predicted_role",
+          "note": "",
+          "related_decision": null
         },
         {
           "span_id": "S028",
@@ -369,13 +336,7 @@
           "deadline_span_id": "S027",
           "status": "active_action_from_predicted_role",
           "note": "Assignee not stated; chair is not assumed to own the action.",
-          "related_decision": {
-            "decision_span_id": "S041",
-            "decision_turn_id": "M11",
-            "decision_text": "Decision: keep any draft for review until the evidence gaps have been considered.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "deferred_for_review"
-          }
+          "related_decision": null
         },
         {
           "span_id": "S029",
@@ -391,13 +352,7 @@
           "deadline_span_id": "",
           "status": "acceptance_of_earlier_action",
           "note": "Deadline not stated. Acceptance of a prior action, not a separate task.",
-          "related_decision": {
-            "decision_span_id": "S041",
-            "decision_turn_id": "M11",
-            "decision_text": "Decision: keep any draft for review until the evidence gaps have been considered.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "deferred_for_review"
-          }
+          "related_decision": null
         },
         {
           "span_id": "S030",
@@ -411,15 +366,9 @@
           "assignee": "Arjun",
           "deadline": "not stated",
           "deadline_span_id": "",
-          "status": "not_authorised_or_cancelled_by_later_decision",
-          "note": "Deadline not stated. A later decision did not authorise or cancelled this work; do not treat it as active.",
-          "related_decision": {
-            "decision_span_id": "S032",
-            "decision_turn_id": "M08",
-            "decision_text": "The note will describe the stored sources and will not claim that we have checked every later legal development.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "rejected_not_agreed"
-          }
+          "status": "active_action_from_predicted_role",
+          "note": "Deadline not stated.",
+          "related_decision": null
         },
         {
           "span_id": "S033",
@@ -433,15 +382,9 @@
           "assignee": "not stated",
           "deadline": "not stated",
           "deadline_span_id": "",
-          "status": "not_authorised_or_cancelled_by_later_decision",
-          "note": "Assignee not stated; chair is not assumed to own the action. Deadline not stated. A later decision did not authorise or cancelled this work; do not treat it as active.",
-          "related_decision": {
-            "decision_span_id": "S040",
-            "decision_turn_id": "M11",
-            "decision_text": "We have not agreed to send a demand letter, and no one is authorised by this meeting to send one.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "rejected_not_agreed"
-          }
+          "status": "active_action_from_predicted_role",
+          "note": "Assignee not stated; chair is not assumed to own the action. Deadline not stated.",
+          "related_decision": null
         },
         {
           "span_id": "S043",
@@ -472,15 +415,9 @@
           "confidence": 0.6531,
           "assignee": "not stated",
           "deadline": "not stated",
-          "status": "deferred_for_review_by_later_decision",
-          "note": "A later decision kept this for review; it is not an active task.",
-          "related_decision": {
-            "decision_span_id": "S041",
-            "decision_turn_id": "M11",
-            "decision_text": "Decision: keep any draft for review until the evidence gaps have been considered.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "deferred_for_review"
-          }
+          "status": "tentative_suggestion_no_commitment",
+          "note": "Proposed approach or tentative suggestion; not recorded as an agreed action.",
+          "related_decision": null
         },
         {
           "span_id": "S012",
@@ -493,15 +430,9 @@
           "confidence": 0.8722,
           "assignee": "not stated",
           "deadline": "not stated",
-          "status": "deferred_for_review_by_later_decision",
-          "note": "A later decision kept this for review; it is not an active task.",
-          "related_decision": {
-            "decision_span_id": "S041",
-            "decision_turn_id": "M11",
-            "decision_text": "Decision: keep any draft for review until the evidence gaps have been considered.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "deferred_for_review"
-          }
+          "status": "tentative_suggestion_no_commitment",
+          "note": "Tentative suggestion for discussion; no commitment was recorded.",
+          "related_decision": null
         },
         {
           "span_id": "S024",
@@ -514,15 +445,9 @@
           "confidence": 0.5983,
           "assignee": "not stated",
           "deadline": "not stated",
-          "status": "deferred_for_review_by_later_decision",
-          "note": "A later decision kept this for review; it is not an active task.",
-          "related_decision": {
-            "decision_span_id": "S041",
-            "decision_turn_id": "M11",
-            "decision_text": "Decision: keep any draft for review until the evidence gaps have been considered.",
-            "relation": "rejected_or_deferred_by_later_decision",
-            "kind": "deferred_for_review"
-          }
+          "status": "tentative_suggestion_no_commitment",
+          "note": "Proposed approach or tentative suggestion; not recorded as an agreed action.",
+          "related_decision": null
         },
         {
           "span_id": "S036",
@@ -702,5 +627,5 @@
       }
     ]
   },
-  "minutes_markdown": "# Minutes — matter-a-meeting\n\n*Synthetic assessment meeting. Minutes are generated from predicted semantic roles, not from gold labels. Statements are party/team statements, not court findings; unresolved fields stay 'not stated'.*\n\n## Decisions (including deferred / not agreed)\n- **Nisha** (turn M04, span S014, offsets 1213–1358, conf 0.8813): \"Decision: we will use the corrected reply as the current response for our working comparison and retain the original for tracing older citations.\"\n- **Arjun** (turn M06, span S023, offsets 1940–2023, conf 0.3288): \"The petition says it was signed under pressure, while the reply calls it voluntary.\"\n- **Nisha** (turn M07, span S025, offsets 2155–2320, conf 0.7669): \"Decision: the research note must include material that helps and material that limits a further payment claim, where the supplied sources support those descriptions.\"\n- **Arjun** (turn M08, span S032, offsets 2683–2795, conf 0.3481): \"The note will describe the stored sources and will not claim that we have checked every later legal development.\"\n- **Nisha** (turn M09, span S035, offsets 2990–3098, conf 0.936): \"Leave both fields unassigned in the meeting record; do not assume that the person chairing the call owns it.\"\n- **Nisha** (turn M11, span S040, offsets 3412–3509, conf 0.9221): \"We have not agreed to send a demand letter, and no one is authorised by this meeting to send one.\"\n- **Nisha** (turn M11, span S041, offsets 3510–3591, conf 0.9429): \"Decision: keep any draft for review until the evidence gaps have been considered.\"\n- **Nisha** (turn M11, span S042, offsets 3592–3708, conf 0.8202): \"Please distinguish that decision from Meera's proposal, so it does not become an invented task to dispatch a letter.\"\n- **Arjun** (turn M12, span S045, offsets 3876–4024, conf 0.7941): \"The petition's missing payment date must remain missing unless that document itself is supplemented; the reply's date should stay in its own column.\"\n\n## Actions (assignee and deadline only when stated)\n- **Nisha** (turn M04, span S015, offsets 1359–1432, conf 0.7595): \"We will clearly label the two dates as statements in the relevant copies.\" — Assignee: not stated; Deadline: not stated; Status: active_action_from_predicted_role\n- **Meera** (turn M05, span S017, offsets 1533–1645, conf 0.9206): \"I will collect the bank statement entries and any payment advice relating to this invoice and send them to Nisha\" — Assignee: Meera; Deadline: 10 April 2026; Status: not_authorised_or_cancelled_by_later_decision\n- **Meera** (turn M05, span S019, offsets 1664–1727, conf 0.9322): \"If I cannot locate a payment reference, I will report that gap.\" — Assignee: Meera; Deadline: 10 April 2026; Status: active_action_from_predicted_role\n- **Meera** (turn M05, span S020, offsets 1728–1801, conf 0.7372): \"I will not replace a missing bank record with the date stated in a reply.\" — Assignee: Meera; Deadline: 10 April 2026; Status: active_action_from_predicted_role\n- **Nisha** (turn M07, span S026, offsets 2321–2357, conf 0.912): \"Arjun, please prepare the short note\" — Assignee: Arjun; Deadline: 11 April 2026; Status: not_authorised_or_cancelled_by_later_decision\n- **Nisha** (turn M07, span S028, offsets 2376–2473, conf 0.5427): \"Link the statements about law to the passages you actually used and mark any unanswered question.\" — Assignee: not stated; Deadline: 11 April 2026; Status: active_action_from_predicted_role\n- **Arjun** (turn M08, span S029, offsets 2488–2509, conf 0.7105): \"I accept that action.\" — Assignee: Arjun; Deadline: not stated; Status: acceptance_of_earlier_action\n- **Arjun** (turn M08, span S030, offsets 2510–2590, conf 0.9312): \"I will keep the note short and include the source passages, not just case names.\" — Assignee: Arjun; Deadline: not stated; Status: not_authorised_or_cancelled_by_later_decision\n- **Nisha** (turn M09, span S033, offsets 2810–2892, conf 0.6166): \"We also need someone to ask for a readable copy of the signed no-dues certificate.\" — Assignee: not stated; Deadline: not stated; Status: not_authorised_or_cancelled_by_later_decision\n- **Arjun** (turn M12, span S043, offsets 3723–3827, conf 0.9312): \"I will update the comparison table and list the remaining evidence gaps after the bank material arrives.\" — Assignee: Arjun; Deadline: not stated; Status: active_action_from_predicted_role\n\n## Tentative suggestions / recommendations\n- **Meera** (turn M02, span S007, offsets 728–802, conf 0.6531): \"Please keep the petition's account separate from the respondent's account.\" — Status: deferred_for_review_by_later_decision\n- **Arjun** (turn M03, span S012, offsets 1078–1190, conf 0.8722): \"I suggest keeping both files available so a person opening an older citation can still see the original wording.\" — Status: deferred_for_review_by_later_decision\n- **Arjun** (turn M06, span S024, offsets 2024–2140, conf 0.5983): \"We need research that addresses both possibilities, rather than searching only for material that favours the client.\" — Status: deferred_for_review_by_later_decision\n- **Meera** (turn M10, span S036, offsets 3113–3152, conf 0.9359): \"Could we send a demand letter tomorrow?\" — Status: not_approved_rejected_by_later_decision\n\n## Statements, document status and legal points\n- **Nisha** (turn M01, span S003, offsets 407–511, conf 0.8417): \"The petition says that only INR 80,000 was received, while the original reply says INR 480,000 was paid.\"\n- **Nisha** (turn M01, span S004, offsets 512–580, conf 0.7223): \"Neither document includes a court finding resolving that difference.\"\n- **Meera** (turn M02, span S005, offsets 595–628, conf 0.4425): \"The invoice total is INR 480,000.\"\n- **Meera** (turn M02, span S006, offsets 629–727, conf 0.8694): \"I can explain how the finance folder is organised, but I have not checked the bank records myself.\"\n- **Arjun** (turn M03, span S011, offsets 999–1077, conf 0.8748): \"Those are different copies of one response, not two independent confirmations.\"\n- **Nisha** (turn M04, span S016, offsets 1433–1518, conf 0.5886): \"Selecting the correction does not prove that a bank transfer occurred on either date.\"\n- **Arjun** (turn M06, span S021, offsets 1816–1865, conf 0.5183): \"The petition also mentions a no-dues certificate.\"\n- **Arjun** (turn M06, span S022, offsets 1866–1939, conf 0.5264): \"For this meeting, that means a document saying no further amount is owed.\"\n- **Meera** (turn M10, span S038, offsets 3216–3334, conf 0.8611): \"We have not checked the supporting bank documents, and I do not know whether the certificate copy will arrive in time.\"\n\n## Deadlines\n- **Arjun** (turn M03, span S009, offsets 899–952, conf 0.6024): \"The original reply puts the payment on 28 March 2026.\"\n- **Arjun** (turn M03, span S010, offsets 953–998, conf 0.8444): \"The corrected reply puts it on 30 March 2026.\"\n- **Meera** (turn M05, span S018, offsets 1646–1663, conf 0.9473): \"by 10 April 2026.\"\n- **Nisha** (turn M07, span S027, offsets 2358–2375, conf 0.9475): \"by 11 April 2026.\"\n"
+  "minutes_markdown": "# Minutes — matter-a-meeting\n\n*Synthetic assessment meeting. Minutes are generated from predicted semantic roles, not from gold labels. Statements are party/team statements, not court findings; unresolved fields stay 'not stated'.*\n\n## Decisions (including deferred / not agreed)\n- **Nisha** (turn M04, span S014, offsets 1213–1358, conf 0.8813): \"Decision: we will use the corrected reply as the current response for our working comparison and retain the original for tracing older citations.\"\n- **Arjun** (turn M06, span S023, offsets 1940–2023, conf 0.3288): \"The petition says it was signed under pressure, while the reply calls it voluntary.\"\n- **Nisha** (turn M07, span S025, offsets 2155–2320, conf 0.7669): \"Decision: the research note must include material that helps and material that limits a further payment claim, where the supplied sources support those descriptions.\"\n- **Arjun** (turn M08, span S032, offsets 2683–2795, conf 0.3481): \"The note will describe the stored sources and will not claim that we have checked every later legal development.\"\n- **Nisha** (turn M09, span S035, offsets 2990–3098, conf 0.936): \"Leave both fields unassigned in the meeting record; do not assume that the person chairing the call owns it.\"\n- **Nisha** (turn M11, span S040, offsets 3412–3509, conf 0.9221): \"We have not agreed to send a demand letter, and no one is authorised by this meeting to send one.\"\n- **Nisha** (turn M11, span S041, offsets 3510–3591, conf 0.9429): \"Decision: keep any draft for review until the evidence gaps have been considered.\"\n- **Nisha** (turn M11, span S042, offsets 3592–3708, conf 0.8202): \"Please distinguish that decision from Meera's proposal, so it does not become an invented task to dispatch a letter.\"\n- **Arjun** (turn M12, span S045, offsets 3876–4024, conf 0.7941): \"The petition's missing payment date must remain missing unless that document itself is supplemented; the reply's date should stay in its own column.\"\n\n## Actions (assignee and deadline only when stated)\n- **Nisha** (turn M04, span S015, offsets 1359–1432, conf 0.7595): \"We will clearly label the two dates as statements in the relevant copies.\" — Assignee: not stated; Deadline: not stated; Status: active_action_from_predicted_role\n- **Meera** (turn M05, span S017, offsets 1533–1645, conf 0.9206): \"I will collect the bank statement entries and any payment advice relating to this invoice and send them to Nisha\" — Assignee: Meera; Deadline: 10 April 2026; Status: active_action_from_predicted_role\n- **Meera** (turn M05, span S019, offsets 1664–1727, conf 0.9322): \"If I cannot locate a payment reference, I will report that gap.\" — Assignee: Meera; Deadline: 10 April 2026; Status: active_action_from_predicted_role\n- **Meera** (turn M05, span S020, offsets 1728–1801, conf 0.7372): \"I will not replace a missing bank record with the date stated in a reply.\" — Assignee: Meera; Deadline: 10 April 2026; Status: active_action_from_predicted_role\n- **Nisha** (turn M07, span S026, offsets 2321–2357, conf 0.912): \"Arjun, please prepare the short note\" — Assignee: Arjun; Deadline: 11 April 2026; Status: active_action_from_predicted_role\n- **Nisha** (turn M07, span S028, offsets 2376–2473, conf 0.5427): \"Link the statements about law to the passages you actually used and mark any unanswered question.\" — Assignee: not stated; Deadline: 11 April 2026; Status: active_action_from_predicted_role\n- **Arjun** (turn M08, span S029, offsets 2488–2509, conf 0.7105): \"I accept that action.\" — Assignee: Arjun; Deadline: not stated; Status: acceptance_of_earlier_action\n- **Arjun** (turn M08, span S030, offsets 2510–2590, conf 0.9312): \"I will keep the note short and include the source passages, not just case names.\" — Assignee: Arjun; Deadline: not stated; Status: active_action_from_predicted_role\n- **Nisha** (turn M09, span S033, offsets 2810–2892, conf 0.6166): \"We also need someone to ask for a readable copy of the signed no-dues certificate.\" — Assignee: not stated; Deadline: not stated; Status: active_action_from_predicted_role\n- **Arjun** (turn M12, span S043, offsets 3723–3827, conf 0.9312): \"I will update the comparison table and list the remaining evidence gaps after the bank material arrives.\" — Assignee: Arjun; Deadline: not stated; Status: active_action_from_predicted_role\n\n## Tentative suggestions / recommendations\n- **Meera** (turn M02, span S007, offsets 728–802, conf 0.6531): \"Please keep the petition's account separate from the respondent's account.\" — Status: tentative_suggestion_no_commitment\n- **Arjun** (turn M03, span S012, offsets 1078–1190, conf 0.8722): \"I suggest keeping both files available so a person opening an older citation can still see the original wording.\" — Status: tentative_suggestion_no_commitment\n- **Arjun** (turn M06, span S024, offsets 2024–2140, conf 0.5983): \"We need research that addresses both possibilities, rather than searching only for material that favours the client.\" — Status: tentative_suggestion_no_commitment\n- **Meera** (turn M10, span S036, offsets 3113–3152, conf 0.9359): \"Could we send a demand letter tomorrow?\" — Status: not_approved_rejected_by_later_decision\n\n## Statements, document status and legal points\n- **Nisha** (turn M01, span S003, offsets 407–511, conf 0.8417): \"The petition says that only INR 80,000 was received, while the original reply says INR 480,000 was paid.\"\n- **Nisha** (turn M01, span S004, offsets 512–580, conf 0.7223): \"Neither document includes a court finding resolving that difference.\"\n- **Meera** (turn M02, span S005, offsets 595–628, conf 0.4425): \"The invoice total is INR 480,000.\"\n- **Meera** (turn M02, span S006, offsets 629–727, conf 0.8694): \"I can explain how the finance folder is organised, but I have not checked the bank records myself.\"\n- **Arjun** (turn M03, span S011, offsets 999–1077, conf 0.8748): \"Those are different copies of one response, not two independent confirmations.\"\n- **Nisha** (turn M04, span S016, offsets 1433–1518, conf 0.5886): \"Selecting the correction does not prove that a bank transfer occurred on either date.\"\n- **Arjun** (turn M06, span S021, offsets 1816–1865, conf 0.5183): \"The petition also mentions a no-dues certificate.\"\n- **Arjun** (turn M06, span S022, offsets 1866–1939, conf 0.5264): \"For this meeting, that means a document saying no further amount is owed.\"\n- **Meera** (turn M10, span S038, offsets 3216–3334, conf 0.8611): \"We have not checked the supporting bank documents, and I do not know whether the certificate copy will arrive in time.\"\n\n## Deadlines\n- **Arjun** (turn M03, span S009, offsets 899–952, conf 0.6024): \"The original reply puts the payment on 28 March 2026.\"\n- **Arjun** (turn M03, span S010, offsets 953–998, conf 0.8444): \"The corrected reply puts it on 30 March 2026.\"\n- **Meera** (turn M05, span S018, offsets 1646–1663, conf 0.9473): \"by 10 April 2026.\"\n- **Nisha** (turn M07, span S027, offsets 2358–2375, conf 0.9475): \"by 11 April 2026.\"\n"
 }

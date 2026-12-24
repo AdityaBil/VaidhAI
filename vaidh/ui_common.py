@@ -175,6 +175,23 @@ def inject_theme() -> None:
             overflow: visible !important;
             text-overflow: clip !important;
         }
+        @media (max-width: 960px) {
+            [data-testid="stMetric"] {
+                padding: 0.65rem 0.7rem;
+            }
+            [data-testid="stMetricLabel"],
+            [data-testid="stMetricLabel"] > div,
+            [data-testid="stMetricLabel"] p {
+                font-size: 0.64rem !important;
+                letter-spacing: 0.02em;
+                word-break: normal !important;
+                overflow-wrap: normal !important;
+            }
+            [data-testid="stMetricValue"],
+            [data-testid="stMetricValue"] > div {
+                font-size: 1.12rem !important;
+            }
+        }
 
         /* Expanders & bordered containers */
         [data-testid="stExpander"] {

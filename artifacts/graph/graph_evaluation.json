@@ -1,6 +1,6 @@
 {
   "method": "hybrid",
-  "fusion_rule": "RRF with base rank i -> 1/(60+i); graph passage -> 1/(60 + seed_rank + path_length), then sort and cut to top_k.",
+  "fusion_rule": "RRF with base rank i -> 1/(40+i); graph passage -> 1/(40 + seed_rank + path_length), then sort and cut to top_k.",
   "cases": {
     "Q09": {
       "question": "In the supplied Indian Contract Act extract, what compensation does Section 74 describe when a contract names a penalty or a sum payable on breach?",
@@ -105,7 +105,131 @@
             "offset_start": 13998,
             "offset_end": 15041
           }
-        ]
+        ],
+        "answer": {
+          "status": "answered",
+          "answer": "Compensation for failure to discharge obligation resembling those created by contract.—When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract. [1] 75.Party rightfully rescinding contract, entitled to compensation.—A person who rightfully rescinds a contract is entitled to compensation for any damage which he has sustained through the non-fulfilment of the contract. [2] CHAPTER VI OF THE CONSEQUENCES OF BREACH OF CONTRACT 73.Compensation for loss or damage caused by breach of contract.—When a contract has been [3] Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach. [1] Explanation.—A person who enters into a contract with Government does not necessarily thereby undertake any public duty, or promise to do an act in which the public are interested. [4]",
+          "sentences": [
+            {
+              "text": "Compensation for failure to discharge obligation resembling those created by contract.—When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "statute-contract-extract"
+            },
+            {
+              "text": "75.Party rightfully rescinding contract, entitled to compensation.—A person who rightfully rescinds a contract is entitled to compensation for any damage which he has sustained through the non-fulfilment of the contract.",
+              "citation_index": 2,
+              "passage_rank": 2,
+              "document_id": "statute-contract-extract"
+            },
+            {
+              "text": "CHAPTER VI OF THE CONSEQUENCES OF BREACH OF CONTRACT 73.Compensation for loss or damage caused by breach of contract.—When a contract has been",
+              "citation_index": 3,
+              "passage_rank": 4,
+              "document_id": "statute-contract-extract"
+            },
+            {
+              "text": "Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "statute-contract-extract"
+            },
+            {
+              "text": "Explanation.—A person who enters into a contract with Government does not necessarily thereby undertake any public duty, or promise to do an act in which the public are interested.",
+              "citation_index": 4,
+              "passage_rank": 3,
+              "document_id": "statute-contract-extract"
+            }
+          ],
+          "citations": [
+            {
+              "index": 1,
+              "chunk_id": "statute-contract-extract#c003",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "document_type": "statutory_extract",
+              "court": null,
+              "decision_date": null,
+              "offset_start": 1927,
+              "offset_end": 3044,
+              "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+              "page": 29,
+              "source_link": "statute-extract:statute-contract-extract@offset[1927:3044],pdf-page=29",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 2,
+              "chunk_id": "statute-contract-extract#c017",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "document_type": "statutory_extract",
+              "court": null,
+              "decision_date": null,
+              "offset_start": 14881,
+              "offset_end": 15940,
+              "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+              "page": 32,
+              "source_link": "statute-extract:statute-contract-extract@offset[14881:15940],pdf-page=32",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 3,
+              "chunk_id": "statute-contract-extract#c002",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "document_type": "statutory_extract",
+              "court": null,
+              "decision_date": null,
+              "offset_start": 928,
+              "offset_end": 2087,
+              "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+              "page": 29,
+              "source_link": "statute-extract:statute-contract-extract@offset[928:2087],pdf-page=29",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 4,
+              "chunk_id": "statute-contract-extract#c014",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "document_type": "statutory_extract",
+              "court": null,
+              "decision_date": null,
+              "offset_start": 12109,
+              "offset_end": 13267,
+              "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+              "page": 31,
+              "source_link": "statute-extract:statute-contract-extract@offset[12109:13267],pdf-page=31",
+              "retrieval_source": "search",
+              "graph_path": null
+            }
+          ],
+          "limiting_evidence": [
+            {
+              "text": "Exception.—When any person enters into any bail-bond, recognizance or other instrument of the same nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of any 3[State Government], gives any bond for the performance of any public duty or act in which the public are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the whole sum mentioned therein.",
+              "citation_index": 4,
+              "document_id": "statute-contract-extract",
+              "passage_rank": 3,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            },
+            {
+              "text": "A is not entitled to compensation from B, if the circumstances show that he intended to act gratuitously.",
+              "citation_index": 3,
+              "document_id": "statute-contract-extract",
+              "passage_rank": 4,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            }
+          ],
+          "caveat": "This is an extractive summary of retrieved supplied text, not legal advice or a certification of current law. Named laws/judgments in synthetic material may be fictional research leads.",
+          "evidence_strength": {
+            "max_term_coverage": 0.429,
+            "max_dense_cosine": null,
+            "sparse_match": false
+          }
+        }
       },
       "graph_on": {
         "passage_score": {
@@ -222,7 +346,131 @@
         ],
         "examined_paths": [],
         "blocked_links": [],
-        "linked_statutory_context": []
+        "linked_statutory_context": [],
+        "answer": {
+          "status": "answered",
+          "answer": "Compensation for failure to discharge obligation resembling those created by contract.—When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract. [1] 75.Party rightfully rescinding contract, entitled to compensation.—A person who rightfully rescinds a contract is entitled to compensation for any damage which he has sustained through the non-fulfilment of the contract. [2] CHAPTER VI OF THE CONSEQUENCES OF BREACH OF CONTRACT 73.Compensation for loss or damage caused by breach of contract.—When a contract has been [3] Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach. [1] Explanation.—A person who enters into a contract with Government does not necessarily thereby undertake any public duty, or promise to do an act in which the public are interested. [4]",
+          "sentences": [
+            {
+              "text": "Compensation for failure to discharge obligation resembling those created by contract.—When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "statute-contract-extract"
+            },
+            {
+              "text": "75.Party rightfully rescinding contract, entitled to compensation.—A person who rightfully rescinds a contract is entitled to compensation for any damage which he has sustained through the non-fulfilment of the contract.",
+              "citation_index": 2,
+              "passage_rank": 2,
+              "document_id": "statute-contract-extract"
+            },
+            {
+              "text": "CHAPTER VI OF THE CONSEQUENCES OF BREACH OF CONTRACT 73.Compensation for loss or damage caused by breach of contract.—When a contract has been",
+              "citation_index": 3,
+              "passage_rank": 4,
+              "document_id": "statute-contract-extract"
+            },
+            {
+              "text": "Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "statute-contract-extract"
+            },
+            {
+              "text": "Explanation.—A person who enters into a contract with Government does not necessarily thereby undertake any public duty, or promise to do an act in which the public are interested.",
+              "citation_index": 4,
+              "passage_rank": 3,
+              "document_id": "statute-contract-extract"
+            }
+          ],
+          "citations": [
+            {
+              "index": 1,
+              "chunk_id": "statute-contract-extract#c003",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "document_type": "statutory_extract",
+              "court": null,
+              "decision_date": null,
+              "offset_start": 1927,
+              "offset_end": 3044,
+              "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+              "page": 29,
+              "source_link": "statute-extract:statute-contract-extract@offset[1927:3044],pdf-page=29",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 2,
+              "chunk_id": "statute-contract-extract#c017",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "document_type": "statutory_extract",
+              "court": null,
+              "decision_date": null,
+              "offset_start": 14881,
+              "offset_end": 15940,
+              "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+              "page": 32,
+              "source_link": "statute-extract:statute-contract-extract@offset[14881:15940],pdf-page=32",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 3,
+              "chunk_id": "statute-contract-extract#c002",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "document_type": "statutory_extract",
+              "court": null,
+              "decision_date": null,
+              "offset_start": 928,
+              "offset_end": 2087,
+              "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+              "page": 29,
+              "source_link": "statute-extract:statute-contract-extract@offset[928:2087],pdf-page=29",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 4,
+              "chunk_id": "statute-contract-extract#c014",
+              "document_id": "statute-contract-extract",
+              "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+              "document_type": "statutory_extract",
+              "court": null,
+              "decision_date": null,
+              "offset_start": 12109,
+              "offset_end": 13267,
+              "text_sha256": "aa0c202aa347de516e774e7901d1a3f10a1e6583e199214f0959cea754f7693a",
+              "page": 31,
+              "source_link": "statute-extract:statute-contract-extract@offset[12109:13267],pdf-page=31",
+              "retrieval_source": "search",
+              "graph_path": null
+            }
+          ],
+          "limiting_evidence": [
+            {
+              "text": "Exception.—When any person enters into any bail-bond, recognizance or other instrument of the same nature, or, under the provisions of any law, or under the orders of the 2[Central Government] or of any 3[State Government], gives any bond for the performance of any public duty or act in which the public are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the whole sum mentioned therein.",
+              "citation_index": 4,
+              "document_id": "statute-contract-extract",
+              "passage_rank": 3,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            },
+            {
+              "text": "A is not entitled to compensation from B, if the circumstances show that he intended to act gratuitously.",
+              "citation_index": 3,
+              "document_id": "statute-contract-extract",
+              "passage_rank": 4,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            }
+          ],
+          "caveat": "This is an extractive summary of retrieved supplied text, not legal advice or a certification of current law. Named laws/judgments in synthetic material may be fictional research leads. Graph mode was on, but no graph-linked passage reached the top results.",
+          "evidence_strength": {
+            "max_term_coverage": 0.429,
+            "max_dense_cosine": null,
+            "sparse_match": false
+          }
+        }
       }
     },
     "Q04": {
@@ -329,7 +577,115 @@
             "offset_start": 45287,
             "offset_end": 46415
           }
-        ]
+        ],
+        "answer": {
+          "status": "answered",
+          "answer": "(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\". [1] Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate. [2] Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate. [3] (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'. [1] 10) In the light of the above principles, we are convinced from the materials on record that in the instant case, the appellant/plaintiff also had a genuine claim which was considered in great detail by the trial Court and supported by oral and documentary evidence. [1]",
+          "sentences": [
+            {
+              "text": "(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "sc-efbf193a24e75f12"
+            },
+            {
+              "text": "Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.",
+              "citation_index": 2,
+              "passage_rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate.",
+              "citation_index": 3,
+              "passage_rank": 4,
+              "document_id": "sc-efbf193a24e75f12"
+            },
+            {
+              "text": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "sc-efbf193a24e75f12"
+            },
+            {
+              "text": "10) In the light of the above principles, we are convinced from the materials on record that in the instant case, the appellant/plaintiff also had a genuine claim which was considered in great detail by the trial Court and supported by oral and documentary evidence.",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "sc-efbf193a24e75f12"
+            }
+          ],
+          "citations": [
+            {
+              "index": 1,
+              "chunk_id": "sc-efbf193a24e75f12#c019",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2011-01-14",
+              "offset_start": 14473,
+              "offset_end": 15600,
+              "text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+              "page": null,
+              "source_link": "supplied-text:sc-efbf193a24e75f12@offset[14473:15600]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 2,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 48833,
+              "offset_end": 49890,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[48833:49890]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 3,
+              "chunk_id": "sc-efbf193a24e75f12#c016",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2011-01-14",
+              "offset_start": 12304,
+              "offset_end": 13129,
+              "text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+              "page": null,
+              "source_link": "supplied-text:sc-efbf193a24e75f12@offset[12304:13129]",
+              "retrieval_source": "search",
+              "graph_path": null
+            }
+          ],
+          "limiting_evidence": [
+            {
+              "text": "e contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".",
+              "citation_index": 1,
+              "document_id": "sc-efbf193a24e75f12",
+              "passage_rank": 1,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            },
+            {
+              "text": "ntract which required the contractor to give a no claim certificate in the form required by Railways after the final measurement is taken and provided that the contractor shall be debarred from disputing the correctness of the items covered by No claim certificate' or demanding a reference to arbitration in respect thereof.",
+              "citation_index": 2,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_rank": 2,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            }
+          ],
+          "caveat": "This is an extractive summary of retrieved supplied text, not legal advice or a certification of current law. Named laws/judgments in synthetic material may be fictional research leads.",
+          "evidence_strength": {
+            "max_term_coverage": 0.615,
+            "max_dense_cosine": null,
+            "sparse_match": false
+          }
+        }
       },
       "graph_on": {
         "passage_score": {
@@ -447,7 +803,115 @@
         ],
         "examined_paths": [],
         "blocked_links": [],
-        "linked_statutory_context": []
+        "linked_statutory_context": [],
+        "answer": {
+          "status": "answered",
+          "answer": "(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\". [1] Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate. [2] Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate. [3] (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'. [1] 10) In the light of the above principles, we are convinced from the materials on record that in the instant case, the appellant/plaintiff also had a genuine claim which was considered in great detail by the trial Court and supported by oral and documentary evidence. [1]",
+          "sentences": [
+            {
+              "text": "(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "sc-efbf193a24e75f12"
+            },
+            {
+              "text": "Constructions, observed that such a clause in contract would not be an absolute bar to a contractor raising claims which were genuine, even after submission of a no-claim certificate.",
+              "citation_index": 2,
+              "passage_rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "Having regard to the decision in Reshmi Constructions it can no longer be said that such a clause in the contract would be an absolute bar to a contractor raising claims which are genuine, even after the submission of such no-claim certificate.",
+              "citation_index": 3,
+              "passage_rank": 4,
+              "document_id": "sc-efbf193a24e75f12"
+            },
+            {
+              "text": "(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'.",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "sc-efbf193a24e75f12"
+            },
+            {
+              "text": "10) In the light of the above principles, we are convinced from the materials on record that in the instant case, the appellant/plaintiff also had a genuine claim which was considered in great detail by the trial Court and supported by oral and documentary evidence.",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "sc-efbf193a24e75f12"
+            }
+          ],
+          "citations": [
+            {
+              "index": 1,
+              "chunk_id": "sc-efbf193a24e75f12#c019",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2011-01-14",
+              "offset_start": 14473,
+              "offset_end": 15600,
+              "text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+              "page": null,
+              "source_link": "supplied-text:sc-efbf193a24e75f12@offset[14473:15600]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 2,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c059",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 48833,
+              "offset_end": 49890,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[48833:49890]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 3,
+              "chunk_id": "sc-efbf193a24e75f12#c016",
+              "document_id": "sc-efbf193a24e75f12",
+              "title": "R.L. Kalathia & Co vs State Of Gujarat",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2011-01-14",
+              "offset_start": 12304,
+              "offset_end": 13129,
+              "text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f",
+              "page": null,
+              "source_link": "supplied-text:sc-efbf193a24e75f12@offset[12304:13129]",
+              "retrieval_source": "search",
+              "graph_path": null
+            }
+          ],
+          "limiting_evidence": [
+            {
+              "text": "e contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\".",
+              "citation_index": 1,
+              "document_id": "sc-efbf193a24e75f12",
+              "passage_rank": 1,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            },
+            {
+              "text": "ntract which required the contractor to give a no claim certificate in the form required by Railways after the final measurement is taken and provided that the contractor shall be debarred from disputing the correctness of the items covered by No claim certificate' or demanding a reference to arbitration in respect thereof.",
+              "citation_index": 2,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_rank": 2,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            }
+          ],
+          "caveat": "This is an extractive summary of retrieved supplied text, not legal advice or a certification of current law. Named laws/judgments in synthetic material may be fictional research leads. Graph mode was on, but no graph-linked passage reached the top results.",
+          "evidence_strength": {
+            "max_term_coverage": 0.615,
+            "max_dense_cosine": null,
+            "sparse_match": false
+          }
+        }
       }
     },
     "Q10": {
@@ -551,7 +1015,147 @@
             "offset_start": 44356,
             "offset_end": 45447
           }
-        ]
+        ],
+        "answer": {
+          "status": "answered",
+          "answer": "This Court held that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising upon' or in [1] Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable. [2] In Jayesh Engineering Works, There was an acknowledgment by the contractor that he had received the amount in full and final settlement and he has no further claim. [3] Learned counsel for the appellant contended that once the insurance claim was settled and the insured received payment and issued a full and final discharge voucher, there was discharge of the contract by accord and satisfaction. [4] It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment gets weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable. [3]",
+          "sentences": [
+            {
+              "text": "This Court held that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising upon' or in",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.",
+              "citation_index": 2,
+              "passage_rank": 3,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "In Jayesh Engineering Works, There was an acknowledgment by the contractor that he had received the amount in full and final settlement and he has no further claim.",
+              "citation_index": 3,
+              "passage_rank": 5,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "Learned counsel for the appellant contended that once the insurance claim was settled and the insured received payment and issued a full and final discharge voucher, there was discharge of the contract by accord and satisfaction.",
+              "citation_index": 4,
+              "passage_rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment gets weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable.",
+              "citation_index": 3,
+              "passage_rank": 5,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            }
+          ],
+          "citations": [
+            {
+              "index": 1,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c052",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 42641,
+              "offset_end": 43601,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[42641:43601]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 2,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 45287,
+              "offset_end": 46415,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[45287:46415]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c054",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 44356,
+              "offset_end": 45447,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[44356:45447]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 4,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c013",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 9820,
+              "offset_end": 10790,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[9820:10790]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 5,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 60209,
+              "offset_end": 61344,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[60209:61344]",
+              "retrieval_source": "search",
+              "graph_path": null
+            }
+          ],
+          "limiting_evidence": [
+            {
+              "text": "relation to' or in connection with' the contract; and where there is an arbitration clause in a contract, notwithstanding the plea that there was a full and final settlement between the parties, that dispute can be referred to arbitration.",
+              "citation_index": 1,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_rank": 1,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            },
+            {
+              "text": "Some illustrations (not exhaustive) as to when claims are arbitrable and when they are not, when discharge of contract by accord and satisfaction are disputed, to round up the discussion on this subject: (i) A claim is referred to a conciliation or a pre-litigation Lok Adalat.",
+              "citation_index": 5,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_rank": 4,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            }
+          ],
+          "caveat": "This is an extractive summary of retrieved supplied text, not legal advice or a certification of current law. Named laws/judgments in synthetic material may be fictional research leads.",
+          "evidence_strength": {
+            "max_term_coverage": 0.333,
+            "max_dense_cosine": null,
+            "sparse_match": false
+          }
+        }
       },
       "graph_on": {
         "passage_score": {
@@ -666,7 +1270,147 @@
         ],
         "examined_paths": [],
         "blocked_links": [],
-        "linked_statutory_context": []
+        "linked_statutory_context": [],
+        "answer": {
+          "status": "answered",
+          "answer": "This Court held that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising upon' or in [1] Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable. [2] In Jayesh Engineering Works, There was an acknowledgment by the contractor that he had received the amount in full and final settlement and he has no further claim. [3] Learned counsel for the appellant contended that once the insurance claim was settled and the insured received payment and issued a full and final discharge voucher, there was discharge of the contract by accord and satisfaction. [4] It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment gets weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable. [3]",
+          "sentences": [
+            {
+              "text": "This Court held that the question whether there has been a full and final settlement of a claim under the contract is itself a dispute arising upon' or in",
+              "citation_index": 1,
+              "passage_rank": 1,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "Ahuja held that whether the contract has been fully worked out and whether the payments have been made in full and final settlement are questions to be considered by the arbitrator when there is a dispute regarding the validity of such acknowledgement and that the arbitrator will consider whether any amount is due to be paid and how far the claim made by the contractor is tenable.",
+              "citation_index": 2,
+              "passage_rank": 3,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "In Jayesh Engineering Works, There was an acknowledgment by the contractor that he had received the amount in full and final settlement and he has no further claim.",
+              "citation_index": 3,
+              "passage_rank": 5,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "Learned counsel for the appellant contended that once the insurance claim was settled and the insured received payment and issued a full and final discharge voucher, there was discharge of the contract by accord and satisfaction.",
+              "citation_index": 4,
+              "passage_rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            },
+            {
+              "text": "It is true that on completion of the work, right to get payment would normally arise and it is also true that on settlement of the final bill, the right to get further payment gets weakened but the claim subsists and whether it does subsist, is a matter which is arbitrable.",
+              "citation_index": 3,
+              "passage_rank": 5,
+              "document_id": "sc-ab2a746e4d3deaf9"
+            }
+          ],
+          "citations": [
+            {
+              "index": 1,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c052",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 42641,
+              "offset_end": 43601,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[42641:43601]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 2,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c055",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 45287,
+              "offset_end": 46415,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[45287:46415]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 3,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c054",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 44356,
+              "offset_end": 45447,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[44356:45447]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 4,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c013",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 9820,
+              "offset_end": 10790,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[9820:10790]",
+              "retrieval_source": "search",
+              "graph_path": null
+            },
+            {
+              "index": 5,
+              "chunk_id": "sc-ab2a746e4d3deaf9#c072",
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+              "document_type": "judgment",
+              "court": "Supreme Court of India",
+              "decision_date": "2008-09-18",
+              "offset_start": 60209,
+              "offset_end": 61344,
+              "text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb",
+              "page": null,
+              "source_link": "supplied-text:sc-ab2a746e4d3deaf9@offset[60209:61344]",
+              "retrieval_source": "search",
+              "graph_path": null
+            }
+          ],
+          "limiting_evidence": [
+            {
+              "text": "relation to' or in connection with' the contract; and where there is an arbitration clause in a contract, notwithstanding the plea that there was a full and final settlement between the parties, that dispute can be referred to arbitration.",
+              "citation_index": 1,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_rank": 1,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            },
+            {
+              "text": "Some illustrations (not exhaustive) as to when claims are arbitrable and when they are not, when discharge of contract by accord and satisfaction are disputed, to round up the discussion on this subject: (i) A claim is referred to a conciliation or a pre-litigation Lok Adalat.",
+              "citation_index": 5,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_rank": 4,
+              "note": "Contains a condition, limit or contrary statement; read with the answer above."
+            }
+          ],
+          "caveat": "This is an extractive summary of retrieved supplied text, not legal advice or a certification of current law. Named laws/judgments in synthetic material may be fictional research leads. Graph mode was on, but no graph-linked passage reached the top results.",
+          "evidence_strength": {
+            "max_term_coverage": 0.333,
+            "max_dense_cosine": null,
+            "sparse_match": false
+          }
+        }
       }
     }
   },
@@ -676,5 +1420,115 @@
     "graph_on_recall_at_5": 0.6667,
     "graph_off_mrr_at_5": 0.4444,
     "graph_on_mrr_at_5": 0.4444
+  },
+  "examined_path_demo": {
+    "query_id": "Q01",
+    "question": "What limit does Section 74 place on compensation for a contractual penalty?",
+    "strict_filters": {
+      "court": "Supreme Court of India",
+      "date_to": "2005-12-31",
+      "doc_type": null
+    },
+    "note": "Diagnostic path demonstration on Q01 (separate from the 3-case Q09/Q04/Q10 score table). Under strict court/date filters, null-metadata statutory extracts are blocked; without filters, the path traverses judgment -> section -> statutory extract using exact saved edge evidence.",
+    "strict_filter_blocked_links": [
+      {
+        "seed_document_id": "sc-2438a5933b0f5db1",
+        "seed_rank": 2,
+        "target_document_id": "statute-contract-extract",
+        "target_title": "Indian Contract Act, 1872 - supplied pages 29-32",
+        "target_document_type": "statutory_extract",
+        "reason": "court metadata missing fails court filter=Supreme Court of India",
+        "path_edge_ids": [
+          "e-sc-2438a5933b0f5db1-mentions-sec-contract-74",
+          "e-sec-contract-74-is-in-statute-contract-extract"
+        ]
+      },
+      {
+        "seed_document_id": "sc-2438a5933b0f5db1",
+        "seed_rank": 2,
+        "target_document_id": "statute-contract-extract",
+        "target_title": "Indian Contract Act, 1872 - supplied pages 29-32",
+        "target_document_type": "statutory_extract",
+        "reason": "court metadata missing fails court filter=Supreme Court of India",
+        "path_edge_ids": [
+          "e-sc-2438a5933b0f5db1-mentions-sec-contract-73",
+          "e-sec-contract-73-is-in-statute-contract-extract"
+        ]
+      },
+      {
+        "seed_document_id": "sc-2438a5933b0f5db1",
+        "seed_rank": 2,
+        "target_document_id": "statute-contract-extract",
+        "target_title": "Indian Contract Act, 1872 - supplied pages 29-32",
+        "target_document_type": "statutory_extract",
+        "reason": "court metadata missing fails court filter=Supreme Court of India",
+        "path_edge_ids": [
+          "e-sc-2438a5933b0f5db1-mentions-sec-contract-70",
+          "e-sec-contract-70-is-in-statute-contract-extract"
+        ]
+      }
+    ],
+    "unfiltered_examined_paths": [
+      {
+        "seed_document_id": "sc-2438a5933b0f5db1",
+        "seed_rank": 2,
+        "path_nodes": [
+          "sc-2438a5933b0f5db1",
+          "sec-contract-74",
+          "statute-contract-extract"
+        ],
+        "path_description": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd -> Indian Contract Act s. 74 -> Indian Contract Act, 1872 - supplied pages 29-32",
+        "edges": [
+          {
+            "edge_id": "e-sc-2438a5933b0f5db1-mentions-sec-contract-74",
+            "type": "mentions_law_section",
+            "evidence_document_id": "sc-2438a5933b0f5db1",
+            "evidence_offset_start": 48483,
+            "evidence_offset_end": 48725,
+            "evidence_exact_text": "Dave submitted that it is settled law that for the breach of contract provisions of Section 74 of the Contract Act would be applicable and compensation / damages could be awarded only if the loss is suffered because of the breach of contract."
+          },
+          {
+            "edge_id": "e-sec-contract-74-is-in-statute-contract-extract",
+            "type": "section_in_extract",
+            "evidence_document_id": "statute-contract-extract",
+            "evidence_offset_start": 11960,
+            "evidence_offset_end": 13060,
+            "evidence_exact_text": "74. Compensation for breach of contract where penalty stipulated for.—1[When a contract has \nbeen broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the \ncontract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, \nwhether or not actual damage or loss is proved to have been caused thereby, to receive from"
+          }
+        ],
+        "retrieved_chunk_id": "statute-contract-extract#c013",
+        "retrieved_document_id": "statute-contract-extract"
+      },
+      {
+        "seed_document_id": "sc-2438a5933b0f5db1",
+        "seed_rank": 2,
+        "path_nodes": [
+          "sc-2438a5933b0f5db1",
+          "sec-contract-73",
+          "statute-contract-extract"
+        ],
+        "path_description": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd -> Indian Contract Act s. 73 -> Indian Contract Act, 1872 - supplied pages 29-32",
+        "edges": [
+          {
+            "edge_id": "e-sc-2438a5933b0f5db1-mentions-sec-contract-73",
+            "type": "mentions_law_section",
+            "evidence_document_id": "sc-2438a5933b0f5db1",
+            "evidence_offset_start": 56244,
+            "evidence_offset_end": 56395,
+            "evidence_exact_text": "On this issue, learned counsel for the parties referred to the interpretation given to Sections 73 and 74 of the Indian Contract Act in Sir Chunilal V."
+          },
+          {
+            "edge_id": "e-sec-contract-73-is-in-statute-contract-extract",
+            "type": "section_in_extract",
+            "evidence_document_id": "statute-contract-extract",
+            "evidence_offset_start": 1996,
+            "evidence_offset_end": 3096,
+            "evidence_exact_text": "73.Compensation for loss or damage caused by breach of contract.—When a contract has been \nbroken, the party who suffers by such breach is entitled to receive, from the party who has broken the \ncontract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual \ncourse of things from such breach, or which the parties knew, when they made the contract, to be lik"
+          }
+        ],
+        "retrieved_chunk_id": "statute-contract-extract#c013",
+        "retrieved_document_id": "statute-contract-extract"
+      }
+    ]
   }
 }

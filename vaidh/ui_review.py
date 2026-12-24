@@ -93,8 +93,14 @@ def render(access, client: str, engine) -> None:
                             _ev_detail(fields["payment_date"]["evidence"], "Payment date")
 
         if comp["comparison"]:
+            def _fmt_vals(vals):
+                if isinstance(vals, dict):
+                    return ", ".join(f"{humanize_label(k)}: {humanize_label(v)}" for k, v in vals.items())
+                if isinstance(vals, list):
+                    return ", ".join(humanize_label(v) for v in vals)
+                return humanize_label(vals)
             summary_txt = "; ".join(
-                f"{humanize_label(c['field'])} → {humanize_label(c['result'])} ({format_inline_summary(c.get('values'))})"
+                f"{humanize_label(c['field'])} → {humanize_label(c['result'])} ({_fmt_vals(c.get('values'))})"
                 for c in comp["comparison"]
             )
             st.warning(f"Disagreement flagged: {summary_txt}")
@@ -307,7 +313,8 @@ def render(access, client: str, engine) -> None:
                 st.dataframe(rows, use_container_width=True, hide_index=True)
                 per = [{
                     "Role": b["role"], "Ref": b["reference_count"],
-                    "Init F1": a["f1"], "FT P": b["precision"], "FT R": b["recall"], "FT F1": b["f1"],
+                    "Init P": a["precision"], "Init R": a["recall"], "Init F1": a["f1"],
+                    "FT P": b["precision"], "FT R": b["recall"], "FT F1": b["f1"],
                 } for a, b in zip(
                     meeting_eval["initial_baseline"]["public_eval"]["per_class"],
                     meeting_eval["fine_tuned"]["public_eval"]["per_class"],
@@ -376,18 +383,29 @@ def render(access, client: str, engine) -> None:
         perf = load_json(config.PERF_DIR / "performance_results.json", "Performance measurements", "python scripts/08_measure_performance.py")
         if perf:
             with st.expander("Latency & memory measurements"):
-                st.caption(perf["workload"])
+                hw = perf.get("hardware") or {}
+                if hw:
+                    st.caption(
+                        f"Hardware: {hw.get('cpu', 'CPU')} · {hw.get('logical_cpus', '?')} logical CPUs · "
+                        f"{hw.get('device', 'CPU only')} · Python {hw.get('python', '?')}"
+                    )
+                wl = perf.get("workload")
+                st.markdown(format_dict_bullets(wl) if isinstance(wl, dict) else str(wl))
                 rows = [
-                    {"Mode": f"{m} (uncached)", "Mean ms": d["mean_ms"], "Median ms": d["median_ms"], "Runs": d["runs"]}
+                    {"Mode": f"{m} (script loop)", "Mean ms": d["mean_ms"], "Median ms": d["median_ms"], "Runs": d["runs"]}
                     for m, d in perf["search_method_times_uncached"].items()
                 ]
                 opt = perf["optimisation"]
                 rows += [
-                    {"Mode": "hybrid (before: uncached)", "Mean ms": opt["before"]["latency"]["mean_ms"], "Median ms": opt["before"]["latency"]["median_ms"], "Runs": opt["before"]["runs"]},
+                    {"Mode": "hybrid (before: cold uncached)", "Mean ms": opt["before"]["latency"]["mean_ms"], "Median ms": opt["before"]["latency"]["median_ms"], "Runs": opt["before"]["runs"]},
                     {"Mode": "hybrid (after: cold miss)", "Mean ms": opt["after_cold_first_request"]["latency"]["mean_ms"], "Median ms": opt["after_cold_first_request"]["latency"]["median_ms"], "Runs": opt["after_cold_first_request"]["runs"]},
                     {"Mode": "hybrid (after: warm cache)", "Mean ms": opt["after_warm_repeat_request"]["latency"]["mean_ms"], "Median ms": opt["after_warm_repeat_request"]["latency"]["median_ms"], "Runs": opt["after_warm_repeat_request"]["runs"]},
                 ]
                 st.dataframe(rows, use_container_width=True, hide_index=True)
+                st.caption(
+                    "Note: in `script loop`, `hybrid` ran immediately after `dense` without clearing the in-memory "
+                    "query-embedding cache (8.47 ms); `hybrid (before: cold uncached)` (152.07 ms) is the true uncached baseline."
+                )
                 st.caption(
                     f"Changed step: {opt['changed_step']} · Top-5 identical: "
                     f"{opt['quality_check']['top5_chunk_ids_identical_before_after']}/{opt['quality_check']['total_queries']}"
@@ -395,3 +413,10 @@ def render(access, client: str, engine) -> None:
                 st.success(opt["decision"])
                 st.markdown("**Memory (MiB)**")
                 st.markdown(format_dict_bullets(opt["memory_mib"]))
+                st.markdown("**Growth note (10× corpus)**")
+                st.caption(
+                    "If the corpus grew 10×, dense passage-embedding build time and RAM (embedding matrix + BM25 postings) "
+                    "would scale linearly and hit CPU/memory limits first; per-query dense matrix multiply remains fast "
+                    "until approximate nearest-neighbour indexing is needed. A GPU would mainly speed offline embedding "
+                    "indexing, reranker feature encoding, and meeting-model inference—not sparse BM25 lookup."
+                )

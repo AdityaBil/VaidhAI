@@ -27,6 +27,10 @@ def run_app() -> None:
     access = MatterAccess()
     engine = get_engine()
 
+    if st.session_state.pop("_reset_to_matter_a", False):
+        st.session_state["client_folder"] = "matter-a"
+        st.session_state["a_version_radio"] = "v1"
+
     with st.sidebar:
         st.markdown(
             """
@@ -88,6 +92,7 @@ def run_app() -> None:
             access.set_active_version("matter-b", "matter-b-response", "v1")
             st.session_state.pop("search_run", None)
             st.session_state.pop("selected_source", None)
+            st.session_state["_reset_to_matter_a"] = True
             st.rerun()
 
     hero_header(
